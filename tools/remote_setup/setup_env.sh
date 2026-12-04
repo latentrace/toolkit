@@ -29,7 +29,7 @@ python3 "$REPO_DIR/tools/remote_setup/lane_identity.py" --apply --repo "$REPO_DI
 # an environment that sets WT_USER_SETTINGS=1 gets its deny rules, hooks and env as user settings
 # A failed render warns and never stops the start.
 # It runs before the pinned guard below, which merges its own block into the file this writes and keeps the
-# render's sidecar in step (red-team, 2026-12-03, kill 5).
+# render's sidecar in step.
 if [ "${WT_USER_SETTINGS:-}" = "1" ]; then
   python3 "$REPO_DIR/tools/remote_setup/user_settings.py" --repo "$REPO_DIR" --write \
     || echo "remote_setup: WARN user settings not written; this surface runs without the repo's deny rules and hooks" >&2
@@ -41,7 +41,7 @@ fi
 # session runs the tracked hooks as before. The two lines below are premises B10 and B5, read in every container.
 echo "remote_setup: B10 CLAUDE_PROJECT_DIR=${CLAUDE_PROJECT_DIR:-<unset>} clone=$REPO_DIR"
 # Over an installed copy (a persistent home), the installed guard_sync.py runs and nothing is fetched, so a
-# ~/.gitconfig a session wrote cannot choose the code that runs here (red-team round 3, kill 4).
+# ~/.gitconfig a session wrote cannot choose the code that runs here.
 GUARD_HOME="$HOME/.latentrace/guard"
 GUARD_SHA="$(cat "$GUARD_HOME/current" 2>/dev/null || true)"
 GUARD_TMP="$(mktemp -d)"
