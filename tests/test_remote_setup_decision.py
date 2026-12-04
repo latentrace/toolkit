@@ -64,7 +64,11 @@ def _run(tmp_path, test_manifest, render_manifest=None, script=None, sites=None,
     home.mkdir()
     env = {k: v for k, v in os.environ.items() if k != "WT_USER_SETTINGS"}
     env.update(PATH=str(shim) + os.pathsep + env.get("PATH", ""), HOME=str(home),
-               CLAUDE_PROJECT_DIR=str(repo), PIP_LOG=str(log))
+               CLAUDE_PROJECT_DIR=str(repo), PIP_LOG=str(log),
+               # The script fetches the pinned guard from GitHub and installs it under HOME. These tests
+               # are about the install decision and make no network call, so git is held to local paths:
+               # the fetch is refused, the script warns and goes on, and HOME stays empty.
+               GIT_ALLOW_PROTOCOL="file")
     if sites is not None:
         env["PYTHONPATH"] = os.pathsep.join(str(s) for s in sites)
     proc = subprocess.run(["sh", str(rs / "setup_env.sh")], env=env, capture_output=True,
