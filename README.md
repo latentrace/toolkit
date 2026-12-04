@@ -98,9 +98,9 @@ Need help? Email [info@latentrace.org](mailto:info@latentrace.org) with the assi
 
 ## What leaves your computer
 
-What you type goes to the company that runs your AI, as in any chat with it. The toolkit sends nothing to Latent Trace. A website where you look something up can see what you looked for.
+The toolkit sends nothing to Latent Trace. That said, what you type and send in any AI chat program goes to the company that runs it. And websites where you run a search can see what you looked for.
 
-The following describes the toolkit’s own components and the external services they use. What is sent depends on your setup.
+The following describes the toolkit’s own components and the external services they use. What is sent, to which company, depends on your setup.
 
 - **Plugins and skills.** The skills and documents send nothing on their own. Your AI client sends your questions, and what a skill reads, to its model, which this toolkit does not control. Claude Code runs three local hooks, a session notice, the injection gate and the commit-claim guard, which need Python and open no connection. Those hooks do not run in the other documented assistants.
 - **ChatGPT and Claude projects.** The files you upload and your prompts go to the company that runs the project. Projects run no toolkit programs or guardrails.
