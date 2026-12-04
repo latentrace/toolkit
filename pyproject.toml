@@ -18,15 +18,15 @@ authors = [{ name = "Latent Trace", email = "info@latentrace.org" }]
 dependencies = [
     "requests==2.34.2",
     "urllib3==2.8.0",
-    "certifi==2026.10.23",
-    "pandas==2.3.3",
-    "numpy==2.2.6",
+    "certifi==2026.11.20",
+    "pandas==3.1.1",
+    "numpy==2.5.5",
 ]
 
 [project.optional-dependencies]
 render = [
-    "reportlab==5.0.1",
-    "pypdf==6.21.4",
+    "reportlab==5.1.2",
+    "pypdf==7.2.0",
     "pillow==13.0.0",
 ]
 
