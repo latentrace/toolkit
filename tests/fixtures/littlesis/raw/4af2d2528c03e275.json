@@ -1,0 +1,38 @@
+{
+ "data": [
+  {
+   "attributes": {
+    "aliases": [],
+    "blurb": "(SYNTHETIC FIXTURE)",
+    "id": 701,
+    "name": "Ambiguous Holdings",
+    "primary_ext": "Org",
+    "types": []
+   },
+   "id": 701,
+   "links": {
+    "self": "https://littlesis.org/entities/701"
+   },
+   "type": "entities"
+  },
+  {
+   "attributes": {
+    "aliases": [],
+    "blurb": "(SYNTHETIC FIXTURE)",
+    "id": 702,
+    "name": "Ambiguous Holdings",
+    "primary_ext": "Org",
+    "types": []
+   },
+   "id": 702,
+   "links": {
+    "self": "https://littlesis.org/entities/702"
+   },
+   "type": "entities"
+  }
+ ],
+ "meta": {
+  "currentPage": 1,
+  "pageCount": 1
+ }
+}

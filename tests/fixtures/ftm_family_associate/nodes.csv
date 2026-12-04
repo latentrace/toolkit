@@ -1,0 +1,5 @@
+id,name,schema,subtype_legacy,classification,ownership_context,person_role,jurisdiction,nationality,incorporationDate,address,address_normalized,key_identifier,leiCode,taxNumber,registrationNumber,legalForm,status,tier,canonical_node_id,external_ids,notes,alias,topics,cikCode,uniqueEntityId,vatCode,cageCode,giiNumber,isin,isinCode,ticker,wikidataId,dunsCode,country,amountUsd
+P99001,Ada Example,Person,,,,,,,,,,,,,,,active,,,,[TAG 2026-11-28: src=invented; fixture],,,,,,,,,,,,,,
+P99002,Ben Example,Person,,,,,,,,,,,,,,,active,,,,[TAG 2026-11-28: src=invented; fixture],,,,,,,,,,,,,,
+P99003,Cal Sample,Person,,,,,,,,,,,,,,,active,,,,[TAG 2026-11-28: src=invented; fixture],,,,,,,,,,,,,,
+O99001,Example Holdings LLC,Organization,,,,,,,,,,,,,,,active,,,,[TAG 2026-11-28: src=invented; fixture],,,,,,,,,,,,,,

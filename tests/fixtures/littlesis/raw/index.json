@@ -1,0 +1,11 @@
+{
+ "https://littlesis.org/api/entities/101/relationships?page=1": "4b86b6cd305693ee.json",
+ "https://littlesis.org/api/entities/101/relationships?page=2": "201f4e4070dbcf4e.json",
+ "https://littlesis.org/api/entities/201/relationships?page=1": "b4645375448220d2.json",
+ "https://littlesis.org/api/entities/601/relationships?page=1": "8564fd380dfef70a.json",
+ "https://littlesis.org/api/entities/search?q=Ambiguous+Holdings&page=1": "4af2d2528c03e275.json",
+ "https://littlesis.org/api/entities/search?q=Nonexistent+Widget+Seed&page=1": "3d9a17ecea0eed9b.json",
+ "https://littlesis.org/api/entities/search?q=Perpetua+Quennell&page=1": "32e0672d8c6e1397.json",
+ "https://littlesis.org/api/entities/search?q=Pettibone+Construction+Group&page=1": "86f9c3655ac763a6.json",
+ "https://littlesis.org/api/entities/search?q=Trust+for+the+Harbor+Green&page=1": "826c30365860751a.json"
+}

@@ -1,0 +1,7 @@
+edge_id,source,target,relationship_canonical,tier,source_ids,startDate,endDate
+E1,P1,O1,FOUNDED,confirmed,S90001; S90002,1992,
+E2,O1,O2,OWNS,corroborated,S90003,,
+E3,O2,O3,ADVISES,lead,S90004,,
+E4,O4,P1,CONTRIBUTED_TO,confirmed,S90005,,2020
+E5,O1,O4,OWNS,corroborated,S90006,,
+E6,O9,O3,OWNS,lead,S90007,,

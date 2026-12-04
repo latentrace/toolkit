@@ -1,0 +1,42 @@
+# BB-5.8 host ICU-degraded fallback -- the exact set that loaded the followthemoney
+# 4.9.2 model on a Windows host on 2026-06-15 WITHOUT PyICU (an `icu` stub
+# substitutes; see host_degraded_bootstrap.sh). Installed with --no-deps so PyICU
+# (the only no-Windows-wheel C dependency) is never pulled. All others ship wheels.
+# This is the FALLBACK; the Docker image (requirements.txt) is the canonical stack.
+Jinja2==3.1.6
+Levenshtein==0.27.3
+MarkupSafe==3.0.3
+PyYAML==6.0.3
+RapidFuzz==3.14.5
+SQLAlchemy==2.0.51
+annotated-types==0.7.0
+babel==2.18.0
+banal==1.1.2
+certifi==2026.10.23
+chardet==7.4.3
+charset-normalizer==3.4.7
+click==8.4.1
+countrynames==1.17.0
+fingerprints==1.3.1
+followthemoney==4.9.2
+idna==3.18
+jellyfish==1.2.1
+networkx==3.4.2
+normality==3.1.0
+orjson==3.11.9
+phonenumbers==9.0.32
+prefixdate==0.5.0
+pydantic==2.13.4
+pydantic_core==2.46.4
+python-dateutil==2.9.0.post0
+python-stdnum==2.2
+pytz==2026.2
+rdflib==7.6.0
+requests==2.34.2
+rigour==2.1.2
+six==1.17.0
+text-unidecode==1.3
+typing-inspection==0.4.2
+typing_extensions==4.15.0
+tzdata==2026.2
+urllib3==2.8.0

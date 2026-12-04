@@ -1,0 +1,13 @@
+edge_id,source,target,relationship_canonical,original_verb,role,tier,source_ids,startDate,endDate
+E1,P90900,V1,OWNS,owns,member,corroborated,S1,2025-03-01,
+E2,P90900,V3,ORGANIZER_OF,organizer,organizer,corroborated,S2,2025-06-18,
+E3,P90901,V1,HOLDS_POSITION,manager,manager,tentative,S1,,
+E4,P90901,V2,HOLDS_POSITION,manager,manager,tentative,S1,,
+E5,P90902,V1,HOLDS_POSITION,director,director,tentative,S1,2019,
+E6,P90902,V4,HOLDS_POSITION,director,director,tentative,S3,2018-01-01,2024-06-01
+E7,O90903,V2,OWNS,owns,,tentative,S1,,
+E8,O90903,V4,OWNS,owns,,tentative,S3,,
+E9,P90904,V1,REGISTERED_AGENT,agent,,tentative,S1,,
+E10,P90904,V3,REGISTERED_AGENT,agent,,tentative,S2,,
+E11,P90905,V5,OWNS,owns,member,tentative,S1,2025-04-05,
+E12,P90905,V3,HOLDS_POSITION,manager,manager,tentative,S2,2025-05-01,

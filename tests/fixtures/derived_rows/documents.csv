@@ -1,0 +1,7 @@
+doc_id,sourceUrl,notes,kind
+S1,https://efile.fara.gov/docs/1.pdf,,filing
+S2,https://efile.fara.gov/docs/2.pdf,,filing
+S3,https://efile.fara.gov/docs/3.pdf,,filing
+S4,https://efile.fara.gov/docs/4.pdf,,filing
+S5,https://www.example.org/copy.pdf,copy of a filing at efile.fara.gov,filing
+S6,https://efile.fara.gov/search?q=acme,,search_page

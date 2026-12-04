@@ -1,0 +1,8 @@
+Louisiana Secretary of State, business filings search (fictional fixture)
+| # | Entity name | Charter number | Type |
+| 1 | EXAMPLE NIGHTWATCH OF LOUISIANA, L.L.C. | 40000002K | LLC |
+Example Port Authority of Verity, Inc., charter 40000003N (certified packet)
+Registry rows: https://opencorporates.com/companies/us_ms/1099999 and https://opencorporates.com/companies/us_la/40000001K
+A Delaware row: https://opencorporates.com/companies/us_de/7654321
+Filer: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001234567 and https://www.sec.gov/Archives/edgar/data/1234567/000123456726000001/
+Case: [docket 9900337](https://www.courtlistener.com/docket/9900337/example-v-example/), live docket 6:26-cv-00001 (W.D. La.)

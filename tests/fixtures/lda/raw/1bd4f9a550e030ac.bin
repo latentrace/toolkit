@@ -1,0 +1,423 @@
+{
+ "count": 5,
+ "next": "https://lda.gov/api/v1/filings/?client_name=Skerrowmere&page=2&page_size=3",
+ "previous": null,
+ "results": [
+  {
+   "affiliated_organizations": [
+    {
+     "address_1": "100 Example Avenue",
+     "address_2": null,
+     "address_3": null,
+     "address_4": null,
+     "city": "Northmarch",
+     "country": "US",
+     "country_display": "United States of America",
+     "name": "QUILLMERE CAPITAL MANAGEMENT LP",
+     "ppb_city": null,
+     "ppb_country": "US",
+     "ppb_country_display": "United States of America",
+     "ppb_state": "DE",
+     "ppb_state_display": "Delaware",
+     "state": "DE",
+     "state_display": "Delaware",
+     "url": null,
+     "zip": "00001"
+    }
+   ],
+   "client": {
+    "client_government_entity": false,
+    "client_id": 910001,
+    "client_self_select": false,
+    "country": "US",
+    "country_display": "United States of America",
+    "effective_date": "2024-02-01",
+    "general_description": "Port terminal operator",
+    "id": 910001,
+    "name": "SKERROWMERE TERMINALS LLC",
+    "ppb_country": "US",
+    "ppb_country_display": "United States of America",
+    "ppb_state": "DE",
+    "ppb_state_display": "Delaware",
+    "state": "DE",
+    "state_display": "Delaware",
+    "url": "https://lda.gov/api/v1/clients/910001/"
+   },
+   "conviction_disclosures": [],
+   "dt_posted": "2025-04-20T10:00:00-04:00",
+   "expenses": null,
+   "expenses_method": null,
+   "expenses_method_display": null,
+   "filing_document_content_type": "text/html",
+   "filing_document_url": "https://lda.senate.gov/filings/public/filing/00000000-0000-4000-8000-000000000001/print/",
+   "filing_period": "first_quarter",
+   "filing_period_display": "1st Quarter (Jan 1 - Mar 31)",
+   "filing_type": "Q1",
+   "filing_type_display": "1st Quarter (Jan 1 - Mar 31) Report",
+   "filing_uuid": "00000000-0000-4000-8000-000000000001",
+   "filing_year": 2025,
+   "foreign_entities": [
+    {
+     "address": "1 Example Lane",
+     "city": "Eastvale",
+     "contribution": "0.00",
+     "country": "GB",
+     "country_display": "United Kingdom",
+     "name": "ASHGROVE KILN GROUP LTD",
+     "ownership_percentage": "25",
+     "ppb_city": "Eastvale",
+     "ppb_country": "GB",
+     "ppb_country_display": "United Kingdom",
+     "ppb_state": null,
+     "ppb_state_display": null,
+     "state": null,
+     "state_display": null
+    }
+   ],
+   "income": "40000.00",
+   "lobbying_activities": [
+    {
+     "description": "Harbor concession and ferry service appropriations (fixture)",
+     "foreign_entity_issues": null,
+     "general_issue_code": "TRA",
+     "general_issue_code_display": "Transportation",
+     "government_entities": [
+      {
+       "id": 1,
+       "name": "SENATE"
+      },
+      {
+       "id": 2,
+       "name": "HOUSE OF REPRESENTATIVES"
+      }
+     ],
+     "lobbyists": [
+      {
+       "covered_position": "Deputy Director, Fixture Concession Office",
+       "lobbyist": {
+        "first_name": "TEODOR",
+        "id": 920001,
+        "last_name": "HALE",
+        "middle_name": null,
+        "nickname": null,
+        "prefix": null,
+        "prefix_display": null,
+        "suffix": null,
+        "suffix_display": null
+       },
+       "new": false
+      },
+      {
+       "covered_position": null,
+       "lobbyist": {
+        "first_name": "INES",
+        "id": 920002,
+        "last_name": "VARGA",
+        "middle_name": null,
+        "nickname": null,
+        "prefix": null,
+        "prefix_display": null,
+        "suffix": null,
+        "suffix_display": null
+       },
+       "new": false
+      }
+     ]
+    }
+   ],
+   "posted_by_name": "FIXTURE FILER",
+   "registrant": {
+    "address_1": "100 Example Avenue",
+    "address_2": null,
+    "address_3": null,
+    "address_4": null,
+    "city": "Northmarch",
+    "contact_name": "FIXTURE CONTACT",
+    "contact_telephone": "(fixture)",
+    "country": "US",
+    "country_display": "United States of America",
+    "description": null,
+    "dt_updated": "2025-01-15T09:00:00-05:00",
+    "house_registrant_id": 990001,
+    "id": 900001,
+    "name": "HALE VARGA PUBLIC AFFAIRS LLC",
+    "ppb_country": "US",
+    "ppb_country_display": "United States of America",
+    "state": "DC",
+    "state_display": "District of Columbia",
+    "url": "https://lda.gov/api/v1/registrants/900001/",
+    "zip": "00001"
+   },
+   "registrant_address_1": "100 Example Avenue",
+   "registrant_address_2": null,
+   "registrant_city": "Northmarch",
+   "registrant_country": "United States of America",
+   "registrant_different_address": null,
+   "registrant_ppb_country": null,
+   "registrant_state": "DC",
+   "registrant_zip": "00001",
+   "termination_date": null,
+   "url": "https://lda.gov/api/v1/filings/00000000-0000-4000-8000-000000000001/"
+  },
+  {
+   "affiliated_organizations": [
+    {
+     "address_1": "100 Example Avenue",
+     "address_2": null,
+     "address_3": null,
+     "address_4": null,
+     "city": "Northmarch",
+     "country": "US",
+     "country_display": "United States of America",
+     "name": "QUILLMERE CAPITAL MANAGEMENT LP",
+     "ppb_city": null,
+     "ppb_country": "US",
+     "ppb_country_display": "United States of America",
+     "ppb_state": "DE",
+     "ppb_state_display": "Delaware",
+     "state": "DE",
+     "state_display": "Delaware",
+     "url": null,
+     "zip": "00001"
+    }
+   ],
+   "client": {
+    "client_government_entity": false,
+    "client_id": 910001,
+    "client_self_select": false,
+    "country": "US",
+    "country_display": "United States of America",
+    "effective_date": "2024-02-01",
+    "general_description": "Port terminal operator",
+    "id": 910001,
+    "name": "SKERROWMERE TERMINALS LLC",
+    "ppb_country": "US",
+    "ppb_country_display": "United States of America",
+    "ppb_state": "DE",
+    "ppb_state_display": "Delaware",
+    "state": "DE",
+    "state_display": "Delaware",
+    "url": "https://lda.gov/api/v1/clients/910001/"
+   },
+   "conviction_disclosures": [],
+   "dt_posted": "2025-05-20T10:00:00-04:00",
+   "expenses": null,
+   "expenses_method": null,
+   "expenses_method_display": null,
+   "filing_document_content_type": "text/html",
+   "filing_document_url": "https://lda.senate.gov/filings/public/filing/00000000-0000-4000-8000-000000000002/print/",
+   "filing_period": "second_quarter",
+   "filing_period_display": "2nd Quarter (Apr 1 - June 30)",
+   "filing_type": "Q2",
+   "filing_type_display": "2nd Quarter (Apr 1 - June 30) Report",
+   "filing_uuid": "00000000-0000-4000-8000-000000000002",
+   "filing_year": 2025,
+   "foreign_entities": [
+    {
+     "address": "1 Example Lane",
+     "city": "Eastvale",
+     "contribution": "0.00",
+     "country": "GB",
+     "country_display": "United Kingdom",
+     "name": "ASHGROVE KILN GROUP LTD",
+     "ownership_percentage": "25",
+     "ppb_city": "Eastvale",
+     "ppb_country": "GB",
+     "ppb_country_display": "United Kingdom",
+     "ppb_state": null,
+     "ppb_state_display": null,
+     "state": null,
+     "state_display": null
+    }
+   ],
+   "income": "40000.00",
+   "lobbying_activities": [
+    {
+     "description": "Harbor concession and ferry service appropriations (fixture)",
+     "foreign_entity_issues": null,
+     "general_issue_code": "TRA",
+     "general_issue_code_display": "Transportation",
+     "government_entities": [
+      {
+       "id": 1,
+       "name": "SENATE"
+      },
+      {
+       "id": 2,
+       "name": "HOUSE OF REPRESENTATIVES"
+      }
+     ],
+     "lobbyists": [
+      {
+       "covered_position": null,
+       "lobbyist": {
+        "first_name": "TEODOR",
+        "id": 920001,
+        "last_name": "HALE",
+        "middle_name": null,
+        "nickname": null,
+        "prefix": null,
+        "prefix_display": null,
+        "suffix": null,
+        "suffix_display": null
+       },
+       "new": false
+      },
+      {
+       "covered_position": null,
+       "lobbyist": {
+        "first_name": "INES",
+        "id": 920002,
+        "last_name": "VARGA",
+        "middle_name": null,
+        "nickname": null,
+        "prefix": null,
+        "prefix_display": null,
+        "suffix": null,
+        "suffix_display": null
+       },
+       "new": false
+      }
+     ]
+    }
+   ],
+   "posted_by_name": "FIXTURE FILER",
+   "registrant": {
+    "address_1": "100 Example Avenue",
+    "address_2": null,
+    "address_3": null,
+    "address_4": null,
+    "city": "Northmarch",
+    "contact_name": "FIXTURE CONTACT",
+    "contact_telephone": "(fixture)",
+    "country": "US",
+    "country_display": "United States of America",
+    "description": null,
+    "dt_updated": "2025-01-15T09:00:00-05:00",
+    "house_registrant_id": 990001,
+    "id": 900001,
+    "name": "HALE VARGA PUBLIC AFFAIRS LLC",
+    "ppb_country": "US",
+    "ppb_country_display": "United States of America",
+    "state": "DC",
+    "state_display": "District of Columbia",
+    "url": "https://lda.gov/api/v1/registrants/900001/",
+    "zip": "00001"
+   },
+   "registrant_address_1": "100 Example Avenue",
+   "registrant_address_2": null,
+   "registrant_city": "Northmarch",
+   "registrant_country": "United States of America",
+   "registrant_different_address": null,
+   "registrant_ppb_country": null,
+   "registrant_state": "DC",
+   "registrant_zip": "00001",
+   "termination_date": null,
+   "url": "https://lda.gov/api/v1/filings/00000000-0000-4000-8000-000000000002/"
+  },
+  {
+   "affiliated_organizations": [],
+   "client": {
+    "client_government_entity": false,
+    "client_id": 910001,
+    "client_self_select": false,
+    "country": "US",
+    "country_display": "United States of America",
+    "effective_date": "2024-02-01",
+    "general_description": "Port terminal operator",
+    "id": 910001,
+    "name": "SKERROWMERE TERMINALS LLC",
+    "ppb_country": "US",
+    "ppb_country_display": "United States of America",
+    "ppb_state": "DE",
+    "ppb_state_display": "Delaware",
+    "state": "DE",
+    "state_display": "Delaware",
+    "url": "https://lda.gov/api/v1/clients/910001/"
+   },
+   "conviction_disclosures": [],
+   "dt_posted": "2025-06-20T10:00:00-04:00",
+   "expenses": null,
+   "expenses_method": null,
+   "expenses_method_display": null,
+   "filing_document_content_type": "text/html",
+   "filing_document_url": "https://lda.senate.gov/filings/public/filing/00000000-0000-4000-8000-000000000003/print/",
+   "filing_period": "second_quarter",
+   "filing_period_display": "2nd Quarter (Apr 1 - June 30)",
+   "filing_type": "Q2",
+   "filing_type_display": "2nd Quarter (Apr 1 - June 30) Report",
+   "filing_uuid": "00000000-0000-4000-8000-000000000003",
+   "filing_year": 2025,
+   "foreign_entities": [],
+   "income": "15000.00",
+   "lobbying_activities": [
+    {
+     "description": "Harbor concession and ferry service appropriations (fixture)",
+     "foreign_entity_issues": null,
+     "general_issue_code": "TRA",
+     "general_issue_code_display": "Transportation",
+     "government_entities": [
+      {
+       "id": 1,
+       "name": "SENATE"
+      },
+      {
+       "id": 2,
+       "name": "HOUSE OF REPRESENTATIVES"
+      }
+     ],
+     "lobbyists": [
+      {
+       "covered_position": null,
+       "lobbyist": {
+        "first_name": "MARISOL",
+        "id": 920003,
+        "last_name": "OKAFOR",
+        "middle_name": null,
+        "nickname": null,
+        "prefix": null,
+        "prefix_display": null,
+        "suffix": null,
+        "suffix_display": null
+       },
+       "new": false
+      }
+     ]
+    }
+   ],
+   "posted_by_name": "FIXTURE FILER",
+   "registrant": {
+    "address_1": "100 Example Avenue",
+    "address_2": null,
+    "address_3": null,
+    "address_4": null,
+    "city": "Northmarch",
+    "contact_name": "FIXTURE CONTACT",
+    "contact_telephone": "(fixture)",
+    "country": "US",
+    "country_display": "United States of America",
+    "description": null,
+    "dt_updated": "2025-01-15T09:00:00-05:00",
+    "house_registrant_id": 990002,
+    "id": 900002,
+    "name": "OKAFOR STRATEGIES INC",
+    "ppb_country": "US",
+    "ppb_country_display": "United States of America",
+    "state": "DC",
+    "state_display": "District of Columbia",
+    "url": "https://lda.gov/api/v1/registrants/900002/",
+    "zip": "00001"
+   },
+   "registrant_address_1": "100 Example Avenue",
+   "registrant_address_2": null,
+   "registrant_city": "Northmarch",
+   "registrant_country": "United States of America",
+   "registrant_different_address": null,
+   "registrant_ppb_country": null,
+   "registrant_state": "DC",
+   "registrant_zip": "00001",
+   "termination_date": null,
+   "url": "https://lda.gov/api/v1/filings/00000000-0000-4000-8000-000000000003/"
+  }
+ ]
+}

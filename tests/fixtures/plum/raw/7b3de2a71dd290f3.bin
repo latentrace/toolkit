@@ -1,0 +1,42 @@
+{
+ "carryOverCount": 0,
+ "results": [
+  {
+   "agencyId": 90009,
+   "agencyName": "FIXTURE DEPARTMENT",
+   "certificationDate": "2026-06-10T00:00:00",
+   "componentNames": [
+    {
+     "componentId": 91009,
+     "componentName": "FIXTURE DEPARTMENT",
+     "positions": [
+      {
+       "expirationDate": null,
+       "hasManyIncumbenciesForPosition": false,
+       "hasManyPositionsForIncumbency": false,
+       "id": 9700009,
+       "incumbentBeginDate": null,
+       "incumbentVacateDate": null,
+       "individualId": 0,
+       "isActing": "N",
+       "isHistoricalIncumbency": "N",
+       "isPerformingDutiesOf": "N",
+       "levelGradePay": "I",
+       "location": "Northmarch",
+       "nameOfIncumbent": "",
+       "payPlan": "EX",
+       "pbPubIncumbencyId": null,
+       "positionId": 900109,
+       "positionStatus": "V",
+       "positionTitle": "SECRETARY OF STATE",
+       "salary": null,
+       "tenure": null,
+       "typeOfAppointment": "PAS"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "rowCount": 1
+}

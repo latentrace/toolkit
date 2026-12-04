@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html><body><table><tbody>
+<tr class="pr-list-page-row">
+  <td class="views-field views-field-field-publish-date"><time datetime="2024-01-31T16:05:00Z" class="datetime">Jan. 31, 2024</time></td>
+  <td class="views-field views-field-field-release-file-number"><div class='release-view__respondents'><a href='/enforcement-litigation/litigation-releases/lr-25935'>Harrow Mills Corp and Tobias Wrenfield</a></div>
+  <div class="view-table_subfield view-table_subfield_release_number">
+    <span class="view-table_subfield_label">Release No.</span>
+    <span class="view-table_subfield_value">LR-25935</span>
+  </div>
+  </td>
+</tr>
+<tr class="pr-list-page-row">
+  <td class="views-field views-field-field-publish-date"><time datetime="2024-01-18T14:30:00Z" class="datetime">Jan. 18, 2024</time></td>
+  <td class="views-field views-field-field-release-file-number"><div class='release-view__respondents'><a href='/enforcement-litigation/litigation-releases/lr-90002'>Merrowgate Marine LLC</a></div>
+  <div class="view-table_subfield view-table_subfield_release_number">
+    <span class="view-table_subfield_label">Release No.</span>
+    <span class="view-table_subfield_value">LR-90002</span>
+  </div>
+  </td>
+</tr>
+<tr class="pr-list-page-row">
+  <td class="views-field views-field-field-publish-date"><time datetime="2024-01-09T11:00:00Z" class="datetime">Jan. 9, 2024</time></td>
+  <td class="views-field views-field-field-release-file-number"><div class='release-view__respondents'><a href='/enforcement-litigation/litigation-releases/lr-90001'>Ines Varga</a></div>
+  <div class="view-table_subfield view-table_subfield_release_number">
+    <span class="view-table_subfield_label">Release No.</span>
+    <span class="view-table_subfield_value">LR-90001</span>
+  </div>
+  </td>
+</tr>
+</tbody></table>
+</body></html>

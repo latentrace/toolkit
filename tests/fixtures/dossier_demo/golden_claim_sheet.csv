@@ -1,0 +1,23 @@
+claim_id,subject_anchor,statement,claim_type,node_ids,edge_ids,source_ids,tier,has_primary_source,chip,section,evidence_note
+C0001,P90001,Avery Lindqvist founded Lindqvist Marine Engineering LLC.,holding,P90001;O90001,E90001,S90004,corroborated,False,[[Secondary]],HOLDINGS / AFFILIATIONS,src=S90004
+C0002,P90001,Avery Lindqvist holds a position at Northmarch Harbor Commission.,appointment,P90001;O90002,E90002,S90001,ground_truth,True,[[Primary]],REVOLVING DOOR / CONFLICTS,src=S90001
+C0003,P90001,Avery Lindqvist owns Lindqvist Marine Engineering LLC.,holding,P90001;O90001,E90003,S90002,ground_truth,True,[[Primary]],HOLDINGS / AFFILIATIONS,src=S90002
+C0004,P90001,Avery Lindqvist holds an interest in Quillmere Capital Partners II LP.,holding,P90001;O90101,E90004,S90002,ground_truth,True,[[Primary]],HOLDINGS / AFFILIATIONS,src=S90002
+C0005,P90001,Avery Lindqvist holds an asset in Lindqvist Household Investment Account.,holding,P90001;O90031,E90005,S90002,ground_truth,True,[[Primary]],HOLDINGS / AFFILIATIONS,src=S90002
+C0006,P90001,Callum Desrosiers appointed Avery Lindqvist.,appointment,P90005;P90001,E90006,S90001,ground_truth,True,[[Primary]],REVOLVING DOOR / CONFLICTS,src=S90001
+C0007,P90001,Avery Lindqvist participated in Harbor Commission vote of 12 March 2024.,relationship,P90001;O90091,E90007,S90006,ground_truth,True,[[Primary]],POWER MAP - NODES & EDGES,src=S90006 [UNRESOLVED_ID]
+C0008,P90001,Avery Lindqvist holds an interest in Skerrowmere Terminals LLC.,holding,P90001;O90003,E90008,S90002;S90012,corroborated,True,[[Primary]],HOLDINGS / AFFILIATIONS,src=S90002;S90012 [HUMAN_LIFT_CANDIDATE]
+C0009,P90001,Avery Lindqvist met with Bartholomew Ixworth.,relationship,P90001;P90007,E90009,S90017,ground_truth,True,[[Primary]],POWER MAP - NODES & EDGES,src=S90017 [VERB_PHRASE_DEFAULT] [UNRESOLVED_ID]
+C0010,P90001,Avery Lindqvist signed Harbor Street Terminal Concession.,relationship,P90001;D90001,E90010,S90008,ground_truth,True,[[Primary]],POWER MAP - NODES & EDGES,src=S90008 [VERB_PHRASE_DEFAULT] [UNRESOLVED_ID]
+C0011,P90001,Avery Lindqvist named in Harrow Mills Corp v. Northmarch Harbor Commission.,court,P90001;O90092,E90012,S90009;S90010,ground_truth,True,[[Primary]],ADVERSE RECORDS,src=S90009;S90010 [VERB_PHRASE_DEFAULT]
+C0012,P90001,Northmarch Office of Public Ethics investigated Avery Lindqvist.,court,O90204;P90001,E90013,S90005,tentative,False,[[Secondary]],ADVERSE RECORDS,src=S90005
+C0013,P90001,Wilhelmina Aldergrove criticized Avery Lindqvist.,relationship,P90010;P90001,E90014,S90021,corroborated,False,[[Secondary]],POWER MAP - NODES & EDGES,src=S90021 [UNRESOLVED_ID]
+C0014,P90001,"Avery Lindqvist donated to Desrosiers for Northmarch Committee ($2,500).",donation,P90001;O90206,E90015,S90013,ground_truth,True,[[Primary]],POLITICAL DONATIONS,src=S90013
+C0015,P90001,Avery Lindqvist is related to Sunniva Lindqvist.,relationship,P90001;P90013,E90016,S90002,ground_truth,True,[[Primary]],POWER MAP - NODES & EDGES,src=S90002 [UNRESOLVED_ID]
+C0016,P90001,Avery Lindqvist has a spouse who holds an asset in Ashgrove Kiln Group 4.5 Percent Bond 2030.,holding,P90001;O90036,E90017,S90002,ground_truth,True,[[Primary]],HOLDINGS / AFFILIATIONS,src=S90002
+C0017,P90001,Avery Lindqvist held a position at Lindqvist Marine Engineering LLC.,holding,P90001;O90001,E90018,S90002,ground_truth,True,[[Primary]],HOLDINGS / AFFILIATIONS,src=S90002
+C0018,P90001,Ines Varga is related to Avery Lindqvist.,relationship,P90004;P90001,E90019,,lead,False,[[Inferred]],POWER MAP - NODES & EDGES,src=NONE [UNRESOLVED_ID]
+C0019,P90001,Avery Lindqvist has a documented conflict with Skerrowmere Terminals LLC.,relationship,P90001;O90003,E90084,S90021,corroborated,False,[[Secondary]],POWER MAP - NODES & EDGES,src=S90021
+C0020,P90001,Northmarch Harbor Revenue Bond 2031 is an underlying asset of Avery Lindqvist.,holding,O90032;P90001,E90109,S90002,lead,True,[[Primary]],HOLDINGS / AFFILIATIONS,src=S90002 [LEAF]
+C0021,P90001,Quillmere Capital Partners II LP Units is an underlying asset of Avery Lindqvist.,holding,O90035;P90001,E90110,S90002,lead,True,[[Primary]],HOLDINGS / AFFILIATIONS,src=S90002 [LEAF]
+C0022,P90001,Lindqvist Household Investment Account is an underlying asset of Avery Lindqvist.,holding,O90031;P90001,E90112,S90002,lead,True,[[Primary]],HOLDINGS / AFFILIATIONS,src=S90002 [LEAF]

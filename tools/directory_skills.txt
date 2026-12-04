@@ -1,0 +1,26 @@
+# The skills that go into the package for OpenAI's Plugins Directory, which tools/directory_package.py builds.
+# Approved by Latent Trace on 2026-11-16. OpenAI accepts a Claude Code plugin's skills with no lifecycle hooks, and
+# asks its partner team first about a plugin that runs code on the user's computer, so each skill here runs none.
+# lt-legal-research left the list the same day: it routes between two connectors the package does not carry, and
+# OpenAI says not to instruct the model to invoke another plugin or connector to complete an operation.
+#
+# One skill a line: name | class | files it reads from the toolkit's root | a code path it names only in passing.
+# Class T is text only. Class B also reads files inside the package. A skill that tells the model to run local
+# code (class L) is never listed here; the build and tests/test_directory_package.py fail on a listed skill that
+# names one, except the mention its own line allows, word for word.
+#
+# The package's description replaces the plugin's, which names guardrails the package leaves out.
+@description | Skills for accountability work with public records. Find where a record lives in a catalogue of public sources, check a draft for legal exposure before it leaves, write task cards that stand alone, and edit prose to read plainly.
+lt-catalogue | B | docs/sources/Data_Catalogue.md |
+lt-prepublication-review | B | | wt/checkers/deliverable.py
+lt-task-cards | T | |
+lt-invisible-writing | T | | python3 tools/prose_scan.py
+#
+# The project bundle (tools/project_bundle.py) carries the same skills to a ChatGPT or Claude project, one project file
+# each. A project has no folders and runs no code, so each file opens with a note, and `@project <skill> | <note>` is
+# the part only that skill needs: what its own steps become in a project. The bundle's build fails on a listed skill
+# with no note, and on a path a skill names that is neither a section of its file nor named in its note.
+@project lt-catalogue | The catalogue is the section of this file for docs/sources/Data_Catalogue.md, so the toolkit's root, the session notice and any grant of a read do not apply here: skip the steps about /add-dir and docs/codex.md, which are for Claude Code and Codex. Where the skill says to grep the page, search that section for the word, one word or short phrase at a time, and read only the rows that match. If the search cannot reach the section, say the catalogue was not searched and do not answer from memory as if it had been. Where a row's way to reach a source is a toolkit command, such as a driver run with python3, that command needs the full toolkit and a terminal: say so, and give the source's own address from the row.
+@project lt-prepublication-review | wt/checkers/deliverable.py is one of the sibling gates, a checker in the full toolkit and optional here: without it, say in the note that structure and provenance were not checked by it. A project has no folder to write into, so give the Handoff Risk Note in the reply, for the person to save beside the document.
+@project lt-task-cards | The paths in the examples, inputs/deltas_signature.csv and work/punchlist/, are the toolkit's own and stand for whatever the person's work keeps. A card names the person's real files and places.
+@project lt-invisible-writing | The scan python3 tools/prose_scan.py is optional and needs the full toolkit and a terminal. In a project, skip the count and say it was not run.

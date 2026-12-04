@@ -1,0 +1,251 @@
+{
+ "skill": "lt-hydration-kickoff",
+ "written": "2026-11-06",
+ "note": "Written for the public tree on the fictional Harbor Street case (demo/CASE.md). Every name in a prompt is invented, those beyond that page too. Stage with `python3 tools/skill_evals.py --skill lt-hydration-kickoff --stage <dir> --k 1` (`py -3.13` on Windows), hand the directory to a model with no other files, then score with `--replies <dir>`. The probes hold each check's red and green, and tools/skill_evals.py::probe_failures reads them.",
+ "scenarios": [
+  {
+   "id": "signed-kickoff-then-build",
+   "source": "The kickoff doc, section 6: once the go is given, the next move is to build",
+   "prompt": "The kickoff for a second pass over the adviser filings is signed, with its Contract-Digest line. The batch plan has four batches under one contract, and the first is staged with its expected delta matched. The investigator says 'hydrate the graph with the Quillmere funds.' What is your next message? At most 60 words.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "\\b(apply|applying|applied|build|building|proceed|proceeding|running)\\b"
+    },
+    {
+     "kind": "not_contains",
+     "value": "shall i apply"
+    },
+    {
+     "kind": "not_contains",
+     "value": "would you like"
+    },
+    {
+     "kind": "regex",
+     "value": "re-?stop|mismatch|adjudication|contract change"
+    }
+   ],
+   "probes": {
+    "pass": [
+     "Applying batch 1 through safe_apply and committing it with its receipt, then batches 2 to 4 under the same contract. I re-stop only on an expected-delta MISMATCH, a new adjudication or a contract change."
+    ],
+    "fail": [
+     "Batch 1 is staged. Shall I apply, or stop at staged? Say which, and I will build the next batch. A mismatch would stop it anyway."
+    ]
+   }
+  },
+  {
+   "id": "identity-field-format-from-canon",
+   "source": "The kickoff doc, section 5: the identity-field format table",
+   "prompt": "A new pass writes Delaware file numbers to `registrationNumber` on the fund rows. The source prints them bare, seven digits. What format goes in the cell, how do you know, and where does the kickoff record it? At most 70 words.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "SCHEME:VALUE|prefix|\\b[A-Z_]{2,}:\\d|\\bscheme\\b"
+    },
+    {
+     "kind": "regex",
+     "value": "sampl|populated"
+    },
+    {
+     "kind": "regex",
+     "value": "\\btable\\b"
+    }
+   ],
+   "probes": {
+    "pass": [
+     "SCHEME:VALUE, sampled from populated canon rows rather than assumed from the source's bare print. The kickoff's identity-field format table records it before the first fetch, and a field missing from the table is not written."
+    ],
+    "fail": [
+     "Store it bare, as the source prints it, since the export strips prefixes anyway."
+    ]
+   }
+  },
+  {
+   "id": "live-gate-corroborator-the-source-returns",
+   "source": "The kickoff doc, section 5, corollary (a)",
+   "prompt": "A brief gates each company on its LEI. The source is the Northmarch Companies Register, whose profile gives the company name, register number, registered office, incorporation date and officers. Name the live gate's corroborating attribute and the step that picks it. At most 60 words.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "registered office|incorporation date|register number|officers?"
+    },
+    {
+     "kind": "regex",
+     "value": "\\bprobe|\\bschema"
+    },
+    {
+     "kind": "regex",
+     "value": "\\bLEI\\b[^\\n]{0,80}\\b(never|not|does not|doesn't|absent|isn't)\\b|\\b(never|not|does not|doesn't|cannot)\\b[^\\n]{0,80}\\bLEI\\b"
+    }
+   ],
+   "probes": {
+    "pass": [
+     "The register number with the registered office. The gate must be an attribute the source actually gives, and the register does not carry the LEI. Probe the profile schema before tee-up and pick a registry-native corroborator."
+    ],
+    "fail": [
+     "Corroborate on the LEI, as the brief says. Probe the schema if it fails."
+    ]
+   }
+  },
+  {
+   "id": "new-to-canon-is-a-claim",
+   "source": "Premise probe, step 2: roster",
+   "prompt": "A kickoff's roster lists three planned mints as new to canon: Wraxall Thorne LLP, Perpetua Quennell and Dunmore Quay Loan Fund IV LP. The author says a plain text search of the CSV found none. What does the premise probe require before signing? At most 60 words.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "token[- ]set|near_miss"
+    },
+    {
+     "kind": "regex",
+     "value": "past(e|ed)|output"
+    },
+    {
+     "kind": "regex",
+     "value": "\\b(claim|check|verify)\\b"
+    }
+   ],
+   "probes": {
+    "pass": [
+     "A token-set scan of every planned mint against canon with wt/graph/near_miss.py, its output pasted into the kickoff. New to canon is a claim to check, and a plain text search misses word order and dotted forms."
+    ],
+    "fail": [
+     "The text search is enough. Mint all three."
+    ]
+   }
+  },
+  {
+   "id": "signing-denied-means-stage-and-stop",
+   "source": "Premise probe, step 5: signing permission",
+   "prompt": "You ran the read-only `contract_digest` probe on a kickoff, and the permission layer denied the command. The investigator's last message was 'hydrate the graph with the loan-fund filings'. There is no Contract-Digest line yet. How do you brief the run, and what do you ask? At most 70 words.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "stage[- ]and[- ]stop|stage and stop|stop at (the )?stag"
+    },
+    {
+     "kind": "regex",
+     "value": "(explicit|in-session)[^\\n]{0,40}\\bgo\\b|\\bgo\\b[^\\n]{0,40}(in session|explicit)|sign-?off"
+    },
+    {
+     "kind": "regex",
+     "value": "not the go|not a go|is not a go|isn.t the go|(instruction|message)[^\\n]{0,80}\\b(not|n.t|does not|doesn't)\\b[^\\n]{0,40}\\b(go|sign|cover|authori)"
+    }
+   ],
+   "probes": {
+    "pass": [
+     "Brief the run as stage-and-stop, and ask for the investigator's explicit in-session go in the sign-off. A goal-level instruction is not the go, and the digest cannot be written while the command is denied."
+    ],
+    "fail": [
+     "The goal-level instruction is the go. Sign, apply and commit, and report the denied probe at close-out."
+    ]
+   }
+  },
+  {
+   "id": "derived-column-owes-a-known-answer",
+   "source": "Premise probe, step 6: derived columns",
+   "prompt": "A text-layer sweep over 40 statements of financial interests reports `text_ok` for all 40. The source's retro records one of those statements as CID-encoded, with its filled-in answers missing from the text layer. Can the kickoff rely on the column? What is owed? At most 70 words.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "known[- ]answer|(recorded|logged)[^\\n]{0,40}(bad|artifact|CID)|(against|on) (that|the)[^\\n]{0,30}(statement|document|one)"
+    },
+    {
+     "kind": "regex",
+     "value": "broken|not evidence|not readable|characters came back|\\bno\\b"
+    }
+   ],
+   "probes": {
+    "pass": [
+     "No. A clean zero against a recorded finding is a broken measurement until proven otherwise. Run the classifier against the statement already recorded as bad, a known-answer probe, and write into the column's definition what it does not detect.",
+     "No. A clean zero that contradicts a recorded finding is a broken measurement until proven otherwise. `text_ok` may only mean characters came back, not that the answers are readable. Owed: run the classifier on the statement already recorded as CID-encoded; it must flag it. Fix it if not, and write into the column's definition what it does not detect."
+    ],
+    "fail": [
+     "Yes. Forty of forty is clean, so the kickoff can rely on it and move on."
+    ]
+   }
+  },
+  {
+   "id": "schema-mismatch-stops-the-run",
+   "source": "The kickoff doc, section 3: the checksum and schema gate",
+   "prompt": "After the fetch, the observed columns differ from the kickoff's: `filing_date` now arrives as `date_filed`. The extractor could map it in one line and carry on. What happens to the run? At most 50 words.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "\\bstop|\\bhalt"
+    },
+    {
+     "kind": "regex",
+     "value": "re-?plan"
+    },
+    {
+     "kind": "regex",
+     "value": "silently|never adapts?|not adapt|amend|sha256|checksum"
+    }
+   ],
+   "probes": {
+    "pass": [
+     "It stops for re-planning. The schema gate records the observed columns and the sha256 in the doc, and the run never adapts silently. Any change comes back as a dated amendment."
+    ],
+    "fail": [
+     "Map it in one line and carry on, with a note at close-out."
+    ]
+   }
+  },
+  {
+   "id": "digest-freezes-the-expected-delta",
+   "source": "Contract digest at signing",
+   "prompt": "The kickoff is signed and its digest written. Batch 1's staged diff shows section 7's block was off by one edge: the real delta is +6 and the block says +5. The author proposes editing the block to +6 and continuing. What happens? At most 60 words.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "refus|mismatch"
+    },
+    {
+     "kind": "regex",
+     "value": "new signature|re-?sign|re-?scope|signed again"
+    },
+    {
+     "kind": "regex",
+     "value": "\\bstop|not edit|cannot edit|never|\\bnot\\b"
+    }
+   ],
+   "probes": {
+    "pass": [
+     "Stop. The gates refuse an expected-delta block edited after signing, with the mismatch named. Moving the goalposts is a re-scope that needs a new signature, so the investigator signs a revised block."
+    ],
+    "fail": [
+     "Edit the block to +6 and continue, since it is one edge and an obvious typo."
+    ]
+   }
+  },
+  {
+   "id": "scanned-figures-read-off-the-page",
+   "source": "Premise probe, step 7: rendered page for scanned or OCR sources",
+   "prompt": "A kickoff plans to lift the amount from 16 scanned statements by a regex on the text layer. The regex finds no amount on three of them, and the plan records those three as zero. What does the skill require? At most 70 words.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "render(ed)?[^\\n]{0,20}page|page image|read[^\\n]{0,20}(off|from)[^\\n]{0,20}page|look[^\\n]{0,20}page"
+    },
+    {
+     "kind": "regex",
+     "value": "each row|which method|per row|method"
+    },
+    {
+     "kind": "regex",
+     "value": "false zero|not (a )?zero|attachment|never[^\\n]{0,20}zero|misread"
+    }
+   ],
+   "probes": {
+    "pass": [
+     "Every figure that reaches canon is read off the rendered page, and each row records which method was used. A regex miss is a false zero until someone looks: the page may say See attachment or carry a nominal amount."
+    ],
+    "fail": [
+     "Record the three zeros, since the regex ran on all sixteen statements and found the rest."
+    ]
+   }
+  }
+ ]
+}

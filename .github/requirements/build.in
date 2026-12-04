@@ -1,0 +1,2 @@
+# The build backend, as pyproject.toml names it. The hashed lock beside it is compiled from this file.
+hatchling==1.33.0

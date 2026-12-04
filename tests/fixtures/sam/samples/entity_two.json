@@ -1,0 +1,216 @@
+{
+ "entityData": [
+  {
+   "assertions": {
+    "disasterReliefData": {
+     "bondingFlag": null,
+     "disasterRegistryFlag": "NO",
+     "geographicalAreaServed": []
+    },
+    "ediInformation": {
+     "ediInformationFlag": "N"
+    },
+    "goodsAndServices": {
+     "naicsList": [
+      {
+       "naicsCode": "541512",
+       "naicsDescription": "Fixture industry",
+       "naicsException": null,
+       "sbaSmallBusiness": null
+      }
+     ],
+     "primaryNaics": "541512",
+     "pscList": []
+    }
+   },
+   "coreData": {
+    "businessTypes": {
+     "businessTypeList": [
+      {
+       "businessTypeCode": "2X",
+       "businessTypeDesc": "For Profit Organization"
+      }
+     ],
+     "sbaBusinessTypeList": []
+    },
+    "congressionalDistrict": "01",
+    "entityInformation": {
+     "entityDivisionName": null,
+     "entityDivisionNumber": null,
+     "entityStartDate": "1990-01-01",
+     "entityURL": "WWW.EXAMPLE.NET",
+     "fiscalYearEndCloseDate": "12/31",
+     "submissionDate": "2026-02-10"
+    },
+    "financialInformation": {
+     "creditCardUsage": "N",
+     "debtSubjectToOffset": null
+    },
+    "generalInformation": {
+     "countryOfIncorporationCode": "USA",
+     "countryOfIncorporationDesc": "UNITED STATES",
+     "entityStructureCode": "2L",
+     "entityStructureDesc": "Corporate Entity (Not Tax Exempt)",
+     "entityTypeCode": "F",
+     "entityTypeDesc": "Business or Organization",
+     "organizationStructureCode": "LL",
+     "organizationStructureDesc": "Limited Liability Company",
+     "profitStructureCode": "2X",
+     "profitStructureDesc": "For Profit Organization",
+     "stateOfIncorporationCode": "DE",
+     "stateOfIncorporationDesc": null
+    },
+    "mailingAddress": {
+     "addressLine1": "100 EXAMPLE ST",
+     "addressLine2": null,
+     "city": "Portland",
+     "countryCode": "USA",
+     "stateOrProvinceCode": "VA",
+     "zipCode": "00001",
+     "zipCodePlus4": "0001"
+    },
+    "physicalAddress": {
+     "addressLine1": "100 EXAMPLE ST",
+     "addressLine2": null,
+     "city": "Portland",
+     "countryCode": "USA",
+     "stateOrProvinceCode": "VA",
+     "zipCode": "00001",
+     "zipCodePlus4": "0001"
+    }
+   },
+   "entityRegistration": {
+    "activationDate": "2026-02-12",
+    "cageCode": "9DEM1",
+    "dbaName": null,
+    "dnbOpenData": null,
+    "dodaac": null,
+    "entityEFTIndicator": null,
+    "evsSource": null,
+    "exclusionStatusFlag": "N",
+    "exclusionURL": null,
+    "lastUpdateDate": "2026-02-10",
+    "legalBusinessName": "HARROW SYSTEMS LLC",
+    "publicDisplayFlag": "Y",
+    "purposeOfRegistrationCode": "Z2",
+    "purposeOfRegistrationDesc": "All Awards",
+    "registrationDate": "2010-03-01",
+    "registrationExpirationDate": "2027-02-09",
+    "registrationStatus": "Active",
+    "samRegistered": "Yes",
+    "ueiCreationDate": "2020-07-01",
+    "ueiExpirationDate": null,
+    "ueiSAM": "DEMOUEI90001",
+    "ueiStatus": "Active"
+   }
+  },
+  {
+   "assertions": {
+    "disasterReliefData": {
+     "bondingFlag": null,
+     "disasterRegistryFlag": "NO",
+     "geographicalAreaServed": []
+    },
+    "ediInformation": {
+     "ediInformationFlag": "N"
+    },
+    "goodsAndServices": {
+     "naicsList": [
+      {
+       "naicsCode": "541519",
+       "naicsDescription": "Fixture industry",
+       "naicsException": null,
+       "sbaSmallBusiness": null
+      }
+     ],
+     "primaryNaics": "541519",
+     "pscList": []
+    }
+   },
+   "coreData": {
+    "businessTypes": {
+     "businessTypeList": [
+      {
+       "businessTypeCode": "2X",
+       "businessTypeDesc": "For Profit Organization"
+      }
+     ],
+     "sbaBusinessTypeList": []
+    },
+    "congressionalDistrict": "02",
+    "entityInformation": {
+     "entityDivisionName": null,
+     "entityDivisionNumber": null,
+     "entityStartDate": "1990-01-02",
+     "entityURL": "http://www.example.com",
+     "fiscalYearEndCloseDate": "12/31",
+     "submissionDate": "2026-02-10"
+    },
+    "financialInformation": {
+     "creditCardUsage": "N",
+     "debtSubjectToOffset": null
+    },
+    "generalInformation": {
+     "countryOfIncorporationCode": "USA",
+     "countryOfIncorporationDesc": "UNITED STATES",
+     "entityStructureCode": "2L",
+     "entityStructureDesc": "Corporate Entity (Not Tax Exempt)",
+     "entityTypeCode": "F",
+     "entityTypeDesc": "Business or Organization",
+     "organizationStructureCode": "LL",
+     "organizationStructureDesc": "Limited Liability Company",
+     "profitStructureCode": "2X",
+     "profitStructureDesc": "For Profit Organization",
+     "stateOfIncorporationCode": "DE",
+     "stateOfIncorporationDesc": null
+    },
+    "mailingAddress": {
+     "addressLine1": "200 Example Rd Ste 1",
+     "addressLine2": null,
+     "city": "Bangor",
+     "countryCode": "USA",
+     "stateOrProvinceCode": "VA",
+     "zipCode": "00002",
+     "zipCodePlus4": "0001"
+    },
+    "physicalAddress": {
+     "addressLine1": "200 Example Rd Ste 1",
+     "addressLine2": null,
+     "city": "Bangor",
+     "countryCode": "USA",
+     "stateOrProvinceCode": "VA",
+     "zipCode": "00002",
+     "zipCodePlus4": "0001"
+    }
+   },
+   "entityRegistration": {
+    "activationDate": "2026-02-12",
+    "cageCode": "9DEM2",
+    "dbaName": null,
+    "dnbOpenData": null,
+    "dodaac": null,
+    "entityEFTIndicator": null,
+    "evsSource": null,
+    "exclusionStatusFlag": "N",
+    "exclusionURL": null,
+    "lastUpdateDate": "2026-02-10",
+    "legalBusinessName": "QUILL SYSTEMS CORPORATION",
+    "publicDisplayFlag": "Y",
+    "purposeOfRegistrationCode": "Z2",
+    "purposeOfRegistrationDesc": "All Awards",
+    "registrationDate": "2010-03-01",
+    "registrationExpirationDate": "2027-02-09",
+    "registrationStatus": "Active",
+    "samRegistered": "Yes",
+    "ueiCreationDate": "2020-07-01",
+    "ueiExpirationDate": null,
+    "ueiSAM": "DEMOUEI90002",
+    "ueiStatus": "Active"
+   }
+  }
+ ],
+ "links": {
+  "selfLink": "https://api.sam.gov/entity-information/v3/entities?ueiSAM=%5BDEMOUEI90001~DEMOUEI90002%5D&page=0&size=10"
+ },
+ "totalRecords": 2
+}

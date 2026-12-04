@@ -1,0 +1,26 @@
+# Dependabot for the public tree: the Python pins at the root and the hashed locks under .github/requirements/, and
+# the actions the workflows pin by commit. A version update is a pull request a maintainer reviews like any other.
+# A new release waits seven days before it is proposed, so a poisoned upload has time to be found and pulled first.
+# Security updates are not held back. After a pin moves at the root, regenerate the lock with the command in its
+# header (tests/test_workflows.py is red until the two agree).
+version: 2
+updates:
+  - package-ecosystem: pip
+    directories: ["/", "/.github/requirements"]
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    groups:
+      python:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]

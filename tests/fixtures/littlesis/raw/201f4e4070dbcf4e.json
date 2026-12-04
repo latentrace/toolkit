@@ -1,0 +1,158 @@
+{
+ "data": [
+  {
+   "attributes": {
+    "amount": 250000000,
+    "category_id": 6,
+    "currency": "USD",
+    "description": "Construction award (SYNTHETIC FIXTURE)",
+    "description1": "Client",
+    "description2": "Contractor",
+    "end_date": "",
+    "entity1_id": 501,
+    "entity2_id": 101,
+    "id": 9003,
+    "is_current": null,
+    "start_date": ""
+   },
+   "id": 9003,
+   "links": {
+    "self": "https://littlesis.org/relationships/9003"
+   },
+   "type": "relationships"
+  },
+  {
+   "attributes": {
+    "amount": null,
+    "category_id": 5,
+    "currency": null,
+    "description": "",
+    "description1": "Donor",
+    "description2": "",
+    "end_date": "",
+    "entity1_id": 101,
+    "entity2_id": 201,
+    "id": 9004,
+    "is_current": null,
+    "start_date": "2025-10-00"
+   },
+   "id": 9004,
+   "links": {
+    "self": "https://littlesis.org/relationships/9004"
+   },
+   "type": "relationships"
+  },
+  {
+   "attributes": {
+    "amount": null,
+    "category_id": 2,
+    "currency": null,
+    "description": "",
+    "description1": "Alumnus",
+    "description2": "",
+    "end_date": "",
+    "entity1_id": 301,
+    "entity2_id": 999,
+    "id": 9005,
+    "is_current": null,
+    "start_date": ""
+   },
+   "id": 9005,
+   "links": {
+    "self": "https://littlesis.org/relationships/9005"
+   },
+   "type": "relationships"
+  },
+  {
+   "attributes": {
+    "amount": null,
+    "category_id": 12,
+    "currency": null,
+    "description": "",
+    "description1": "self",
+    "description2": "",
+    "end_date": "",
+    "entity1_id": 101,
+    "entity2_id": 101,
+    "id": 9006,
+    "is_current": null,
+    "start_date": ""
+   },
+   "id": 9006,
+   "links": {
+    "self": "https://littlesis.org/relationships/9006"
+   },
+   "type": "relationships"
+  }
+ ],
+ "included": [
+  {
+   "attributes": {
+    "aliases": [],
+    "blurb": "(SYNTHETIC FIXTURE)",
+    "id": 501,
+    "name": "Northmarch Regional Authority",
+    "primary_ext": "Org",
+    "types": [
+     "GovernmentBody"
+    ]
+   },
+   "id": 501,
+   "links": {
+    "self": "https://littlesis.org/entities/501"
+   },
+   "type": "entities"
+  },
+  {
+   "attributes": {
+    "aliases": [],
+    "blurb": "(SYNTHETIC FIXTURE)",
+    "id": 201,
+    "name": "Trust for the Harbor Green",
+    "primary_ext": "Org",
+    "types": [
+     "Organization"
+    ]
+   },
+   "id": 201,
+   "links": {
+    "self": "https://littlesis.org/entities/201"
+   },
+   "type": "entities"
+  },
+  {
+   "attributes": {
+    "aliases": [],
+    "blurb": "(SYNTHETIC FIXTURE)",
+    "id": 999,
+    "name": "Fixture University",
+    "primary_ext": "Org",
+    "types": []
+   },
+   "id": 999,
+   "links": {
+    "self": "https://littlesis.org/entities/999"
+   },
+   "type": "entities"
+  },
+  {
+   "attributes": {
+    "aliases": [],
+    "blurb": "(SYNTHETIC FIXTURE)",
+    "id": 301,
+    "name": "Corwin Thackeray",
+    "primary_ext": "Person",
+    "types": []
+   },
+   "id": 301,
+   "links": {
+    "self": "https://littlesis.org/entities/301"
+   },
+   "type": "entities"
+  }
+ ],
+ "meta": {
+  "currentPage": 2,
+  "pageCount": 2
+ }
+}

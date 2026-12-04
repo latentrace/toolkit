@@ -1,0 +1,10 @@
+{
+ "https://gis.example.org/arcgis/rest/services/Parcels/MapServer/0/query?f=json&objectIds=1%2C2&outFields=%2A&returnGeometry=false": "7aad2ca648821817.bin",
+ "https://gis.example.org/arcgis/rest/services/Parcels/MapServer/0/query?f=json&objectIds=4%2C6&outFields=%2A&returnGeometry=false": "afe1425616f5159c.bin",
+ "https://gis.example.org/arcgis/rest/services/Parcels/MapServer/0/query?f=json&objectIds=5&outFields=%2A&returnGeometry=false": "acc1998f79ff3df6.bin",
+ "https://gis.example.org/arcgis/rest/services/Parcels/MapServer/0/query?f=json&returnCountOnly=true&where=%28UPPER%28OWNER_NAME1%29+LIKE+%27%25HOLDINGS%25%27+AND+UPPER%28OWNER_NAME1%29+LIKE+%27%25JUNIPER%25%27+AND+UPPER%28OWNER_NAME1%29+LIKE+%27%25RIDGE%25%27%29+OR+%28UPPER%28OWNER_NAME2%29+LIKE+%27%25HOLDINGS%25%27+AND+UPPER%28OWNER_NAME2%29+LIKE+%27%25JUNIPER%25%27+AND+UPPER%28OWNER_NAME2%29+LIKE+%27%25RIDGE%25%27%29": "f2ac57162da3b0a7.bin",
+ "https://gis.example.org/arcgis/rest/services/Parcels/MapServer/0/query?f=json&returnCountOnly=true&where=PARCEL_ID+%3D+%2700-005%27": "b4d5653df249ab5c.bin",
+ "https://gis.example.org/arcgis/rest/services/Parcels/MapServer/0/query?f=json&returnIdsOnly=true&where=%28UPPER%28OWNER_NAME1%29+LIKE+%27%25HOLDINGS%25%27+AND+UPPER%28OWNER_NAME1%29+LIKE+%27%25JUNIPER%25%27+AND+UPPER%28OWNER_NAME1%29+LIKE+%27%25RIDGE%25%27%29+OR+%28UPPER%28OWNER_NAME2%29+LIKE+%27%25HOLDINGS%25%27+AND+UPPER%28OWNER_NAME2%29+LIKE+%27%25JUNIPER%25%27+AND+UPPER%28OWNER_NAME2%29+LIKE+%27%25RIDGE%25%27%29": "8ef41d82d8c5012d.bin",
+ "https://gis.example.org/arcgis/rest/services/Parcels/MapServer/0/query?f=json&returnIdsOnly=true&where=PARCEL_ID+%3D+%2700-005%27": "c5df3bfff4dbd93d.bin",
+ "https://gis.example.org/arcgis/rest/services/Parcels/MapServer/0?f=json": "bcea703c8ec56935.bin"
+}

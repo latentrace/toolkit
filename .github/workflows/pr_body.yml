@@ -1,0 +1,47 @@
+# PR body house headings. Added 2026-10-17 (the hard rules CI-GATE class).
+#
+# The house PR body (tools/loops/paste_prompt.py::PR_BODY) is rendered by tool in both lanes, and
+# nothing checked that the body a PR carries follows it. This job reds a pull request into main
+# whose head is claude/** when its body lacks a level-2 heading of What landed, Why, Verification,
+# Canon or Pointers. It runs on every body change ("edited") as well as on pushes, which is why it
+# lives apart from suite.yml: an edited body must not re-run the whole suite.
+#
+# SECURITY: the body is untrusted text. tools/pr_body_check.py reads it from the payload file at
+# $GITHUB_EVENT_PATH. Never put the body (or the title) into a run line through a workflow
+# expression: an interpolated value runs as shell.
+#
+# Gating, like the receipts job's gating step, reds the run and blocks nothing: no branch protection requires it.
+# No new dependency: actions/checkout and actions/setup-python are the ones suite.yml adopted, pinned to
+# the same commits. The check reads the event file and fetches nothing, so the clone keeps no token.
+
+name: pr-body
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-body-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  house-headings:
+    if: startsWith(github.head_ref, 'claude/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"   # the hard rules pins the interpreter
+
+      # GATING for claude/** heads. The failure message names the render commands.
+      - name: PR body carries the house headings (gating)
+        run: python3 tools/pr_body_check.py --event "$GITHUB_EVENT_PATH" --summary "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,82 @@
+{
+ "excludedEntity": [
+  {
+   "exclusionActions": {
+    "listOfActions": [
+     {
+      "activateDate": "01-10-2025",
+      "createDate": "01-15-2025",
+      "recordStatus": "Active",
+      "terminationDate": "01-09-2028",
+      "terminationType": "Definite",
+      "updateDate": "01-15-2025"
+     }
+    ]
+   },
+   "exclusionDetails": {
+    "classificationType": "Firm",
+    "excludingAgencyCode": "DLA",
+    "excludingAgencyName": "DEFENSE LOGISTICS AGENCY",
+    "exclusionProgram": "Reciprocal",
+    "exclusionType": "Ineligible (Proceedings Completed)"
+   },
+   "exclusionIdentification": {
+    "cageCode": null,
+    "dnbOpenData": null,
+    "entityName": "Harrow Leasing Co.",
+    "firstName": null,
+    "lastName": null,
+    "middleName": null,
+    "npi": null,
+    "prefix": null,
+    "suffix": null,
+    "ueiSAM": "DEMOUEI90003"
+   },
+   "exclusionOtherInformation": {
+    "additionalComments": "Fixture record.",
+    "ctCode": null,
+    "evsInvestigationStatus": "No",
+    "isFASCSAOrder": "No",
+    "moreLocations": [],
+    "references": {
+     "referencesList": [
+      {
+       "exclusionName": "Fixture Affiliate One LLC",
+       "type": "Cross-Reference"
+      },
+      {
+       "exclusionName": "Fixture Affiliate Two LLC",
+       "type": "Cross-Reference"
+      },
+      {
+       "exclusionName": "Fixture Affiliate Three LLC",
+       "type": "Cross-Reference"
+      }
+     ]
+    }
+   },
+   "exclusionPrimaryAddress": {
+    "addressLine1": "300 Example Quay",
+    "addressLine2": null,
+    "city": "Portland",
+    "countryCode": "USA",
+    "stateOrProvinceCode": "ME",
+    "zipCode": "00003",
+    "zipCodePlus4": null
+   },
+   "exclusionSecondaryAddress": [],
+   "vesselDetails": {
+    "callSign": null,
+    "flag": null,
+    "grt": null,
+    "owner": null,
+    "tonnage": null,
+    "type": null
+   }
+  }
+ ],
+ "links": {
+  "selfLink": "https://api.sam.gov/entity-information/v4/exclusions?ueiSAM=DEMOUEI90003&page=0&size=10"
+ },
+ "totalRecords": 1
+}

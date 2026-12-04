@@ -1,0 +1,3 @@
+run_id,job,capability,lane,date,start_ts,end_ts,touches,retries,stall_reason,outcome,stage,success_signal,failure_signal,note,brief_quality,rounds,tokens,model_id,tier,prompt_sha
+R020,PRIOR-ROW,,terminal-claude-code,2026-07-01,,,1,0,none,succeeded,delivered,4,NONE,intact prior row -- must survive the append byte-identical,,,,,,
+R021,GLUE-VICTIM,,terminal-claude-code,2026-07-02,,,1,0,none,succeeded,delivered,4,NONE,last row FROZEN WITHOUT its trailing newline (the ea249cc incident shape) -- do not fix this file,,,,,,

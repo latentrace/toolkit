@@ -1,0 +1,31 @@
+record,page,line,kind,scheme,status,raw,value,note
+r1_sec_form_d.txt,1,6,cik,,FOUND,0001234567,1234567,
+r1_sec_form_d.txt,1,8,cik,,FOUND,1234567,1234567,
+r2_lei_turkey.txt,1,3,lei,,FOUND,TEST00ISTANBUL000122,TEST00ISTANBUL000122,
+r2_lei_turkey.txt,1,5,lei,,FOUND,TEST00ZWJO<U+200D>INER000266,TEST00ZWJOINER000266,cf_removed
+r2_lei_turkey.txt,1,6,lei,,UNRESOLVED,TEST00ISTANBUL000123,TEST00ISTANBUL000123,checksum
+r2_lei_turkey.txt,1,7,lei,,FOUND,DEMO00GRAPH000012155,DEMO00GRAPH000012155,
+r3_companies_house.txt,1,3,reg_company,CH,FOUND,01234567,01234567,
+r3_companies_house.txt,1,5,reg_company,CH,FOUND,1234567,01234567,
+r4_irs_990.txt,1,3,tax,EIN,FOUND,12-3456789,123456789,
+r4_irs_990.txt,1,4,tax,EIN,UNRESOLVED,12-34XXXXX,,masked
+r5_sdny_docket.txt,1,4,docket,SOUTHERN DISTRICT OF NEW YORK,FOUND,1:23-cv-04567,1:23-cv-04567,
+r5_sdny_docket.txt,1,5,docket,SOUTHERN DISTRICT OF NEW YORK,FOUND,1:23-cv-4567-ABC,1:23-cv-04567,
+r5_sdny_docket.txt,1,6,reg_company,,UNRESOLVED,07654321,07654321,register_unknown
+r6_ru_cn_registers.txt,1,2,ogrn,,FOUND,1215000111116,1215000111116,
+r6_ru_cn_registers.txt,1,2,inn,,FOUND,0043012346,0043012346,
+r6_ru_cn_registers.txt,1,3,ogrn,,FOUND,1215000111116,1215000111116,
+r6_ru_cn_registers.txt,1,4,ogrn,,UNRESOLVED,1215000111117,1215000111117,checksum
+r6_ru_cn_registers.txt,1,5,reg_company,USCC,FOUND,914403000000000061,914403000000000061,
+r6_ru_cn_registers.txt,1,6,reg_company,USCC,FOUND,<U+FF19><U+FF11><U+FF14><U+FF14><U+FF10><U+FF13><U+FF10><U+FF10><U+FF10><U+FF10><U+FF10><U+FF10><U+FF10><U+FF10><U+FF10><U+FF10><U+FF16><U+FF11>,914403000000000061,fullwidth
+r7_wdla_related.txt,1,4,docket,,UNRESOLVED,6:25-cv-00999,6:25-cv-00999,court_unknown
+r7_wdla_related.txt,1,5,docket,EASTERN DISTRICT OF LOUISIANA,FOUND,2:19-cv-01234,2:19-cv-01234,
+r8_louisiana_registers.txt,1,3,reg_company,LA-SOS,FOUND,40000002K,40000002K,
+r8_louisiana_registers.txt,1,4,reg_company,LA-SOS,FOUND,40000003N,40000003N,
+r8_louisiana_registers.txt,1,5,reg_company,MS-SOS,FOUND,1099999,1099999,
+r8_louisiana_registers.txt,1,5,reg_company,LA-SOS,FOUND,40000001K,40000001K,
+r8_louisiana_registers.txt,1,6,reg_company,,UNRESOLVED,7654321,us_de/7654321,register_unknown
+r8_louisiana_registers.txt,1,7,cik,,FOUND,0001234567,1234567,
+r8_louisiana_registers.txt,1,7,cik,,FOUND,1234567,1234567,
+r8_louisiana_registers.txt,1,8,aggregator,COURTLISTENER,FOUND,9900337,docket:9900337,
+r8_louisiana_registers.txt,1,8,docket,WESTERN DISTRICT OF LOUISIANA,FOUND,6:26-cv-00001,6:26-cv-00001,

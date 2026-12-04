@@ -1,0 +1,17 @@
+{
+ "instance": "plum",
+ "source": "OFFL-02",
+ "cadence": "monthly: python3 -m wt.sources.plum.run_plum --pull",
+ "checks": {
+  "collapse_ratio": 0.5,
+  "required_fields": ["position_id", "agency_name"],
+  "reported_total": "at_least"
+ },
+ "classes": {
+  "position_added": "review",
+  "position_removed": "review",
+  "incumbent_changed": "review",
+  "baseline_seeded": "auto"
+ },
+ "id_fields": ["position_id", "position_title", "agency_name"]
+}

@@ -1,0 +1,16 @@
+ops_check 2026-06-25
+
+-- Canonical CSV presence ----------------------------
+  OK    All five canonical CSVs in data/
+
+-- work/ size ----------------------------------------
+  WARN  work/ holds 13628 files / 1067MB -- sweep per wrap-up ritual
+
+-- System architecture doc currency ------------------
+  WARN  System_Architecture.md has no 'Last reviewed YYYY-MM-DD' line
+
+-- Referential integrity -----------------------------
+  FAIL  dangling edge source O99999 not in nodes+deals+docs
+
+========================================================
+  1 FAIL: fix before session work.

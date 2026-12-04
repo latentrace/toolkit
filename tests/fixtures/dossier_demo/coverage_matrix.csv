@@ -1,0 +1,7 @@
+subject,source,relevant,relevance_reason,queried,as_of,verdict,finding,systems_searched,match,review,no_match,evidence_path
+P90001,State Elections Board -- campaign finance,yes,regional campaign finance,recorded,2025-06-15,PRESENT,one itemized receipt from the subject (S90013),State Elections Board receipts search 2018-2025,1,0,0,
+P90001,Office of Public Ethics -- statements of interests,yes,the subject holds a regional office,recorded,2025-06-15,PRESENT,one statement of financial interests (S90002),Office of Public Ethics statement register,1,0,0,
+P90001,Northmarch Superior Court -- civil dockets,yes,the subject signs commission contracts,recorded,2025-06-15,PRESENT,one matter naming the subject (S90009; S90010),Superior Court docket search 2018-2025,1,0,0,
+P90001,Foreign Agent Register,yes,the commission holds a cross-strait protocol,recorded,2025-06-15,ABSENT,pipeline-proven zero for the subject,Foreign Agent Register name search,0,0,3,
+P90001,Corporate Registry -- officer search,yes,the subject's firm predates the appointment,recorded,2025-06-15,ABSENT,pipeline-proven zero beyond the firm already held,Secretary of State officer search,0,0,2,
+P90001,Federal lobbying disclosures,yes,the concession drew advocacy,recorded,2025-06-15,ABSENT,pipeline-proven zero for the subject as registrant or client,Lobbying disclosure search 2018-2025,0,0,4,

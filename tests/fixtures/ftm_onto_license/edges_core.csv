@@ -1,0 +1,9 @@
+edge_id,source,target,relationship_canonical,original_verb,role,post,tier,Q,R,F,C,confidence_score,source_ids,startDate,endDate,status,extraction_method,lead_type,notes,sharesValue
+E99201,O99201,O99203,LICENSOR_OF,issued,,,corroborated,,,,,,S99201,2026-01-10,2027-04-15,active,manual,,,
+E99202,O99201,O99204,LICENSOR_OF,issued,,,corroborated,,,,,,S99201,2025-06-14,,,manual,,,
+E99203,O99202,O99204,LICENSEE_OF,licensee,licensee,,corroborated,,,,,,S99201,2025-06-14,2026-03-01,revoked,manual,,,
+E99204,O99201,O99205,LICENSOR_OF,issued,,,corroborated,,,,,,S99201,,,,manual,,,
+E99205,P99201,O99205,OWNS,purchase,purchase,,corroborated,,,,,,S99201,2026-02-14,,,manual,,,
+E99206,O99202,O99205,LICENSEE_OF,licensee,,,corroborated,,,,,,S99201,,,,manual,,,
+E99207,P99201,O99206,OWNS,owns,,,corroborated,,,,,,S99201,,,,manual,,,
+E99208,P99201,O99207,HOLDS_ASSET,holds,,,corroborated,,,,,,S99201,,,,manual,,,

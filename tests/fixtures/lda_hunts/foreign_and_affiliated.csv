@@ -1,0 +1,6 @@
+filing_uuid,filing_year,client_id,client_name,kind,name,contribution,ownership_percentage,city,country,ppb_country
+F-A07,2025,2001,CA2 INC,foreign_entity,"ZETA STATE HOLDING CO., LTD",,41.55,Beijing,CN,CN
+F-A04,2025,2003,CA4 CO,affiliated_organization,ALPHA PARENT INC,,,Wilmington,US,US
+F-B01,2025,3000,CB1 PLC,foreign_entity,OMEGA HOLDINGS SA,,100,Zug,CH,CH
+F-B03,2025,3002,CB3 SA,foreign_entity,OMEGA HOLDINGS SA,,100,Zug,CH,CH
+F-B05,2025,3001,CB2 AG,foreign_entity,OMEGA HOLDINGS SA,,100,Zug,CH,CH

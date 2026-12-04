@@ -1,0 +1,22 @@
+# BB-5.8 FtM image build context hygiene. The image needs only the `wt/` package
+# (it runs `python -m wt.ftm_export`); canon (data/) enters at RUNTIME via the
+# compose read-only mount, never baked into the image (one-way projection). Keep
+# the build context small + reproducible.
+.git/
+work/
+archive/
+data/                # provided read-only at runtime by docker-compose (never in the image)
+inputs/
+docs/
+schema/
+skills/
+.claude/
+.pytest_cache/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.bak
+.env
+.env.*
+*.venv*
+**/.venv*/

@@ -1,0 +1,6 @@
+{"status":200,"headers":{},"data":{"totalCount":"4","items":[
+{"companyNumber":"B900001","depositDate":"15082026","depositNumber":"L260000004","depositTypeCategoryCode":"MOD","depositTypeCode":"DNACE","depositTypeLabel":[{"label":"Mise à jour code NACE","language":"FR"},{"label":"NACE code update","language":"EN"}],"depositValidationDate":"2026-08-15T16:03:05","fileId":"L260000004"},
+{"companyNumber":"B900001","depositDate":"09062025","depositNumber":"L250000003","depositTypeCategoryCode":"MOD","depositTypeCode":"MODADM","depositTypeLabel":[{"label":"Modification administrateurs","language":"FR"},{"label":"Amendment directors","language":"EN"}],"depositValidationDate":"2025-06-09T10:00:00","fileId":"L250000003"},
+{"companyNumber":"B900001","depositDate":"27032025","depositNumber":"L250000002","depositTypeCategoryCode":"DEP","depositTypeCode":"CPTANN","depositTypeLabel":[{"label":"Comptes annuels","language":"FR"},{"label":"Annual accounts","language":"EN"}],"depositValidationDate":"2025-03-27T09:00:00","fileId":"L250000002"},
+{"companyNumber":"B900001","depositDate":"14032017","depositNumber":"L180000001","depositTypeCategoryCode":"IMM","depositTypeCode":"IMMSA","depositTypeLabel":[{"label":"Immatriculation","language":"FR"},{"label":"Registration","language":"EN"}],"depositValidationDate":"2017-03-14T09:00:00","fileId":"L180000001"}
+]}}

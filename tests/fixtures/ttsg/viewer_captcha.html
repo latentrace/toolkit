@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html><head><title>Turkish Trade Registry Gazette | TOBB</title></head>
+<body>
+<!-- synthetic fixture modelled on the security-code page pdf_goster.php serves after ~4 views -->
+<img src="/captcha/captcha.php?1791511244">
+<form id="FormGuvenlikKodu"><input type="text" id="CaptchaIlan" name="CaptchaIlan"><button type="submit"></button></form>
+<script>
+$('#FormGuvenlikKodu').submit(function (e) { if ($.trim($('#CaptchaIlan').val())=='') { toastr.error('Güvenlik Kodu Boş Olamaz','Error'); } });
+</script>
+</body></html>

@@ -1,0 +1,36 @@
+# BB-5.8 FtM env. Build context is the REPO ROOT (so the Dockerfile can COPY the
+# wt/ package); point compose at this file from the root:
+#
+#   docker compose -f wt/ftm_export/docker/docker-compose.yml build
+#   docker compose -f wt/ftm_export/docker/docker-compose.yml run --rm ftm
+#
+# The `ftm` service runs the P90001 export and stages to work/ftm_export/. canon
+# (data/) is mounted READ-ONLY -- the projection never writes canon.
+services:
+  # PRIMARY: model + validation env (followthemoney 4.9.2 + real PyICU). Matches
+  # the signed schema map; runs the export + LIVE GATE + model validation + parity.
+  ftm:
+    build:
+      context: ../../..                       # repo root
+      dockerfile: wt/ftm_export/docker/Dockerfile
+    image: lt-ftm:bb5.8
+    working_dir: /app
+    volumes:
+      - ../../../data:/app/data:ro            # canon: READ-ONLY (one-way projection)
+      - ../../../work/ftm_export:/app/work/ftm_export   # staged artifacts out
+    command: ["python", "-m", "wt.ftm_export", "--anchor", "P90001", "--out", "work/ftm_export"]
+
+  # XREF: the matching layer (nomenklatura). SEPARATE image on the ftm 2.9.x era
+  # because nomenklatura pins followthemoney<3.0.0 -- it cannot run beside ftm 4.9.2
+  # (FINDINGS F11). Reads the (version-stable) entities the primary env emitted.
+  xref:
+    build:
+      context: ../../..
+      dockerfile: wt/ftm_export/docker/Dockerfile.xref
+    image: lt-ftm-xref:bb5.8
+    working_dir: /app
+    volumes:
+      - ../../../work/ftm_export:/app/work/ftm_export   # read entities, write xref report
+    command: ["python", "-m", "wt.ftm_export.xref",
+              "--in", "work/ftm_export/entities.ftm.json",
+              "--out", "work/ftm_export"]

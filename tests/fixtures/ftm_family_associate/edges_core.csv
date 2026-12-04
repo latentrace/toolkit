@@ -1,0 +1,5 @@
+edge_id,source,target,relationship_canonical,original_verb,role,post,tier,Q,R,F,C,confidence_score,source_ids,startDate,endDate,status,extraction_method,lead_type,notes,sharesValue
+E99001,P99001,P99002,FAMILY_OF,brother_of,brother,,corroborated,,,,,,S99001,1990,,,manual,,,
+E99002,P99001,P99003,ASSOCIATE_OF,business_partner,business partner,,corroborated,,,,,,S99001,,,,manual,,,
+E99003,P99001,O99001,ORGANIZER_OF,organizer,organizer,,corroborated,,,,,,S99001,2021-03-05,,,manual,,,
+E99004,P99001,O99001,FAMILY_OF,family_firm,family business,,corroborated,,,,,,S99001,,,,manual,,,

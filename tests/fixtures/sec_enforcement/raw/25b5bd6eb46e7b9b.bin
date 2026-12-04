@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html><body><table><tbody>
+<tr class="pr-list-page-row">
+  <td class="views-field views-field-field-publish-date"><time datetime="2024-09-27T12:52:00Z" class="datetime">Sept. 27, 2024</time></td>
+  <td class="views-field views-field-field-release-file-number"><div class='release-view__respondents'><a href='/enforcement-litigation/administrative-proceedings/34-900005'>Dunmore Quay Loan Fund III LP</a></div>
+  <div class="view-table_subfield view-table_subfield_release_number">
+    <span class="view-table_subfield_label">Release No.</span>
+    <span class="view-table_subfield_value">34-900005</span>
+  </div>
+  <div class="view-table_subfield view-table_subfield_file_number">
+    <span class="view-table_subfield_label">File Number:</span>
+    <span class="view-table_subfield_value">3-90005</span>
+  </div>
+  </td>
+</tr>
+<tr class="pr-list-page-row">
+  <td class="views-field views-field-field-publish-date"><time datetime="2024-09-24T12:51:00Z" class="datetime">Sept. 24, 2024</time></td>
+  <td class="views-field views-field-field-release-file-number"><div class='release-view__respondents'><a href='/enforcement-litigation/administrative-proceedings/34-900004'>Bartholomew Ixworth</a></div>
+  <div class="view-table_subfield view-table_subfield_release_number">
+    <span class="view-table_subfield_label">Release No.</span>
+    <span class="view-table_subfield_value">34-900004</span>
+  </div>
+  <div class="view-table_subfield view-table_subfield_file_number">
+    <span class="view-table_subfield_label">File Number:</span>
+    <span class="view-table_subfield_value">3-90004</span>
+  </div>
+  </td>
+</tr>
+<tr class="pr-list-page-row">
+  <td class="views-field views-field-field-publish-date"><time datetime="2024-09-19T09:15:00Z" class="datetime">Sept. 19, 2024</time></td>
+  <td class="views-field views-field-field-release-file-number"><div class='release-view__respondents'><a href='/enforcement-litigation/administrative-proceedings/34-900003'>Ashgrove Kiln Services Ltd &amp; Ashgrove Kiln Group Ltd</a></div>
+  <div class="view-table_subfield view-table_subfield_release_number">
+    <span class="view-table_subfield_label">Release No.</span>
+    <span class="view-table_subfield_value">34-900003</span>
+  </div>
+  <div class="view-table_subfield view-table_subfield_file_number">
+    <span class="view-table_subfield_label">File Number:</span>
+    <span class="view-table_subfield_value">3-90003</span>
+  </div>
+  </td>
+</tr>
+</tbody></table>
+<nav class="usa-pagination" role="navigation">
+  <ul class="usa-pagination__list pager__items js-pager__items">
+    <li class="usa-pagination__item usa-pagination__arrow">
+      <a class="usa-pagination__link usa-pagination__next-page" aria-label="Next page" href="?year=2024&amp;month=9&amp;page=1" title="Go to next page" rel="next">Next</a>
+    </li>
+  </ul>
+</nav>
+</body></html>

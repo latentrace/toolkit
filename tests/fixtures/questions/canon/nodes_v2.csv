@@ -1,0 +1,12 @@
+id,name,schema,notes
+P90900,Ada Planted,Person,invented: the planted shared holder (set a and set d)
+P90901,Ben Sameset,Person,invented decoy: two vehicles in one set
+P90902,Cy Lapsed,Person,invented decoy: second position ended before the window
+P90904,Dee Agent,Person,invented decoy: registered agent on both sides
+O90903,Holdco Example Ltd,Organization,invented decoy: an organization across two sets
+V1,Alpha Vehicle LLC,Organization,invented: set a
+V2,Alpha Second LLC,Organization,invented: set a
+V3,Delta Vehicle LLC,Organization,invented: set d
+V4,Bravo Vehicle LLC,Organization,invented: set b
+V5,Echo Lead LLC,Organization,invented: a lead member of set a (formation series only)
+P90905,Eve Leadonly,Person,invented decoy: her set-a tie is a lead member only

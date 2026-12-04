@@ -1,0 +1,23 @@
+# .claudeignore — Claude-layer read/attach scoping (peer to .gitignore).
+# Added 2026-06-20.
+#
+# Purpose: keep credential files out of either lane's read/attach reach, so a
+# prompt-injected or mis-steered agent cannot Read a secret even if instructed to.
+# This is ONE defense-in-depth layer; it does not replace .gitignore (commit
+# protection) or the canonical-write gate.
+#
+# Scope note: this governs the Claude file tools (Read/attach) only. Python file
+# IO (the gated apply scripts, state.py, fec_client._load_dotenv) is NOT affected,
+# so the gated mutation pipeline keeps working normally.
+#
+# Deliberately NOT ignored here: data/*.csv (needed every session) and
+# data/*.bak* (needed for canonical-vs-backup verification diffs). The .bak
+# accidental-commit risk is handled in .gitignore, not here.
+
+# Secrets — never read
+.env
+.env.*
+*.pem
+*.key
+credentials/
+secrets/

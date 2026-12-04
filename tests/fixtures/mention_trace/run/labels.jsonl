@@ -1,0 +1,9 @@
+{"unit_id": "ep1.m0000", "read": true, "labels": []}
+{"unit_id": "ep1.m0001", "read": true, "labels": [{"raw": "Magnesium", "quote": "Magnesium is something I take every night", "axes": {"voice": "own", "stance": "endorses"}}]}
+{"unit_id": "ep1.m0003", "read": true, "labels": [{"raw": "Function Tonics", "quote": "My Function Tonics panel came back last week", "axes": {"voice": "own", "stance": "reports"}}, {"raw": "function", "quote": "That function matters for recovery", "axes": {"voice": "own", "stance": "asserts"}}]}
+{"unit_id": "ep1.m0004", "read": true, "labels": [{"raw": "function", "quote": "the liver does its function", "axes": {"voice": "own", "stance": "asserts"}}]}
+{"unit_id": "ep1.m0005", "read": true, "labels": []}
+{"unit_id": "ep1.m0006", "read": true, "labels": [{"raw": "Function Tonics", "quote": "brought to you by Function Tonics", "axes": {"voice": "paid", "stance": "endorses"}}]}
+{"unit_id": "ep1.m0007", "read": true, "labels": [{"raw": "Function Tonics", "quote": "Function Tonics members get magnesium testing", "axes": {"voice": "paid", "stance": "endorses"}}, {"raw": "magnesium", "quote": "get magnesium testing too", "axes": {"voice": "paid", "stance": "reports"}}]}
+{"unit_id": "ep1.m0008", "read": true, "labels": [{"raw": "magnesium", "quote": "conversation about magnesium and sleep", "axes": {"voice": "own", "stance": "reports"}}]}
+{"unit_id": "ep2.m0000", "read": true, "labels": [{"raw": "functional tonics labs", "quote": "We mention functional tonics labs once", "axes": {"voice": "own", "stance": "reports"}}]}

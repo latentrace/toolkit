@@ -1,0 +1,7 @@
+case,raw,text,status,lower_mid,capital_mid,note
+turkish_dotted_capital,<U+0130>stanbul,We flew to <U+0130>stanbul. Later istanbul was cold and <U+0130>stanbul again.,cased,0,2,"U+0130 lowers to two code points, so the lowercase istanbul is not matched"
+turkish_dotless_small,<U+0131>rmak,The <U+0131>rmak ran. Irmak Holding said the <U+0131>rmak rose.,ordinary_word,2,0,"U+0131 uppers to I, so Irmak matches; it opens a sentence and counts as neither"
+cyrillic,<U+0410><U+043B><U+044C><U+0444><U+0430>,<U+041A><U+043E><U+043C><U+043F><U+0430><U+043D><U+0438><U+044F> <U+0410><U+043B><U+044C><U+0444><U+0430> <U+0438> <U+0430><U+043B><U+044C><U+0444><U+0430>-<U+0432><U+0435><U+0440><U+0441><U+0438><U+044F>; <U+0435><U+0449><U+0451> <U+0430><U+043B><U+044C><U+0444><U+0430>.,ordinary_word,2,1,a hyphen ends the word
+decomposed_accent,Cafe<U+0301>,We met at Cafe<U+0301> Nero. A cafe<U+0301> au lait and a Caf<U+00E9> latte.,ordinary_word,1,1,the composed form is another string and is not matched
+zero_width_joiner,AG1,I drink AG1 daily and A<U+200D>G1 too.,cased,0,2,format characters drop out of the scan form before matching
+cjk,<U+6DF1><U+5733>,<U+6211><U+4EEC><U+5728><U+6DF1><U+5733><U+3002>,caseless,0,0,a script without case is never flagged

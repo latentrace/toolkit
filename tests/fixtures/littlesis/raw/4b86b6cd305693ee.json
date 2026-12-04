@@ -1,0 +1,101 @@
+{
+ "data": [
+  {
+   "attributes": {
+    "amount": null,
+    "category_id": 1,
+    "currency": null,
+    "description": "",
+    "description1": "CEO",
+    "description2": "",
+    "end_date": "",
+    "entity1_id": 301,
+    "entity2_id": 101,
+    "id": 9001,
+    "is_current": true,
+    "start_date": "2018-00-00"
+   },
+   "id": 9001,
+   "links": {
+    "self": "https://littlesis.org/relationships/9001"
+   },
+   "type": "relationships"
+  },
+  {
+   "attributes": {
+    "amount": 15000,
+    "category_id": 5,
+    "currency": "USD",
+    "description": "",
+    "description1": "Donor",
+    "description2": "",
+    "end_date": "",
+    "entity1_id": 101,
+    "entity2_id": 401,
+    "id": 9002,
+    "is_current": null,
+    "start_date": "2024-03-01"
+   },
+   "id": 9002,
+   "links": {
+    "self": "https://littlesis.org/relationships/9002"
+   },
+   "type": "relationships"
+  }
+ ],
+ "included": [
+  {
+   "attributes": {
+    "aliases": [],
+    "blurb": "(SYNTHETIC FIXTURE)",
+    "id": 301,
+    "name": "Corwin Thackeray",
+    "primary_ext": "Person",
+    "types": []
+   },
+   "id": 301,
+   "links": {
+    "self": "https://littlesis.org/entities/301"
+   },
+   "type": "entities"
+  },
+  {
+   "attributes": {
+    "aliases": [],
+    "blurb": "(SYNTHETIC FIXTURE)",
+    "id": 401,
+    "name": "Northmarch Civic Committee",
+    "primary_ext": "Org",
+    "types": [
+     "PoliticalFundraising"
+    ]
+   },
+   "id": 401,
+   "links": {
+    "self": "https://littlesis.org/entities/401"
+   },
+   "type": "entities"
+  },
+  {
+   "attributes": {
+    "aliases": [],
+    "blurb": "(SYNTHETIC FIXTURE)",
+    "id": 101,
+    "name": "Pettibone Construction Group",
+    "primary_ext": "Org",
+    "types": [
+     "Business"
+    ]
+   },
+   "id": 101,
+   "links": {
+    "self": "https://littlesis.org/entities/101"
+   },
+   "type": "entities"
+  }
+ ],
+ "meta": {
+  "currentPage": 1,
+  "pageCount": 2
+ }
+}

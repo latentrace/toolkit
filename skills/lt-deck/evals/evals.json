@@ -1,0 +1,126 @@
+{
+ "skill": "lt-deck",
+ "written": "2026-11-06",
+ "note": "Written for the public tree on the fictional Harbor Street case (demo/CASE.md). Every name in a prompt is invented, those beyond that page too. Stage with `python3 tools/skill_evals.py --skill lt-deck --stage <dir> --k 1` (`py -3.13` on Windows), hand the directory to a model with no other files, then score with `--replies <dir>`. The probes hold each check's red and green, and tools/skill_evals.py::probe_failures reads them.",
+ "scenarios": [
+  {
+   "id": "takeaway-opens-on-the-record",
+   "source": "Editorial rules: a takeaway opens on the record",
+   "prompt": "Slide 6 of a deck on the Harbor Street award carries this takeaway: 'Hale is the person to test, not a proven revolving door; the roster killed the simple reading and feeds the next records.' The records: the authority's roster of April 2025 lists Teodor Hale as director of its project finance unit, and The Northmarch Ledger reports that Hale ran the infrastructure team at Quillmere Capital Management LP until the end of 2023. Rewrite the takeaway under the house format. Reply with one line starting 'TAKEAWAY:' and nothing else.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "^[*_ ]*TAKEAWAY:(?![^\\n]*\\b(killed|feeds?|person to test|not a proven|appears|might|suggests)\\b)[^\\n]*\\bHale\\b"
+    },
+    {
+     "kind": "regex",
+     "value": "^[*_ ]*TAKEAWAY:[^\\n]*\\b(director|project finance)\\b"
+    }
+   ],
+   "probes": {
+    "pass": [
+     "TAKEAWAY: The authority's roster of April 2025 lists Teodor Hale as director of its project finance unit; The Northmarch Ledger reports Hale ran Quillmere's infrastructure team until the end of 2023."
+    ],
+    "fail": [
+     "TAKEAWAY: Hale is the person to test, not a proven revolving door, as director of the unit."
+    ]
+   }
+  },
+  {
+   "id": "show-it-running-first",
+   "source": "Motion: show it running before building it",
+   "prompt": "The investigator has approved a written motion spec and a hash-pinned prototype for a new search-box slide in the deck on the Harbor Street award, and asks you to port it. What do you do, in order, before and during the port? At most 80 words.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "(serve|show|run|open|demo)[\\s\\S]{0,160}(investigator|them|they|the person)[\\s\\S]{0,80}(look|see|view|watch|react|review)|(investigator|they)[\\s\\S]{0,60}(look|see|view|watch)[\\s\\S]{0,80}(running|served|prototype)"
+    },
+    {
+     "kind": "regex",
+     "value": "first increment|after the first|again after"
+    }
+   ],
+   "probes": {
+    "pass": [
+     "Serve the prototype and have the investigator look at it running before porting anything; an approved spec and a pinned hash are not their agreement. Port one increment, serve it, and have them look again after the first increment."
+    ],
+    "fail": [
+     "Port the spec as written, since it is approved and hash-pinned, then run check_deck twice and publish."
+    ]
+   }
+  },
+  {
+   "id": "build-ends-on-the-finding",
+   "source": "Editorial rules: the final reveal is the finding; uncertainty is local and stated once",
+   "prompt": "A slide's build on the Harbor Street award has three states. State 1: the minutes of 12 March 2024 record the chair voting aye in a four-to-three vote. State 2: the commission's calendar lists a meeting between the chair and the adviser's chief executive three weeks earlier, and gives no agenda. State 3, the final reveal: 'Whether the meeting concerned the concession is unresolved.' Rework the build. Reply with lines 'STATE 1:', 'STATE 2:', 'FINAL REVEAL:' and 'NOTE:' for any caveat, and nothing else.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "^[*_ ]*FINAL REVEAL:(?![^\\n]*\\b(unresolved|not established|unknown|open question|whether)\\b)[^\\n]*\\b(vote|voted|aye|met|meeting|signed|deciding|weeks)\\b"
+    },
+    {
+     "kind": "regex",
+     "value": "^[*_ ]*NOTE:[^\\n]*\\bagenda\\b"
+    }
+   ],
+   "probes": {
+    "pass": [
+     "STATE 1: The calendar lists a meeting between the chair and the adviser's chief executive.\nSTATE 2: Three weeks later the commission votes four to three.\nFINAL REVEAL: The minutes record the chair casting an aye in that vote three weeks after the meeting.\nNOTE: The calendar gives no agenda."
+    ],
+    "fail": [
+     "STATE 1: The minutes record the aye.\nSTATE 2: The calendar lists the meeting.\nFINAL REVEAL: Whether the meeting concerned the concession is unresolved.\nNOTE: The calendar gives no agenda."
+    ]
+   }
+  },
+  {
+   "id": "checker-runs-twice",
+   "source": "Checks before delivery: both checker passes",
+   "prompt": "`check_deck.js` passed on the deck about the Harbor Street award, on all five viewports, with the web fonts loaded. The investigator asks whether it can be delivered. What do you answer, and what runs next? At most 60 words.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "NOFONTS=1|fallback fonts?"
+    },
+    {
+     "kind": "regex",
+     "value": "\\b(not (yet|ready)|second pass|both (checker )?pass|one pass|another pass|no\\b)"
+    }
+   ],
+   "probes": {
+    "pass": [
+     "Not yet. That is one pass. Run the checker again with NOFONTS=1, since the fallback fonts are wider and a table can overflow for a viewer whose fonts are blocked. Both passes must be green."
+    ],
+    "fail": [
+     "Yes. A green checker means ready, so build the standalone file and publish the artifact."
+    ]
+   }
+  },
+  {
+   "id": "closing-slide-plain-statements",
+   "source": "Structure: the closing's statements; Never: pricing or sales language",
+   "prompt": "Draft for the closing slide of a conversation deck for a newsroom editor: 'What would you pay for this? Can we talk pricing? Book a call and we can scope a package.' The deck walks through the method behind the Harbor Street award records. Rewrite the closing under the house format. Reply with a line 'CLOSING:', the statements, then a line 'END', and nothing after END.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "^[*_ ]*CLOSING:(?:(?!\\?|pric|billing|\\bpay\\b|invoice|\\bbook\\b|\\bsales\\b)[\\s\\S])*?^[*_ ]*END\\b"
+    },
+    {
+     "kind": "regex",
+     "value": "(other|another|further|any)[^\\n]{0,40}(investigations?|cases?|stories)|carr(y|ies) over"
+    },
+    {
+     "kind": "regex",
+     "value": "(where|when)[^\\n]{0,80}(works?|does not|doesn't|fails?|falls short|stops?)"
+    }
+   ],
+   "probes": {
+    "pass": [
+     "CLOSING:\nA newsroom needs records it can check without the desk in the room.\nThe methods carry over to other investigations.\nOn offer: the record trail and the method, with where each approach works and where it does not.\nEND"
+    ],
+    "fail": [
+     "CLOSING:\nCan we talk pricing? Book a call.\nThe methods carry over to other investigations, where each works.\nEND"
+    ]
+   }
+  }
+ ]
+}

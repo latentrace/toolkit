@@ -1,0 +1,11 @@
+edge_id,source,target,relationship_canonical,original_verb,role,post,tier,Q,R,F,C,confidence_score,source_ids,startDate,endDate,status,extraction_method,lead_type,notes,sharesValue
+E99601,P99601,O99601,HOLDS_POSITION,holds_position,analyst,,corroborated,,,,,,S99601,,,active,manual,,,
+E99602,P99601,O99602,HELD_POSITION_AT,held_position_at,vice president,,corroborated,,,,,,S99601,2019-01-01,2024-06-30,,manual,,,
+E99603,P99601,O99602,RESIGNED,resigned,CFO,,corroborated,,,,,,S99601,,,,manual,,,
+E99604,P99602,O99603,HOLDS_POSITION,holds_position,member,,corroborated,,,,,,S99601,,,,manual,,,
+E99605,P99602,O99604,HELD_POSITION_AT,held_position_at,,,corroborated,,,,,,S99601,,,,manual,,,
+E99606,P99602,O99604,FIRED,fired,volunteer,,corroborated,,,,,,S99601,,,,manual,,,
+E99607,P99601,O99605,HOLDS_POSITION,holds_position,board director,,corroborated,,,,,,S99601,,,,manual,,,
+E99608,P99601,O99606,HOLDS_POSITION,holds_position,deputy secretary,,corroborated,,,,,,S99601,,,active,manual,,,
+E99609,P99601,P99603,HOLDS_POSITION,holds_position,analyst,,corroborated,,,,,,S99601,,,,manual,,,
+E99610,P99602,P99603,HOLDS_POSITION,holds_position,,,corroborated,,,,,,S99601,,,,manual,,,

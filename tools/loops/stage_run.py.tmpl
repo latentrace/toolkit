@@ -1,0 +1,392 @@
+#!/usr/bin/env python3
+"""work/__JOBDIR__/stage.py - __JOB__ staging + gated apply (__DATE__). Rendered by tools/loops/render_stage.py from tools/loops/stage_run.py.tmpl; edit the template, not this copy.
+
+  python3 work/__JOBDIR__/stage.py check                # merged preview, validate-only (no canon write)
+  python3 work/__JOBDIR__/stage.py check --reresolve    # recompute ID_MAP.json against the union (after a prerequisite lands)
+  python3 work/__JOBDIR__/stage.py apply --kickoff docs/kickoffs/__KICKOFF__
+
+Same shape as the 09-08 pattern with three additions: stamps may target
+documents and core edges as well as nodes and deals; a prerequisite run's staged ADD rows (AFTER) are
+part of the union for id resolution and of the virtual canon for the preview, and `apply` refuses until
+those rows are actually in canon; `apply` appends the CHANGELOG entry (idempotent) and writes
+COMPLETION_BLOCK.md with the actual deltas. Every canon write goes through wt.security.safe_apply
+(preservation + exact delta + gate + branch collision scan + .bak + receipt) except the addendum stamps,
+which cannot pass safe_apply's prefix-preservation check and are written with their own .bak and
+cell-level assertions (the 09-05 shape). ASCII-only prints; CRLF preserved (newline="").
+"""
+import argparse
+import csv
+import datetime
+import json
+import pathlib
+import re
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT))
+
+from wt import paths  # noqa
+from wt.security import safe_apply as sa  # noqa
+
+JOB = "__JOB__"
+TAG = "[__JOB__ __DATE__"
+AFTER = [__AFTER__]  # prerequisite staged runs, in order
+CANON = {"nodes_v2.csv": paths.NODES, "edges_v2.csv": paths.EDGES, "edges_v2_leaf.csv": paths.EDGES_LEAF,
+         "documents_v2.csv": paths.DOCUMENTS, "deals_v2.csv": paths.DEALS}
+STAGED_NAMES = {"documents_v2.csv": "documents_ADD.csv", "nodes_v2.csv": "nodes_ADD.csv",
+                "edges_v2.csv": "edges_ADD.csv", "deals_v2.csv": "deals_ADD.csv"}
+ID_MAP = HERE / "ID_MAP.json"
+PREFIX_FILE = {"S": "documents_v2.csv", "O": "nodes_v2.csv", "P": "nodes_v2.csv", "D": "deals_v2.csv",
+               "E": "edges_v2.csv"}
+TOKEN = re.compile(r"(?<![A-Za-z0-9])([SOPDE]\d{3,6})(?![0-9])")
+GT_FLOOR = 0.69
+BAK = ".bak.__BAKTAG__"
+
+
+def out(s):
+    sys.stdout.write(s.encode("ascii", "replace").decode("ascii") + "\n")
+
+
+def read_csv(p):
+    with open(p, newline="", encoding="utf-8") as f:
+        return list(csv.reader(f))
+
+
+def canon_rows():
+    return {name: sa.read_rows(path) for name, path in CANON.items()}
+
+
+def staged_files(d):
+    return {name: d / fn for name, fn in STAGED_NAMES.items() if (d / fn).exists()}
+
+
+def remap(text, idmap):
+    return TOKEN.sub(lambda m: idmap.get(m.group(1), m.group(1)), text)
+
+
+def run_adds(d, idmap):
+    """{file: [rows]} of a run dir's ADD rows with its id map applied (header dropped)."""
+    adds = {}
+    for name, p in staged_files(d).items():
+        adds[name] = [[remap(c, idmap) for c in r] for r in read_csv(p)[1:]]
+    return adds
+
+
+def after_adds():
+    """The prerequisite runs' ADD rows, each through its own ID_MAP.json when present."""
+    merged = {}
+    for rel in AFTER:
+        d = ROOT / rel
+        m = json.loads((d / "ID_MAP.json").read_text(encoding="utf-8")) if (d / "ID_MAP.json").exists() else {}
+        for name, rows in run_adds(d, m).items():
+            merged.setdefault(name, []).extend(rows)
+    return merged
+
+
+def max_id(rows_by_file, prefix):
+    best = 0
+    files = ["edges_v2.csv", "edges_v2_leaf.csv"] if prefix == "E" else [PREFIX_FILE[prefix]]
+    for name in files:
+        for r in rows_by_file.get(name, [])[1:]:  # row 0 is the header in every canon-shaped list
+            m = re.fullmatch(prefix + r"(\d+)", (r[0] if r else "") or "")
+            if m:
+                best = max(best, int(m.group(1)))
+    return best
+
+
+def virtual_canon(canon):
+    """canon + the prerequisite runs' ADD rows not yet in canon (headers kept from canon). A prerequisite
+    row already applied is skipped, so the preview never duplicates it (the 09-09 refusal)."""
+    v = {n: [list(r) for r in canon[n]] for n in canon}
+    present = {r[0] for n in canon for r in canon[n][1:]}
+    for name, rows in after_adds().items():
+        v[name].extend(r for r in rows if r[0] not in present)
+    return v
+
+
+def resolve_ids(vcanon, reresolve=False):
+    """Provisional ids in the staged files -> final ids against the UNION (canon + prerequisite
+    runs + own rows). Written ONCE (the 08-20 offset-citation lesson); --reresolve rewrites it."""
+    if ID_MAP.exists() and not reresolve:
+        return json.loads(ID_MAP.read_text(encoding="utf-8"))
+    provisional = []
+    for name in ("documents_v2.csv", "nodes_v2.csv", "deals_v2.csv", "edges_v2.csv"):
+        p = HERE / STAGED_NAMES[name]
+        if p.exists():
+            provisional += [r[0] for r in read_csv(p)[1:]]
+    nxt = {p: max_id(vcanon, p) + 1 for p in "SOPDE"}
+    idmap = {}
+    for pid in provisional:
+        p = pid[0]
+        idmap[pid] = "%s%d" % (p, nxt[p])
+        nxt[p] += 1
+    ID_MAP.write_text(json.dumps(idmap, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    return idmap
+
+
+def own_adds(idmap):
+    return run_adds(HERE, idmap)
+
+
+def apply_stamps(base, idmap):
+    """Return ({file: merged_rows}, touched_ids) with every stamp applied in memory, 0 row delta,
+    cell-level assertions; every untouched row byte-identical."""
+    stamps = read_csv(HERE / "stamps.csv")[1:]
+    merged = {n: [list(r) for r in base[n]] for n in base}
+    index = {}
+    for n in merged:
+        hdr = merged[n][0]
+        for i, r in enumerate(merged[n][1:], start=1):
+            index[r[0]] = (n, i, hdr)
+    touched = set()
+    applied_values = []  # the NEW text this run writes; the reference check runs over it, not over
+    # the whole stamped row (legacy notes cite merged-away ids, which is prior debt)
+    for sid, field, op, value in stamps:
+        sid = remap(sid, idmap)
+        value = remap(value, idmap)
+        applied_values.append([sid, value])
+        if sid not in index:
+            raise SystemExit("refuse: stamp target %s not in the (virtual) canon" % sid)
+        n, i, hdr = index[sid]
+        if field not in hdr:
+            raise SystemExit("refuse: %s has no column %s" % (n, field))
+        col = hdr.index(field)
+        row = merged[n][i]
+        before = row[col]
+        if op == "fill_empty":
+            if before != "":
+                raise SystemExit("refuse: %s.%s populated (%r); addendum only" % (sid, field, before))
+            row[col] = value
+        elif op in ("union_alias", "union_topics", "union_source_ids", "union_external_ids"):
+            sep = "|" if op == "union_alias" else ";"
+            have = [t for t in before.split(sep) if t]
+            for t in value.split(sep):
+                if t and t not in have:
+                    have.append(t)
+            row[col] = sep.join(have)
+            if any(t not in have for t in before.split(sep) if t):
+                raise SystemExit("refuse: union dropped a token on %s.%s" % (sid, field))
+        elif op == "append_note":
+            if TAG in before:
+                raise SystemExit("refuse: %s already carries %s (non-idempotent rerun)" % (sid, TAG))
+            row[col] = (before + " " + value).strip() if before else value
+            if not row[col].startswith(before):
+                raise SystemExit("refuse: note not preserved as prefix on %s" % sid)
+        elif op == "set_tier":
+            frm, to = value.split("->")
+            if before != frm:
+                raise SystemExit("refuse: %s tier is %r, contract says %r->%r" % (sid, before, frm, to))
+            if n == "edges_v2.csv" and to == "ground_truth":
+                conf = row[hdr.index("confidence_score")]
+                try:
+                    if float(conf) < GT_FLOOR:
+                        raise SystemExit("refuse: %s cannot flip to ground_truth at confidence %s (floor %.2f; "
+                                         "scores are never hand-edited)" % (sid, conf, GT_FLOOR))
+                except ValueError:
+                    raise SystemExit("refuse: %s confidence unparseable" % sid)
+            row[col] = to
+        else:
+            raise SystemExit("unknown op %s" % op)
+        touched.add(sid)
+    for n in merged:
+        for a, b in zip(base[n], merged[n]):
+            if a != b and a[0] not in touched:
+                raise SystemExit("refuse: untouched row changed: %s" % a[0])
+        if len(merged[n]) != len(base[n]):
+            raise SystemExit("refuse: stamp leg row delta on %s" % n)
+    apply_stamps.last_values = applied_values
+    return merged, touched
+
+
+def check_refs(rows_by_file, new_rows):
+    """Exact-token check that every id cited in a NEW or STAMPED row resolves in the merged preview
+    (scoped to touched rows: canon carries pre-existing citation debt in old notes)."""
+    ids = set()
+    for n in rows_by_file:
+        ids |= {r[0] for r in rows_by_file[n][1:]}
+    missing = set()
+    for r in new_rows:
+        for tok in TOKEN.findall(" ".join(r)):
+            if tok not in ids:
+                missing.add(tok)
+    if missing:
+        raise SystemExit("refuse: cited ids missing from the merged preview: %s" % sorted(missing))
+
+
+_SUFFIX = {"inc", "inc.", "llc", "l.l.c.", "corp", "corp.", "corporation", "ltd", "co", "company",
+           "the", "of", "and", "&", "lp", "l.p.", "s.a.", "de", "c.v.", "plc"}
+
+
+def token_set(name):
+    toks = re.findall(r"[a-z0-9]+", name.lower())
+    return frozenset(t for t in toks if t not in _SUFFIX)
+
+
+def dup_scan(vcanon, adds):
+    """Token-set duplicate scan (not normalized-name) of every ADD node name against the virtual
+    canon and intra-diff. Any hit is a POSSIBLE_DUPLICATE candidate for entity-resolution: printed,
+    and a STOP if the kickoff did not pre-clear it."""
+    hdr = vcanon["nodes_v2.csv"][0]
+    ni, si = hdr.index("name"), hdr.index("schema")
+    canon_sets = {}
+    for r in vcanon["nodes_v2.csv"][1:]:
+        canon_sets.setdefault(token_set(r[ni]), []).append((r[0], r[si], r[ni]))
+    hits = []
+    seen = {}
+    for r in adds.get("nodes_v2.csv", []):
+        ts = token_set(r[ni])
+        for (cid, cs, cn) in canon_sets.get(ts, []):
+            hits.append((r[0], r[ni], cid, cs, cn))
+        if ts in seen:
+            hits.append((r[0], r[ni], seen[ts], "intra-diff", ""))
+        seen[ts] = r[0]
+    return hits
+
+
+def build(canon, idmap):
+    vcanon = virtual_canon(canon)
+    adds = own_adds(idmap)
+    stamped, touched = apply_stamps(vcanon, idmap)
+    full = {n: [list(r) for r in stamped[n]] for n in stamped}
+    for name, rows in adds.items():
+        full[name].extend(rows)
+    new_rows = [r for rows in adds.values() for r in rows]
+    new_rows += apply_stamps.last_values  # only the text this run appends or fills
+    check_refs(full, new_rows)
+    return vcanon, adds, stamped, touched, full
+
+
+def expected(adds):
+    return {n: len(rows) for n, rows in adds.items()}
+
+
+def after_ids_in_canon(canon):
+    ids = {r[0] for n in canon for r in canon[n][1:]}
+    missing = []
+    for name, rows in after_adds().items():
+        missing += [r[0] for r in rows if r[0] not in ids]
+    return missing
+
+
+def cmd_check(args):
+    canon = canon_rows()
+    idmap = resolve_ids(virtual_canon(canon), reresolve=args.reresolve)
+    out("ID_MAP: " + json.dumps(idmap, sort_keys=True))
+    vcanon, adds, stamped, touched, full = build(canon, idmap)
+    exp = expected(adds)
+    for n in adds:
+        out("%s: canon %d (+%d prerequisite) -> %d (expected +%d own)"
+            % (n, len(canon[n]) - 1, len(vcanon[n]) - len(canon[n]), len(full[n]) - 1, exp[n]))
+    out("stamps: %d rows asserted cell by cell over %d target ids; 0 row delta" %
+        (len(read_csv(HERE / "stamps.csv")) - 1, len(touched)))
+    hits = dup_scan(vcanon, adds)
+    out("token-set dup scan: %d hit(s)%s" % (len(hits), "" if not hits else " " + json.dumps(hits)))
+    g = sa.stage_and_gate(paths.DATA, full, HERE / "stage_preview_full")
+    out("FULL merged preview (canon + prerequisite runs + adds + stamps) gate: green=%s failures=%s"
+        % (g.green, list(g.failures)))
+    if not g.green:
+        raise SystemExit("refuse: full preview gate RED")
+    missing = after_ids_in_canon(canon)
+    if missing:
+        out("safe_apply ADD-only preview DEFERRED: prerequisite run rows not yet in canon (%d ids, e.g. %s); "
+            "run `check --reresolve` then `apply` once they land" % (len(missing), missing[:5]))
+        return
+    m = {n: [list(r) for r in canon[n]] + rows for n, rows in adds.items()}
+    res = sa.safe_apply(canon_dir=paths.DATA, merged=m, expected_deltas=exp,
+                        stage_dir=HERE / "stage_preview_adds", bak_suffix=BAK + "_preview",
+                        apply=False, job_id=JOB)
+    out("ADD-only preview through safe_apply: ok=%s gate_green=%s applied=%s (preservation, delta, gate, "
+        "branch collision scan)" % (res.ok, res.gate_green, res.applied))
+
+
+def append_changelog_entry(cl_path, entry):
+    """Append the CHANGELOG entry once, in the file's OWN newline convention (a
+    read_text/write_text pair flips a CRLF file to LF: the 2026-09-09 retro). True when
+    written, False when the entry's first line is already present."""
+    from wt import line_endings as le
+    entry = entry.strip()
+    cl = pathlib.Path(cl_path)
+    cur = cl.read_bytes().decode("utf-8") if cl.exists() else ""
+    if entry.splitlines()[0] in cur:
+        return False
+    le.append_text(cl, "\n" + entry + "\n")
+    return True
+
+
+def write_stamps(canon, idmap):
+    """The stamp leg against LIVE canon: .bak per touched file, then the stamped rows (0 delta)."""
+    stamped, touched = apply_stamps(canon, idmap)
+    written = []
+    for n in stamped:
+        if stamped[n] != canon[n]:
+            sa.write_bak(paths.DATA / n, BAK + "_stamps")
+            sa.write_rows(paths.DATA / n, stamped[n])
+            written.append(n)
+    out("stamps: written to %s (%s_stamps); %d target ids" % (written, BAK, len(touched)))
+    return touched
+
+
+def cmd_apply(args):
+    canon = canon_rows()
+    missing = after_ids_in_canon(canon)
+    if missing:
+        raise SystemExit("refuse: prerequisite run rows not in canon: %s" % missing[:10])
+    idmap = json.loads(ID_MAP.read_text(encoding="utf-8")) if ID_MAP.exists() else resolve_ids(virtual_canon(canon))
+    present = {r[0] for n in canon for r in canon[n][1:]}
+    clash = [v for v in idmap.values() if v in present]
+    if clash:
+        raise SystemExit("refuse: ID_MAP ids already in canon (run `check --reresolve`): %s" % clash[:10])
+    vcanon, adds, stamped, touched, full = build(canon, idmap)  # asserts everything before any write
+    if vcanon != canon and after_ids_in_canon(canon):
+        raise SystemExit("refuse: virtual canon differs from live canon")
+    exp = expected(adds)
+    order = ["documents_v2.csv", "nodes_v2.csv", "deals_v2.csv"]
+    for k, n in enumerate(o for o in order if o in adds):
+        live = canon_rows()
+        res = sa.safe_apply(canon_dir=paths.DATA, merged={n: live[n] + adds[n]}, expected_deltas={n: exp[n]},
+                            stage_dir=HERE / ("stage_b%d" % k), bak_suffix="%s_b%d" % (BAK, k), apply=True,
+                            receipt_path=HERE / ("receipt_b%d.json" % k), job_id=JOB, kickoff=args.kickoff)
+        out("b%d %s: ok=%s gate_green=%s applied=%s (+%d)" % (k, n, res.ok, res.gate_green, res.applied, exp[n]))
+    write_stamps(canon_rows(), idmap)
+    if "edges_v2.csv" in adds:
+        live = canon_rows()
+        res = sa.safe_apply(canon_dir=paths.DATA, merged={"edges_v2.csv": live["edges_v2.csv"] + adds["edges_v2.csv"]},
+                            expected_deltas={"edges_v2.csv": exp["edges_v2.csv"]}, stage_dir=HERE / "stage_bE",
+                            bak_suffix=BAK + "_bE", apply=True, receipt_path=HERE / "receipt_bE.json", job_id=JOB,
+                            kickoff=args.kickoff)
+        out("bE edges_v2.csv: ok=%s gate_green=%s applied=%s (+%d)" % (res.ok, res.gate_green, res.applied,
+                                                                      exp["edges_v2.csv"]))
+    live = canon_rows()
+    res = sa.safe_apply(canon_dir=paths.DATA, merged={n: live[n] for n in CANON},
+                        expected_deltas={n: 0 for n in CANON}, stage_dir=HERE / "stage_bind",
+                        bak_suffix=BAK + "_bind", apply=True, receipt_path=HERE / "receipt_final.json",
+                        job_id=JOB, kickoff=args.kickoff)
+    out("bind: ok=%s gate_green=%s applied=%s -> receipt_final.json" % (res.ok, res.gate_green, res.applied))
+    # CHANGELOG entry (part of the mutation, idempotent, the file's own newline) + completion block draft
+    entry = (HERE / "CHANGELOG_ENTRY.md").read_text(encoding="utf-8").strip()
+    if append_changelog_entry(ROOT / "docs" / "CHANGELOG_v1_to_v2.md", entry):
+        out("CHANGELOG: entry appended")
+    else:
+        out("CHANGELOG: entry already present")
+    after = canon_rows()
+    lines = ["## Completion block (%s, drafted by stage.py apply)" % datetime.date.today().isoformat(), ""]
+    for n in CANON:
+        lines.append("- %s: %d -> %d (delta %+d; expected %+d)" % (n, len(canon[n]) - 1, len(after[n]) - 1,
+                                                                 len(after[n]) - len(canon[n]), exp.get(n, 0)))
+    lines.append("- stamps: %d target ids, 0 row delta, cell-level asserted (%s_stamps)" % (len(touched), BAK))
+    lines.append("- receipts: %s" % ", ".join(sorted(p.name for p in HERE.glob("receipt_*.json"))))
+    lines.append("- ID_MAP: %s" % json.dumps(idmap, sort_keys=True))
+    (HERE / "COMPLETION_BLOCK.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    out("COMPLETION_BLOCK.md written; paste into the kickoff with the suite/state.py results")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("check")
+    c.add_argument("--reresolve", action="store_true")
+    a = sub.add_parser("apply")
+    a.add_argument("--kickoff", required=True)
+    args = ap.parse_args()
+    {"check": cmd_check, "apply": cmd_apply}[args.cmd](args)

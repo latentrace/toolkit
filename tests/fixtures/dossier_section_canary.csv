@@ -1,0 +1,13 @@
+case_id,subject_role,relationship_canonical,target_classification,expect_claim_type,expect_section,expect_flag
+1,source,HELD_POSITION_AT,gov_entity,appointment,REVOLVING DOOR / CONFLICTS,
+2,source,HOLDS_POSITION,nonprofit_501c,board_seat,REVOLVING DOOR / CONFLICTS,
+3,source,HELD_POSITION_AT,pe_fund,holding,HOLDINGS / AFFILIATIONS,
+4,source,HOLDS_POSITION,,holding,HOLDINGS / AFFILIATIONS,[SECTION_UNKNOWN]
+5,source,FORMER_BENEFICIAL_OWNER,holding_co,holding,HOLDINGS / AFFILIATIONS,
+6,source,INVESTIGATED,litigation_party,court,ADVERSE RECORDS,
+7,source,DONATED_TO,political_party,donation,POLITICAL DONATIONS,
+8,source,HAS_CONFLICT_WITH,corporate_other,relationship,POWER MAP - NODES & EDGES,
+9,target,APPOINTED,,appointment,REVOLVING DOOR / CONFLICTS,
+10,target,HOLDS_POSITION,,holding,HOLDINGS / AFFILIATIONS,[ER_REVIEW]
+11,target,HELD_POSITION_AT,,holding,HOLDINGS / AFFILIATIONS,[ER_REVIEW]
+12,target,RESIGNED,,holding,HOLDINGS / AFFILIATIONS,[ER_REVIEW]

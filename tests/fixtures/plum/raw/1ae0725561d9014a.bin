@@ -1,0 +1,78 @@
+{
+ "carryOverCount": 0,
+ "results": [
+  {
+   "agencyId": 90002,
+   "agencyName": "NORTHMARCH REGIONAL AUTHORITY",
+   "certificationDate": "2026-06-17T00:00:00",
+   "componentNames": [
+    {
+     "componentId": 91002,
+     "componentName": "OFFICE OF CONCESSIONS",
+     "positions": [
+      {
+       "expirationDate": null,
+       "hasManyIncumbenciesForPosition": false,
+       "hasManyPositionsForIncumbency": false,
+       "id": 9700004,
+       "incumbentBeginDate": null,
+       "incumbentVacateDate": null,
+       "individualId": 0,
+       "isActing": "N",
+       "isHistoricalIncumbency": "N",
+       "isPerformingDutiesOf": "N",
+       "levelGradePay": "V",
+       "location": "Northmarch",
+       "nameOfIncumbent": "",
+       "payPlan": "EX",
+       "pbPubIncumbencyId": null,
+       "positionId": 900104,
+       "positionStatus": "V",
+       "positionTitle": "DEPUTY DIRECTOR, CONCESSIONS",
+       "salary": null,
+       "tenure": null,
+       "typeOfAppointment": "NA"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "agencyId": 90003,
+   "agencyName": "NORTHMARCH DEPARTMENT OF TRANSPORT",
+   "certificationDate": "2026-06-10T00:00:00",
+   "componentNames": [
+    {
+     "componentId": 91003,
+     "componentName": "NORTHMARCH DEPARTMENT OF TRANSPORT",
+     "positions": [
+      {
+       "expirationDate": null,
+       "hasManyIncumbenciesForPosition": false,
+       "hasManyPositionsForIncumbency": false,
+       "id": 9700005,
+       "incumbentBeginDate": "2025-02-03T00:00:00",
+       "incumbentVacateDate": null,
+       "individualId": 990005,
+       "isActing": "N",
+       "isHistoricalIncumbency": "N",
+       "isPerformingDutiesOf": "N",
+       "levelGradePay": "I",
+       "location": "Northmarch",
+       "nameOfIncumbent": "CALLUM DESROSIERS",
+       "payPlan": "EX",
+       "pbPubIncumbencyId": 9800005,
+       "positionId": 900105,
+       "positionStatus": "F",
+       "positionTitle": "SECRETARY OF TRANSPORT",
+       "salary": null,
+       "tenure": null,
+       "typeOfAppointment": "PAS"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "rowCount": 5
+}

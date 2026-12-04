@@ -1,0 +1,6 @@
+{
+ "https://lda.gov/api/v1/contributions/?contribution_payee=Pennant+Hollow+Fund&filing_year=2025&page=1&page_size=25": "4e3174faa0e2e9a4.bin",
+ "https://lda.gov/api/v1/filings/?client_name=Skerrowmere&page=1&page_size=3": "1bd4f9a550e030ac.bin",
+ "https://lda.gov/api/v1/filings/?client_name=Skerrowmere&page=2&page_size=3": "2f798ec3a1ce7c48.bin",
+ "https://lda.gov/api/v1/registrants/1694/": "53db9275a71590e5.bin"
+}

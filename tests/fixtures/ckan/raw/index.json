@@ -1,0 +1,8 @@
+{
+ "https://ckan.opendata.swiss/api/3/action/package_show?id=zefix-zentraler-firmenindex": "e755c137d43f379a.bin",
+ "https://data.gov.ua/api/3/action/package_search?q=state+register&rows=100&sort=name+asc&start=0": "8afdfef86231894b.bin",
+ "https://data.gov.ua/api/3/action/package_show?id=a1799820-195b-4982-8141-6e84f58103e7": "5077ee4e58f3eb72.bin",
+ "https://data.gov.ua/api/3/action/package_show?id=removed-dataset": "216a5ba9df5a753d.bin",
+ "https://data.gov.ua/api/3/action/status_show": "747016d3b7361160.bin",
+ "https://opendata.gov.mn/api/3/action/status_show": "94abea239298e905.bin"
+}

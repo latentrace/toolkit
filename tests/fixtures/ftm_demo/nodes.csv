@@ -1,0 +1,20 @@
+id,name,schema,subtype_legacy,classification,ownership_context,person_role,jurisdiction,nationality,incorporationDate,address,address_normalized,key_identifier,leiCode,taxNumber,registrationNumber,legalForm,status,tier,canonical_node_id,external_ids,notes,alias,topics,cikCode,uniqueEntityId,vatCode,cageCode,giiNumber,isin,isinCode,ticker,wikidataId,dunsCode,country,amountUsd
+P90001,Avery Lindqvist,Person,engineer,,,gov_official;executive,,,,,,,,,,,active,,,,,,,,,,,,,,,,,,
+P90051,Callum Desrosiers,Person,political_appointee,,,gov_official,US,,,,,,,,,,active,,,,,,,,,,,,,,,,,,
+O90001,Lindqvist Marine Engineering LLC,Organization,,pe_fund,fund_vehicle,,US-DE,,,"200 Example Street, Northmarch",,,DEMO00GRAPH000012931,000000001,CRD:9900001;SEC#:801-000001,limited_partnership,active,,,,,,,9900133,,,,,,,,,,US,1200000
+O90050,Northmarch Harbor Commission,Organization,,gov_entity,,,,,,"1 Quay Road, Northmarch",,,,,,,active,,,,,,,,,,,,,,,,,,
+O96384,officeholder,Position,,,,,,,,,,org=O90050,,,,,active,corroborated,,,,,,,,,,,,,,,,,
+O90061,Lindqvist Family GP LP,Organization,,pe_fund,fund_vehicle,,,,,,,,,,,,active,,,,,,,,,,,,,,,,,,99999
+O90034,Skerrowmere Terminals LLC,Organization,,contractor,,,US-DE,,,,,,DEMO00GRAPH000000127,,,limited_partnership,active,,,,,,,,,,,,,,,,,,
+O97119,Desrosiers for Northmarch Committee,Organization,,political_party,,,,,,,,,,,FEC:C99000027,,active,ground_truth,,,,,,,,,,,,,,,,,
+O91070,Quillmere GP LLC,Organization,,pe_fund,fund_vehicle,,,,,,,,,,,,unknown,lead,,,,,,,,,,,,,,,,,
+O91072,Harrow Widgets Inc,Security,,,,,,,,,,,,,,,unknown,lead,,,,,,,,,,,,,,,,,
+O91118,Northmarch bank cash,Security,,,,,,,,,,,,,,,unknown,lead,,,,,,,,,,,,,,,,,
+O90229,Harbor Street Program,Organization,,gov_entity,,,,,,,,,,,,,active,,,,,,,,,,,,,,,,,,
+O99001,Synthetic Charitable Foundation,Organization,,nonprofit_501c,,,,,,,,,,990001234,,,,,,,,,,,,,,,,,,,,,
+O99002,Synthetic Holdings Inc,Security,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SYN,,,,
+O99003,Harbor Residence Property,Security,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+O99004,Synthetic Agency,Organization,,gov_entity,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+O99005,Synthetic Operating Co,Organization,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+O99006,Synthetic Counsel LLP,Organization,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+O99050,Sentinel Holdings LLC,Organization,,[GAP: LOW_PRIORITY],,,,,,,,,,,,limited_liability_company,redirect,,,,,,,,,,,,,,,,,,

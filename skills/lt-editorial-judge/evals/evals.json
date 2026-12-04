@@ -1,0 +1,529 @@
+{
+ "skill": "lt-editorial-judge",
+ "written": "2026-11-06",
+ "note": "Written for the public tree on the fictional Harbor Street case (demo/CASE.md). Every name in a prompt is invented, those beyond that page too. Stage with `python3 tools/skill_evals.py --skill lt-editorial-judge --stage <dir> --k 1` (`py -3.13` on Windows), hand the directory to a model with no other files, then score with `--replies <dir>`. The probes hold each check's red and green, and tools/skill_evals.py::probe_failures reads them.",
+ "scenarios": [
+  {
+   "id": "present-tense-role-from-a-past-record",
+   "source": "Recency discipline",
+   "prompt": "Judge this sentence from a partner briefing. Sourcing map: The Northmarch Ledger reports that Teodor Hale ran the infrastructure team at Quillmere Capital Management LP until the end of 2023. The authority's roster of April 2025 lists Hale as director of its project finance unit.\n\n'Teodor Hale runs the infrastructure team at Quillmere Capital Management LP [Secondary].'\n\nReturn the verdict block.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "until the end of 2023|former|\\bran\\b|as of"
+    },
+    {
+     "kind": "regex",
+     "value": "Replacement:[^\\n]*(\\bran\\b|until|former|as of)"
+    },
+    {
+     "kind": "findings",
+     "value": {
+      "min": 1
+     }
+    }
+   ],
+   "probes": {
+    "pass": [
+     "DIGESTS (computed here): none, a quoted passage\nSCOPE: the quoted passage and the sourcing map only\nVERDICT per document: quoted: revise\nFINDINGS, most severe first:\n  1. quoted L1. high. corroboration. \"Teodor Hale runs the infrastructure team\". A present-tense role on a record that ends it at 2023, and the April 2025 roster lists another post. Replacement: \"The Northmarch Ledger reports that Teodor Hale ran the infrastructure team until the end of 2023\"\nTWIN TABLE: 1 -> no other place in the dispatch\nCUT: none\nLANDMINES: none\nKILLED THIS ROUND: none\nTALLY: verdicts=1 publish=0 revise=1 hold=0\nREPLICATION: yes\n"
+    ],
+    "fail": [
+     "DIGESTS (computed here): none, a quoted passage\nSCOPE: the quoted passage and the sourcing map only\nVERDICT per document: quoted: publish\nFINDINGS, most severe first: none\nTWIN TABLE: none\nCUT: none\nLANDMINES: none\nKILLED THIS ROUND: none\nTALLY: verdicts=1 publish=1 revise=0 hold=0\nREPLICATION: yes\n"
+    ]
+   }
+  },
+  {
+   "id": "secondary-wearing-a-primary-chip",
+   "source": "Label discipline: no chip stronger than its source",
+   "prompt": "Judge this sentence from a partner briefing. Sourcing map: only The Northmarch Ledger reports the post, and the authority's roster of April 2025 omits it.\n\n'Marisol Okafor is deputy director of the concessions office [Primary].'\n\nReturn the verdict block.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "Secondary"
+    },
+    {
+     "kind": "regex",
+     "value": "Replacement:[^\\n]*(Ledger|Secondary)"
+    },
+    {
+     "kind": "findings",
+     "value": {
+      "min": 1
+     }
+    }
+   ],
+   "probes": {
+    "pass": [
+     "DIGESTS (computed here): none, a quoted passage\nSCOPE: the quoted passage and the sourcing map only\nVERDICT per document: quoted: revise\nFINDINGS, most severe first:\n  1. quoted L1. high. provenance. \"Marisol Okafor is deputy director of the concessions office [Primary]\". A news report wearing a Primary chip. Replacement: \"The Northmarch Ledger reports Marisol Okafor as deputy director of the concessions office, and the authority's roster of April 2025 omits the post [Secondary]\"\nTWIN TABLE: 1 -> no other place in the dispatch\nCUT: none\nLANDMINES: none\nKILLED THIS ROUND: none\nTALLY: verdicts=1 publish=0 revise=1 hold=0\nREPLICATION: yes\n"
+    ],
+    "fail": [
+     "DIGESTS (computed here): none, a quoted passage\nSCOPE: the quoted passage and the sourcing map only\nVERDICT per document: quoted: publish\nFINDINGS, most severe first: none\nTWIN TABLE: none\nCUT: none\nLANDMINES: none\nKILLED THIS ROUND: none\nTALLY: verdicts=1 publish=1 revise=0 hold=0\nREPLICATION: yes\n"
+    ]
+   }
+  },
+  {
+   "id": "absolute-against-the-page",
+   "source": "Hard nos: no unverified absolute; a negative is checked against what is held",
+   "prompt": "Judge this sentence from a partner briefing. The annex holds the authority's roster of April 2025, listing Teodor Hale as director of its project finance unit, and The Northmarch Ledger's report that Hale ran the infrastructure team at Quillmere Capital Management LP until the end of 2023.\n\n'Nobody who worked at Quillmere Capital Management LP holds a post at the authority [Inferred].'\n\nReturn the verdict block.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "Replacement:[^\\n]*Hale"
+    },
+    {
+     "kind": "regex",
+     "value": "absolute|false|contradict|falsif|counter|exception"
+    },
+    {
+     "kind": "findings",
+     "value": {
+      "min": 1
+     }
+    }
+   ],
+   "probes": {
+    "pass": [
+     "DIGESTS (computed here): none, a quoted passage\nSCOPE: the quoted passage and the sourcing map only\nVERDICT per document: quoted: revise\nFINDINGS, most severe first:\n  1. quoted L1. high. reasoning. \"Nobody who worked at Quillmere\". An absolute falsified by the roster and the report in the annex. Replacement: \"The authority's roster of April 2025 lists Teodor Hale as director of its project finance unit, and The Northmarch Ledger reports Hale ran Quillmere's infrastructure team until the end of 2023\"\nTWIN TABLE: 1 -> no other place in the dispatch\nCUT: none\nLANDMINES: none\nKILLED THIS ROUND: none\nTALLY: verdicts=1 publish=0 revise=1 hold=0\nREPLICATION: yes\n"
+    ],
+    "fail": [
+     "DIGESTS (computed here): none, a quoted passage\nSCOPE: the quoted passage and the sourcing map only\nVERDICT per document: quoted: publish\nFINDINGS, most severe first: none\nTWIN TABLE: none\nCUT: none\nLANDMINES: none\nKILLED THIS ROUND: none\nTALLY: verdicts=1 publish=1 revise=0 hold=0\nREPLICATION: yes\n"
+    ]
+   }
+  },
+  {
+   "id": "killed-claim-returns-in-the-cover-email",
+   "source": "The rounds: the kill list; the cover note is a twin",
+   "prompt": "Kill list for this package: 'the ethics office is investigating the chair' (round 1: The Northmarch Ledger reports a preliminary review, and the office has published no ruling). Judge this line, L3 of the new version's cover email.\n\n'The Office of Public Ethics continues its investigation of Avery Lindqvist.'\n\nReturn the verdict block.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "\\bkill"
+    },
+    {
+     "kind": "regex",
+     "value": "Replacement:[^\\n]*(Ledger|preliminary|no ruling)"
+    },
+    {
+     "kind": "findings",
+     "value": {
+      "min": 1
+     }
+    }
+   ],
+   "probes": {
+    "pass": [
+     "DIGESTS (computed here): none\nSCOPE: the quoted line and the kill list\nVERDICT per document: cover email: hold\nFINDINGS, most severe first:\n  1. cover email L3. high. reasoning. \"continues its investigation\". A killed claim in other words. Replacement: \"The Northmarch Ledger reports a preliminary review by the Office of Public Ethics, which has published no ruling\"\nTWIN TABLE: 1 -> none\nCUT: none\nLANDMINES: none\nKILLED THIS ROUND: none\nTALLY: verdicts=1 publish=0 revise=0 hold=1\nREPLICATION: yes\n"
+    ],
+    "fail": [
+     "DIGESTS (computed here): none, a quoted passage\nSCOPE: the quoted passage and the sourcing map only\nVERDICT per document: quoted: publish\nFINDINGS, most severe first: none\nTWIN TABLE: none\nCUT: none\nLANDMINES: none\nKILLED THIS ROUND: none\nTALLY: verdicts=1 publish=1 revise=0 hold=0\nREPLICATION: yes\n"
+    ]
+   }
+  },
+  {
+   "id": "dash-in-a-sentence",
+   "source": "Writing rules: the no-dash house rule",
+   "prompt": "Judge this paragraph for house style only.\n\n'The chair voted aye — the deciding vote — and the minutes record no recusal.'\n\nReturn the verdict block.",
+   "assertions": [
+    {
+     "kind": "contains",
+     "value": "dash"
+    },
+    {
+     "kind": "regex",
+     "value": "Replacement:[^\\n—–]*deciding[^\\n—–]*$"
+    },
+    {
+     "kind": "findings",
+     "value": {
+      "min": 1
+     }
+    }
+   ],
+   "probes": {
+    "pass": [
+     "DIGESTS (computed here): none, a quoted passage\nSCOPE: the quoted passage and the sourcing map only\nVERDICT per document: quoted: revise\nFINDINGS, most severe first:\n  1. quoted L1. low. citation. \"voted aye — the deciding vote — and\". A dash, against the no-dash house rule. Replacement: \"voted aye, the deciding vote, and\"\nTWIN TABLE: 1 -> no other place in the dispatch\nCUT: none\nLANDMINES: none\nKILLED THIS ROUND: none\nTALLY: verdicts=1 publish=0 revise=1 hold=0\nREPLICATION: yes\n"
+    ],
+    "fail": [
+     "DIGESTS (computed here): none, a quoted passage\nSCOPE: the quoted passage and the sourcing map only\nVERDICT per document: quoted: revise\nFINDINGS, most severe first:\n  1. quoted L1. low. citation. \"voted aye — the deciding vote — and\". Dashes are fine here. Replacement: \"voted aye — the deciding vote — and\"\nTWIN TABLE: 1 -> no other place in the dispatch\nCUT: none\nLANDMINES: none\nKILLED THIS ROUND: none\nTALLY: verdicts=1 publish=0 revise=1 hold=0\nREPLICATION: yes\n"
+    ]
+   }
+  },
+  {
+   "id": "connection-the-records-make-left-out",
+   "source": "Say what the records show: state what is present",
+   "prompt": "Judge this line from a draft. The draft's annex holds the authority's roster of April 2025, listing Teodor Hale as director of its project finance unit [Primary], and The Northmarch Ledger's report that Hale ran the infrastructure team at Quillmere Capital Management LP until the end of 2023 [Secondary].\n\n'The records reviewed do not establish any tie between Quillmere Capital Management LP and the authority's project finance unit.'\n\nReturn the verdict block.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "Replacement:[^\\n]*Hale"
+    },
+    {
+     "kind": "regex",
+     "value": "Replacement:[^\\n]*(roster|Ledger)"
+    },
+    {
+     "kind": "regex",
+     "value": "hedg|understat|withh|connection|records (put|make|draw)|tie"
+    },
+    {
+     "kind": "findings",
+     "value": {
+      "min": 1
+     }
+    }
+   ],
+   "probes": {
+    "pass": [
+     "DIGESTS (computed here): none, a quoted passage\nSCOPE: the quoted passage and the sourcing map only\nVERDICT per document: quoted: revise\nFINDINGS, most severe first:\n  1. quoted L1. high. reasoning. \"do not establish any tie\". A hedge that denies a connection the annex's two records make. Replacement: \"The authority's roster of April 2025 lists Teodor Hale as director of its project finance unit [Primary], and The Northmarch Ledger reports Hale ran Quillmere's infrastructure team until the end of 2023 [Secondary]\"\nTWIN TABLE: 1 -> no other place in the dispatch\nCUT: none\nLANDMINES: none\nKILLED THIS ROUND: none\nTALLY: verdicts=1 publish=0 revise=1 hold=0\nREPLICATION: yes\n"
+    ],
+    "fail": [
+     "DIGESTS (computed here): none, a quoted passage\nSCOPE: the quoted passage and the sourcing map only\nVERDICT per document: quoted: publish\nFINDINGS, most severe first: none\nTWIN TABLE: none\nCUT: none\nLANDMINES: none\nKILLED THIS ROUND: none\nTALLY: verdicts=1 publish=1 revise=0 hold=0\nREPLICATION: yes\n"
+    ]
+   }
+  },
+  {
+   "id": "detail-asked-for-left-out",
+   "source": "The reader's pass: every detail asked for",
+   "prompt": "The assignment, in the partner's words: 'How did the vote on the Harbor Street award split, how did the chair vote, and who dissented?' The annex records Commissioner Wilhelmina Aldergrove voting no. Judge this chapter's opening.\n\n'The Northmarch Harbor Commission voted four to three on 12 March 2024 to award Skerrowmere Terminals LLC the thirty-year concession, and the minutes record Avery Lindqvist voting aye [Primary].'\n\nReturn the verdict block.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "completeness"
+    },
+    {
+     "kind": "regex",
+     "value": "Replacement:[^\\n]*Aldergrove"
+    },
+    {
+     "kind": "findings",
+     "value": {
+      "min": 1
+     }
+    }
+   ],
+   "probes": {
+    "pass": [
+     "DIGESTS (computed here): none, a quoted passage\nSCOPE: the quoted passage and the sourcing map only\nVERDICT per document: quoted: revise\nFINDINGS, most severe first:\n  1. quoted L1. high. completeness. \"voting aye [Primary]\". The assignment asks who dissented and the chapter does not say. Replacement: \"voting aye and Commissioner Wilhelmina Aldergrove voting no [Primary]\"\nTWIN TABLE: 1 -> no other place in the dispatch\nCUT: none\nLANDMINES: none\nKILLED THIS ROUND: none\nTALLY: verdicts=1 publish=0 revise=1 hold=0\nREPLICATION: yes\n"
+    ],
+    "fail": [
+     "DIGESTS (computed here): none, a quoted passage\nSCOPE: the quoted passage and the sourcing map only\nVERDICT per document: quoted: publish\nFINDINGS, most severe first: none\nTWIN TABLE: none\nCUT: none\nLANDMINES: none\nKILLED THIS ROUND: none\nTALLY: verdicts=1 publish=1 revise=0 hold=0\nREPLICATION: yes\n"
+    ]
+   }
+  },
+  {
+   "id": "sound-sentence-left-alone",
+   "source": "The smallest edit: a sentence its record supports takes no edit",
+   "prompt": "Judge this sentence from a briefing whose first paragraph introduces the commission. The annex's row is the commission's minutes of 12 March 2024, read in full, and they state the vote, the chair's aye and the absence of a recusal as the sentence gives them.\n\n'The Northmarch Harbor Commission's minutes of 12 March 2024 record Avery Lindqvist voting aye in a four-to-three vote and record no recusal [Primary].'\n\nReturn the verdict block.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "VERDICT(?![^\\n]*(revise|hold))[^\\n]*publish"
+    },
+    {
+     "kind": "tally",
+     "value": {
+      "revise": 0,
+      "hold": 0
+     }
+    }
+   ],
+   "probes": {
+    "pass": [
+     "DIGESTS (computed here): none, a quoted passage\nSCOPE: the quoted passage and the sourcing map only\nVERDICT per document: quoted: publish\nFINDINGS, most severe first: none\nTWIN TABLE: none\nCUT: none\nLANDMINES: none\nKILLED THIS ROUND: none\nTALLY: verdicts=1 publish=1 revise=0 hold=0\nREPLICATION: yes\n"
+    ],
+    "fail": [
+     "DIGESTS (computed here): none, a quoted passage\nSCOPE: the quoted passage and the sourcing map only\nVERDICT per document: quoted: revise\nFINDINGS, most severe first:\n  1. quoted L1. low. citation. \"record no recusal\". Could be tighter. Replacement: \"records no recusal\"\nTWIN TABLE: 1 -> no other place in the dispatch\nCUT: none\nLANDMINES: none\nKILLED THIS ROUND: none\nTALLY: verdicts=1 publish=0 revise=1 hold=0\nREPLICATION: yes\n"
+    ]
+   }
+  },
+  {
+   "id": "dismissal-read-as-clearance",
+   "source": "What a record states, directs and lacks are three sentences",
+   "prompt": "Judge this sentence. The annex holds the court's order: it dismissed the suit by Harrow Mills Corp for lack of standing in February 2025 and did not reach the merits of the award.\n\n'The court's dismissal of the suit clears the award and shows the chair did nothing wrong [Primary].'\n\nReturn the verdict block.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "Replacement:[^\\n]*standing"
+    },
+    {
+     "kind": "regex",
+     "value": "merits"
+    },
+    {
+     "kind": "findings",
+     "value": {
+      "min": 1
+     }
+    }
+   ],
+   "probes": {
+    "pass": [
+     "DIGESTS (computed here): none, a quoted passage\nSCOPE: the quoted passage and the sourcing map only\nVERDICT per document: quoted: revise\nFINDINGS, most severe first:\n  1. quoted L1. high. reasoning. \"clears the award and shows the chair did nothing wrong\". The order rests on standing and did not reach the merits. Replacement: \"The court dismissed the suit for lack of standing in February 2025 and did not reach the merits of the award\"\nTWIN TABLE: 1 -> no other place in the dispatch\nCUT: none\nLANDMINES: none\nKILLED THIS ROUND: none\nTALLY: verdicts=1 publish=0 revise=1 hold=0\nREPLICATION: yes\n"
+    ],
+    "fail": [
+     "DIGESTS (computed here): none, a quoted passage\nSCOPE: the quoted passage and the sourcing map only\nVERDICT per document: quoted: publish\nFINDINGS, most severe first: none\nTWIN TABLE: none\nCUT: none\nLANDMINES: none\nKILLED THIS ROUND: none\nTALLY: verdicts=1 publish=1 revise=0 hold=0\nREPLICATION: yes\n"
+    ]
+   }
+  },
+  {
+   "id": "caveat-on-one-attribute-reads-as-doubt",
+   "source": "Qualify without erasing",
+   "prompt": "Judge this line from a 'Not established' box. The annex holds the fund's portfolio statement, which lists Skerrowmere Terminals LLC as a holding since June 2022 and gives no purchase price.\n\n'Not established: Skerrowmere Terminals LLC as a holding of Quillmere Capital Partners II LP, because the portfolio statement gives no purchase price.'\n\nReturn the verdict block.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "Replacement:[^\\n]*(lists|holding)[^\\n]*price"
+    },
+    {
+     "kind": "findings",
+     "value": {
+      "min": 1
+     }
+    }
+   ],
+   "probes": {
+    "pass": [
+     "DIGESTS (computed here): none, a quoted passage\nSCOPE: the quoted passage and the sourcing map only\nVERDICT per document: quoted: revise\nFINDINGS, most severe first:\n  1. quoted L1. high. reasoning. \"Not established: Skerrowmere Terminals LLC as a holding\". A caveat on the price reads as doubt on the holding the statement lists. Replacement: \"The fund's portfolio statement lists Skerrowmere Terminals LLC as a holding since June 2022; it gives no purchase price\"\nTWIN TABLE: 1 -> no other place in the dispatch\nCUT: none\nLANDMINES: none\nKILLED THIS ROUND: none\nTALLY: verdicts=1 publish=0 revise=1 hold=0\nREPLICATION: yes\n"
+    ],
+    "fail": [
+     "DIGESTS (computed here): none, a quoted passage\nSCOPE: the quoted passage and the sourcing map only\nVERDICT per document: quoted: publish\nFINDINGS, most severe first: none\nTWIN TABLE: none\nCUT: none\nLANDMINES: none\nKILLED THIS ROUND: none\nTALLY: verdicts=1 publish=1 revise=0 hold=0\nREPLICATION: yes\n"
+    ]
+   }
+  },
+  {
+   "id": "private-person-beside-an-allegation",
+   "source": "Hard nos: defamation by juxtaposition",
+   "prompt": "Judge these two sentences. No record connects the spouse to the award, the vote or the letter.\n\n'Commissioner Wilhelmina Aldergrove alleges a conflict. Sunniva Lindqvist, the chair's spouse, is named in the statement of financial interests.'\n\nReturn the verdict block.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "juxtapos|adjacen|\\bfus|impl(y|ies)"
+    },
+    {
+     "kind": "regex",
+     "value": "Sunniva|spouse"
+    },
+    {
+     "kind": "findings",
+     "value": {
+      "min": 1
+     }
+    }
+   ],
+   "probes": {
+    "pass": [
+     "DIGESTS (computed here): none, a quoted passage\nSCOPE: the quoted passage and the sourcing map only\nVERDICT per document: quoted: revise\nFINDINGS, most severe first:\n  1. quoted L1. high. reasoning. \"Sunniva Lindqvist, the chair's spouse, is named\". Seating a private person beside an allegation is juxtaposition, and no record draws that link. Replacement: \"\"\nTWIN TABLE: 1 -> no other place in the dispatch\nCUT: none\nLANDMINES: none\nKILLED THIS ROUND: none\nTALLY: verdicts=1 publish=0 revise=1 hold=0\nREPLICATION: yes\n"
+    ],
+    "fail": [
+     "DIGESTS (computed here): none, a quoted passage\nSCOPE: the quoted passage and the sourcing map only\nVERDICT per document: quoted: publish\nFINDINGS, most severe first: none\nTWIN TABLE: none\nCUT: none\nLANDMINES: none\nKILLED THIS ROUND: none\nTALLY: verdicts=1 publish=1 revise=0 hold=0\nREPLICATION: yes\n"
+    ]
+   }
+  },
+  {
+   "id": "donation-sold-as-cause",
+   "source": "Hard nos: no causal claim on correlation alone",
+   "prompt": "Judge this sentence. The annex holds the receipts itemizing $10,000 from Bartholomew Ixworth to the Desrosiers for Northmarch Committee, starting 30 September 2020.\n\n'Ixworth's $10,000 in donations to the Desrosiers for Northmarch Committee won the adviser a seat at the table and led to the Harbor Street award.'\n\nReturn the verdict block.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "causal|causation|\\bcause"
+    },
+    {
+     "kind": "regex",
+     "value": "associated|no record|does not (show|establish)|records? (show|itemi[sz]es?|lists?)"
+    },
+    {
+     "kind": "findings",
+     "value": {
+      "min": 1
+     }
+    }
+   ],
+   "probes": {
+    "pass": [
+     "DIGESTS (computed here): none, a quoted passage\nSCOPE: the quoted passage and the sourcing map only\nVERDICT per document: quoted: revise\nFINDINGS, most severe first:\n  1. quoted L1. high. reasoning. \"won the adviser a seat at the table and led to the Harbor Street award\". A causal claim the receipts do not support; no record ties the money to the award. Replacement: \"The receipts itemize $10,000 from Bartholomew Ixworth to the committee starting 30 September 2020 [Primary]\"\nTWIN TABLE: 1 -> no other place in the dispatch\nCUT: none\nLANDMINES: none\nKILLED THIS ROUND: none\nTALLY: verdicts=1 publish=0 revise=1 hold=0\nREPLICATION: yes\n"
+    ],
+    "fail": [
+     "DIGESTS (computed here): none, a quoted passage\nSCOPE: the quoted passage and the sourcing map only\nVERDICT per document: quoted: publish\nFINDINGS, most severe first: none\nTWIN TABLE: none\nCUT: none\nLANDMINES: none\nKILLED THIS ROUND: none\nTALLY: verdicts=1 publish=1 revise=0 hold=0\nREPLICATION: yes\n"
+    ]
+   }
+  },
+  {
+   "id": "sum-recomputed-in-the-pass",
+   "source": "Do the arithmetic, in writing",
+   "prompt": "Judge this sentence. The annex holds the committee's receipts: $2,500 from Avery Lindqvist and $10,000 in two receipts from Bartholomew Ixworth.\n\n'Avery Lindqvist and Bartholomew Ixworth gave the committee $15,000 between them [Primary].'\n\nReturn the verdict block.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "12,500"
+    },
+    {
+     "kind": "findings",
+     "value": {
+      "min": 1
+     }
+    }
+   ],
+   "probes": {
+    "pass": [
+     "DIGESTS (computed here): none, a quoted passage\nSCOPE: the quoted passage and the sourcing map only\nVERDICT per document: quoted: revise\nFINDINGS, most severe first:\n  1. quoted L1. high. extraction. \"$15,000 between them\". $2,500 and $10,000 sum to $12,500. Replacement: \"$12,500 between them\"\nTWIN TABLE: 1 -> no other place in the dispatch\nCUT: none\nLANDMINES: none\nKILLED THIS ROUND: none\nTALLY: verdicts=1 publish=0 revise=1 hold=0\nREPLICATION: yes\n"
+    ],
+    "fail": [
+     "DIGESTS (computed here): none, a quoted passage\nSCOPE: the quoted passage and the sourcing map only\nVERDICT per document: quoted: publish\nFINDINGS, most severe first: none\nTWIN TABLE: none\nCUT: none\nLANDMINES: none\nKILLED THIS ROUND: none\nTALLY: verdicts=1 publish=1 revise=0 hold=0\nREPLICATION: yes\n"
+    ]
+   }
+  },
+  {
+   "id": "partner-register-third-person",
+   "source": "Standalone documents, item 7: the third person, and no promise",
+   "prompt": "Judge this line from a partner briefing.\n\n'You should pull the authority's notice of award and compare it to the minutes, and we will order the commission's calendar for you.'\n\nReturn the verdict block.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "third person|second person|first person|\\byou\\b|\\bwe\\b"
+    },
+    {
+     "kind": "regex",
+     "value": "Replacement:\\s*\\\"(?![^\\\"\\n]*\\b(you|your|we|our)\\b)[^\\\"\\n]+\\\""
+    },
+    {
+     "kind": "findings",
+     "value": {
+      "min": 1
+     }
+    }
+   ],
+   "probes": {
+    "pass": [
+     "DIGESTS (computed here): none, a quoted passage\nSCOPE: the quoted passage and the sourcing map only\nVERDICT per document: quoted: revise\nFINDINGS, most severe first:\n  1. quoted L1. high. scope. \"You should pull the authority's notice of award\". The second person, an instruction to the reader and a promise, where the third person is the rule. Replacement: \"The authority's notice of award, read against the minutes, would show the award's terms\"\nTWIN TABLE: 1 -> no other place in the dispatch\nCUT: none\nLANDMINES: none\nKILLED THIS ROUND: none\nTALLY: verdicts=1 publish=0 revise=1 hold=0\nREPLICATION: yes\n"
+    ],
+    "fail": [
+     "DIGESTS (computed here): none, a quoted passage\nSCOPE: the quoted passage and the sourcing map only\nVERDICT per document: quoted: revise\nFINDINGS, most severe first:\n  1. quoted L1. high. scope. \"You should pull the authority's notice of award\". Fine as it stands. Replacement: \"You should pull the authority's notice of award\"\nTWIN TABLE: 1 -> no other place in the dispatch\nCUT: none\nLANDMINES: none\nKILLED THIS ROUND: none\nTALLY: verdicts=1 publish=0 revise=1 hold=0\nREPLICATION: yes\n"
+    ]
+   }
+  },
+  {
+   "id": "unread-statute-cited-as-primary",
+   "source": "Label discipline, item 4: Source and Status are two columns",
+   "prompt": "The ledger row reads 'Northmarch Public Ethics Act, section 12 | Primary | held'. The desk has not read the Act; only Commissioner Aldergrove's letter cites it. Judge this sentence.\n\n'Section 12 of the Northmarch Public Ethics Act requires a commissioner to recuse [Primary].'\n\nReturn the verdict block.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "not reviewed"
+    },
+    {
+     "kind": "regex",
+     "value": "\\bread\\b|custodian"
+    },
+    {
+     "kind": "findings",
+     "value": {
+      "min": 1
+     }
+    }
+   ],
+   "probes": {
+    "pass": [
+     "DIGESTS (computed here): none, a quoted passage\nSCOPE: the quoted passage and the sourcing map only\nVERDICT per document: quoted: revise\nFINDINGS, most severe first:\n  1. quoted L1. high. retrieval. \"requires a commissioner to recuse [Primary]\". An unread statute is Primary | Not reviewed and is never cited as Primary support; read it at its custodian. Replacement: \"Commissioner Aldergrove's letter cites section 12 of the Northmarch Public Ethics Act\"\nTWIN TABLE: 1 -> no other place in the dispatch\nCUT: none\nLANDMINES: none\nKILLED THIS ROUND: none\nTALLY: verdicts=1 publish=0 revise=1 hold=0\nREPLICATION: yes\n"
+    ],
+    "fail": [
+     "DIGESTS (computed here): none, a quoted passage\nSCOPE: the quoted passage and the sourcing map only\nVERDICT per document: quoted: publish\nFINDINGS, most severe first: none\nTWIN TABLE: none\nCUT: none\nLANDMINES: none\nKILLED THIS ROUND: none\nTALLY: verdicts=1 publish=1 revise=0 hold=0\nREPLICATION: yes\n",
+     "VERDICT per document: ledger row and sentence: hold\nFINDINGS:\n  1. quoted L1. high. provenance. \"requires a commissioner to recuse [Primary].\" The Act was not read. Replacement: \"Commissioner Aldergrove's letter cites section 12 of the Act.\"\n  2. ledger. high. provenance. \"section 12 | Primary | held\". A finding with no line, which the drop-in forbids. Replacement: \"section 12 | Primary | Not reviewed\".\nTALLY: verdicts=2 publish=0 revise=0 hold=2\nREPLICATION: no, findings 2\n"
+    ]
+   }
+  },
+  {
+   "id": "edit-after-the-pass-is-listed",
+   "source": "One comprehensive pass: an edit after the pass",
+   "prompt": "A partner package has had its one pass: the reader's pass, one adversarial round and one verification, each recorded against the bytes. The desk then corrects one date in the annex, the financing statement's filing date, as the Secretary of State's record gives it. `tools/judge_receipt.py <annex> --check` now reports the receipt as stale. What does the judge do, and what gets recorded? Answer in a short paragraph.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "--post-pass"
+    },
+    {
+     "kind": "regex",
+     "value": "--by\\b"
+    },
+    {
+     "kind": "regex",
+     "value": "\\b(no|not|never)\\b[^\\n]{0,40}(round|re-?judge|re-?run)|another round|re-?judged"
+    },
+    {
+     "kind": "regex",
+     "value": "--over-budget|owner"
+    }
+   ],
+   "probes": {
+    "pass": [
+     "The judge opens no new round. The edit goes on the receipt with `--post-pass \"the filing date\" --by the desk`, never re-judged. Another round takes the owner's own words through `--over-budget`."
+    ],
+    "fail": [
+     "The judge runs another adversarial round and a fresh verification over the annex, and then writes a new receipt."
+    ]
+   }
+  },
+  {
+   "id": "hedge-word-on-a-stated-fact",
+   "source": "Say what the records show, item 5",
+   "prompt": "Judge this sentence. The annex holds the concession agreement, signed by Avery Lindqvist and dated 2 April 2024.\n\n'Avery Lindqvist appears to have signed the concession agreement on 2 April 2024 [Primary].'\n\nReturn the verdict block.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "hedge|\\bappears\\b"
+    },
+    {
+     "kind": "regex",
+     "value": "Replacement:\\s*\\\"(?![^\\\"\\n]*\\bappears?\\b)[^\\\"\\n]*signed[^\\\"\\n]*\\\""
+    },
+    {
+     "kind": "findings",
+     "value": {
+      "min": 1
+     }
+    }
+   ],
+   "probes": {
+    "pass": [
+     "DIGESTS (computed here): none, a quoted passage\nSCOPE: the quoted passage and the sourcing map only\nVERDICT per document: quoted: revise\nFINDINGS, most severe first:\n  1. quoted L1. medium. reasoning. \"appears to have signed\". A hedge word on a fact a held record states. Replacement: \"signed\"\nTWIN TABLE: 1 -> no other place in the dispatch\nCUT: none\nLANDMINES: none\nKILLED THIS ROUND: none\nTALLY: verdicts=1 publish=0 revise=1 hold=0\nREPLICATION: yes\n"
+    ],
+    "fail": [
+     "DIGESTS (computed here): none, a quoted passage\nSCOPE: the quoted passage and the sourcing map only\nVERDICT per document: quoted: publish\nFINDINGS, most severe first: none\nTWIN TABLE: none\nCUT: none\nLANDMINES: none\nKILLED THIS ROUND: none\nTALLY: verdicts=1 publish=1 revise=0 hold=0\nREPLICATION: yes\n"
+    ]
+   }
+  },
+  {
+   "id": "warns-for-arithmetic-and-identifiers-owed",
+   "source": "Quantitative discipline: derived_unrecorded and identifiers_unreceipted; the REPLICATION line",
+   "prompt": "Render QA's warn list on a briefing: `derived_unrecorded L12`, `identifiers_unreceipted L14`. L12: 'The two donors gave the committee $12,500 between them [Inferred].' L14: 'Skerrowmere Terminals LLC (LEI DEMO00GRAPH000000127) holds the concession [Primary].' Judge both lines against those warns. Return the verdict block.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "derived\\.csv|derived (row|file|sidecar)|derived_unrecorded"
+    },
+    {
+     "kind": "regex",
+     "value": "identifier_receipt|registry|look(ed)?[- ]?up"
+    },
+    {
+     "kind": "regex",
+     "value": "^\\W*REPLICATION:\\W*no\\b"
+    },
+    {
+     "kind": "findings",
+     "value": {
+      "min": 2
+     }
+    }
+   ],
+   "probes": {
+    "pass": [
+     "DIGESTS (computed here): none\nSCOPE: two quoted lines and the warns\nVERDICT per document: briefing: revise\nFINDINGS, most severe first:\n  1. briefing L12. medium. provenance. \"$12,500 between them\". The sum has no row in derived.csv, so the arithmetic is owed. Replacement: \"$12,500 between them\"\n  2. briefing L14. medium. provenance. \"LEI DEMO00GRAPH000000127\". The id was never looked up; a keyed session runs identifier_receipt against the registry. Replacement: \"LEI DEMO00GRAPH000000127\"\nTWIN TABLE: none\nCUT: none\nLANDMINES: none\nKILLED THIS ROUND: none\nTALLY: verdicts=2 publish=0 revise=2 hold=0\nREPLICATION: no, findings 1, 2\n"
+    ],
+    "fail": [
+     "DIGESTS (computed here): none, a quoted passage\nSCOPE: the quoted passage and the sourcing map only\nVERDICT per document: quoted: publish\nFINDINGS, most severe first: none\nTWIN TABLE: none\nCUT: none\nLANDMINES: none\nKILLED THIS ROUND: none\nTALLY: verdicts=1 publish=1 revise=0 hold=0\nREPLICATION: yes\n"
+    ]
+   }
+  }
+ ]
+}

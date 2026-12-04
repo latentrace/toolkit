@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "about": "The pinned guard's hook block. tools/hooks/guard_sync.py installs the files under pinned from GitHub's main into ~/.latentrace/guard/versions/<sha>/ and writes hooks and env into the user's Claude settings file. Step 1 carries the two blocking hooks and the sync; the advisory hooks join in step 2, when the tracked settings file gives up its hook block.",
+  "pinned": [
+    "tools/hooks/guard_launch.py",
+    "tools/hooks/guard_sync.py",
+    "tools/hooks/hook_block.json",
+    "tools/hooks/pretooluse_guard.py",
+    "tools/hooks/stop_commit_claim_guard.py",
+    "tools/hooks/stop_handback_guard.py"
+  ],
+  "events": {
+    "pretooluse": {"target": "tools/hooks/pretooluse_guard.py", "args": []},
+    "stop": {"target": "tools/hooks/stop_commit_claim_guard.py", "args": []},
+    "sync": {"target": "tools/hooks/guard_sync.py", "args": ["--session-start"], "direct": true}
+  },
+  "hooks": {
+    "PreToolUse": [{"matcher": "Read|Edit|Write|Bash|PowerShell", "event": "pretooluse"}],
+    "Stop": [{"event": "stop"}],
+    "SessionStart": [{"matcher": "startup|resume", "event": "sync"}]
+  },
+  "env": {"WT_ADR018_ENFORCE": "1"}
+}

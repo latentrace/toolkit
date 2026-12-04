@@ -1,0 +1,47 @@
+{
+ "cq1_subject_holdings_with_tier": [
+  "O90001:ground_truth",
+  "O90003:corroborated",
+  "O90031:ground_truth",
+  "O90036:ground_truth",
+  "O90101:ground_truth"
+ ],
+ "cq2_subject_positions_with_dates": [
+  "O90001:HELD_POSITION_AT:2009:2021-03-31",
+  "O90002:HOLDS_POSITION:3/15/2021:"
+ ],
+ "cq3_representation_polarity": [
+  "agent=wt-O90207 client=wt-O90138",
+  "agent=wt-P90003 client=wt-O90150",
+  "agent=wt-P90008 client=wt-O90138"
+ ],
+ "cq4_edges_resting_only_on_secondary": [
+  "E90001",
+  "E90013",
+  "E90014",
+  "E90026",
+  "E90032",
+  "E90046",
+  "E90049",
+  "E90051",
+  "E90063",
+  "E90064",
+  "E90073",
+  "E90080",
+  "E90081",
+  "E90082",
+  "E90084"
+ ],
+ "cq5_name_only_organizations": [
+  "O90002",
+  "O90148",
+  "O90150",
+  "O90154",
+  "O90155",
+  "O90169",
+  "O90203",
+  "O90204",
+  "O90205",
+  "O90207"
+ ]
+}

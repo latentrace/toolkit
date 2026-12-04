@@ -1,0 +1,7 @@
+Legal Entity Identifier extract (fictional fixture)
+Kayıtlı ad: İSTANBUL KIYI ENERJİ ANONİM ŞİRKETİ
+İSTANBUL KIYI ENERJİ ANONİM ŞİRKETİ, LEİ Kodu: TEST00ISTANBUL000122
+Latin form: Istanbul Kiyi Enerji A.S.
+Bağlı şirket: Kılıç Ilıca Holding A.Ş., LEI: TEST00ZWJO‍INER000266
+Eski kayıt, LEI: TEST00ISTANBUL000123
+Ana ortaklık: DEMO00GRAPH000012155 (bildirildiği gibi)

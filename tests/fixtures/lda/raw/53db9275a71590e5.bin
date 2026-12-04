@@ -1,0 +1,22 @@
+{
+ "address_1": "100 Example Avenue",
+ "address_2": null,
+ "address_3": null,
+ "address_4": null,
+ "city": "Northmarch",
+ "contact_name": "FIXTURE CONTACT",
+ "contact_telephone": "(fixture)",
+ "country": "US",
+ "country_display": "United States of America",
+ "description": null,
+ "dt_updated": "2025-01-15T09:00:00-05:00",
+ "house_registrant_id": 990003,
+ "id": 1694,
+ "name": "FIXTURE REGISTRANT",
+ "ppb_country": "US",
+ "ppb_country_display": "United States of America",
+ "state": "DC",
+ "state_display": "District of Columbia",
+ "url": "https://lda.gov/api/v1/registrants/1694/",
+ "zip": "00001"
+}

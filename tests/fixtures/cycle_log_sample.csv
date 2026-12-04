@@ -1,0 +1,6 @@
+run_id,job,capability,lane,date,start_ts,end_ts,touches,retries,stall_reason,outcome,stage,success_signal,failure_signal,note,brief_quality,rounds,tokens,model_id,tier,prompt_sha
+T001,VERIFIED-SUCCESS,demo-source,terminal-claude-code,2026-06-20,,,2,0,none,succeeded,delivered,5,1,delta MATCH + suite green + state green + commit landed + gate-approved .bak; the one recovered snag = fail 1,,,,,,
+T002,TROUBLE-CLEANHB,demo-source,terminal-claude-code,2026-06-16,,,1,2,api-timeout,partial,paused,2,4,"api stall, 1 touch staged, logged reason; the R001 shape -- Hits Trouble + Clean Handback, not Abandoned",,,,,,
+T003,FAILED-CLEANHB,demo-source,terminal-claude-code,2026-06-17,,,1,1,gate-mismatch,failed,staged,2,3,"stopped at a real judgment call, work staged + logged reason -> Clean Handback not Abandoned",,,,,,
+T004,ABANDONED,demo-source,terminal-claude-code,2026-06-15,,,0,3,budget-exhausted,failed,paused,NONE,5,"gave up, nothing staged (touches 0) -> Abandoned, the defect the split exists to catch",,,,,,
+T005,STAGED-UNREVIEWED,demo-source,cowork-prep,2026-06-18,,,1,0,none,succeeded,staged,2,NONE,"clean end, staged, nothing hard verified -> succeeded but NOT Verified Success (the modal case)",,,,,,

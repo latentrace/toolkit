@@ -1,0 +1,6 @@
+scheme,pref_label,definition,scope_note,alt_labels,status,replaced_by,fold_into,since,source,claim_type,code_claim_type,ftm_edge,ftm_direction,polarity_note,layer
+relationship_canonical,OWNS,The subject owns the object.,,,active,,,2026-09-19,fixture,holding,holding,Ownership,as_stored,owner -> asset,core
+relationship_canonical,HOLDS_POSITION,The subject holds a position at the object.,,,active,,,2026-09-19,fixture,position,position,Employment|Directorship|Occupancy|Membership,as_stored,,core
+relationship_canonical,SIGNED,The subject signed the object.,,,active,,,2026-09-19,fixture,action,action,UnknownLink,as_stored,,core
+relationship_canonical,REGISTERED_AGENT,The subject is the registered agent of the object.,,,active,,,2026-09-19,fixture,representation,representation,Representation,as_stored,,core
+relationship_canonical,DIRECTOR_OF,The subject is a director of the object.,,,deprecated,HOLDS_POSITION,,2026-09-19,fixture,position,position,Directorship,as_stored,,core

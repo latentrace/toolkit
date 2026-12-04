@@ -1,0 +1,3 @@
+id,name,type,doc_type,outlet,sourceUrl,archive_url,date,tier,notes,contentHash
+S90901,Fixture filing one,filing,registry_filing,Fixture Registry,https://example.org/s901,,2026-01-05,primary,fictional fixture row,
+S90902,Fixture filing two,filing,registry_filing,Fixture Registry,https://example.org/s902,,2026-02-10,primary,fictional fixture row,

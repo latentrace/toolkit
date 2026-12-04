@@ -1,0 +1,5 @@
+kind,id,field,value,expect
+edges,PROBE-E1,relationship_canonical,LIAISED_WITH,unknown_value
+documents,PROBE-S1,doc_type,newsy_thing,unknown_value
+nodes,PROBE-O1,classification,[GAP: LOW_PRIORITY],gap_sentinel
+edges,PROBE-E2,relationship_canonical,NOMINATED,deprecated_value

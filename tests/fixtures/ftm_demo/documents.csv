@@ -1,0 +1,10 @@
+id,name,type,doc_type,outlet,sourceUrl,archive_url,date,tier,notes,contentHash
+S90001,Regional Council: Roll Call Vote,Document,official_record,,https://example.org/votes/council,,2024-03-12,ground_truth,,779a857000000000
+S90002,Office of Public Ethics: Statement of Financial Interests,Document,official_filing,,https://example.org/ethics/statement,,2026,ground_truth,,
+S90163,Office of Public Ethics: Divestiture Agreement,Document,ethics_filing,,https://example.org/ethics/agreement,,2024-02-18,ground_truth,,
+S90177,Office of Public Ethics: Nominee Report,Document,official_filing,,https://example.org/ethics/nominee,,,ground_truth,,
+S90186,Regional Authority: Biography,Document,official_record,,https://example.org/authority/biography,,2024-03-18,corroborated,,
+S90239,The Northmarch Ledger: Terminal Deal,Document,news_article,,https://example.org/ledger/terminal,,2024-12-16,corroborated,,
+S90285,Regional Authority: Notice,Document,government_record,,https://example.org/authority/notice,,2024-03-12,ground_truth,,
+S90386,State Elections Board: Schedule A,Document,fec_schedule_a,,https://example.org/elections/a1,,,ground_truth,,
+S90387,State Elections Board: Schedule A,Document,fec_schedule_a,,https://example.org/elections/a2,,,ground_truth,,

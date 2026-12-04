@@ -1,0 +1,12 @@
+{
+  "action": "edited",
+  "number": 284,
+  "changes": {"body": {"from": "## What landed\r\n- draft"}},
+  "pull_request": {
+    "number": 284,
+    "title": "JOB: the close-out renders the body",
+    "body": "## What landed\r\n- A change.\r\n\r\n## Verification\r\n- SUITE: GREEN  9 passed\r\n\r\n## Canon\r\nNo canonical writes: data/*.csv untouched.\r\n\r\n## Pointers\r\n- Head: abc123def456\r\n",
+    "head": {"ref": "claude/strange-moser-a4e2bb", "sha": "abc123def4567890abc123def4567890abc123de"},
+    "base": {"ref": "main"}
+  }
+}

@@ -1,0 +1,34 @@
+{
+ "total": 2,
+ "next": "https://aleph.example.invalid/api/2/entities?limit=30&offset=30&q=%22Example%22",
+ "links": {"export": "https://aleph.example.invalid/api/2/search/export?q=Example"},
+ "results": [
+  {
+   "id": "f1.inventedfile",
+   "schema": "Pages",
+   "collection": {"collection_id": "9001", "category": "company", "label": "Invented Registry", "restricted": true},
+   "links": {
+    "self": "https://aleph.example.invalid/api/2/entities/f1.inventedfile",
+    "file": "/api/2/archive?token=INVENTED.top.level.signature",
+    "pdf": "/api/2/archive?file_name=report.pdf&token=INVENTED.pdf.signature&mime_type=application%2Fpdf#page=2",
+    "csv": "https://aleph.example.invalid/api/2/archive?token=XXXXXXXX"
+   },
+   "properties": {
+    "fileName": ["report.pdf"],
+    "summary": ["A note that mentions ?token=prose in running text stays as written."],
+    "sourceUrl": ["https://registry.example.invalid/files/list/content?token=XXXXXXXX"],
+    "document": [
+     {"id": "d1.invented", "schema": "Pages",
+      "links": {"file": "/api/2/archive?token=INVENTED.nested.signature", "self": "/api/2/entities/d1.invented"},
+      "properties": {"title": ["Invented filing"]}}
+    ]
+   }
+  },
+  {
+   "id": "c2.inventedco",
+   "schema": "Company",
+   "collection": {"collection_id": "9001", "category": "company", "label": "Invented Registry", "restricted": true},
+   "properties": {"name": ["EXAMPLE TRADING LTD"], "notToken": ["/api/2/archive?mytoken=keep&tokens=keep"]}
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "schema": 1,
+ "bound_at": "2026-10-28T00:00:00+00:00",
+ "document": "pkg.md",
+ "rows": [
+  {"quote": "a planted passage", "line": 3, "transcript_cited": false, "source": "S99001_filing.txt", "source_path": "S99001_filing.txt", "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000", "start": 0, "end": 17, "span_hash": "0000000000000000", "provenance": "native", "reviewed_by": null, "time_mark": null, "pages": [4]},
+  {"quote": "another passage", "line": 5, "transcript_cited": false, "source": null, "source_path": null, "source_sha256": null, "start": null, "end": null, "span_hash": null, "provenance": null, "reviewed_by": null, "time_mark": null, "pages": null}
+ ]
+}

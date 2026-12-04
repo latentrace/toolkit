@@ -1,0 +1,9 @@
+{
+ "https://data.trade.gov/downloadable_consolidated_screening_list/v1/consolidated.csv": "9da4a24b796961ef.bin",
+ "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/ADD.CSV": "e31464a55e894c59.bin",
+ "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/ALT.CSV": "a995f3a265d5e69a.bin",
+ "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/CONS_ADD.CSV": "e5327e5983f26c81.bin",
+ "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/CONS_ALT.CSV": "aa9a8cfd23626167.bin",
+ "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/CONS_PRIM.CSV": "22b24b91cccfba0e.bin",
+ "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV": "b1790688d61a7965.bin"
+}

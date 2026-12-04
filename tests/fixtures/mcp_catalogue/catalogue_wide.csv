@@ -1,0 +1,3 @@
+id,group,source,custodian,url,answers,keys,access,cost,api_key,coverage,licence,tier,status,value,effort,priority,queue,next_step,evidence,reviewed
+CORP-91,CORP,Example Company Register,Example Registrar Office,https://example.org/companies,Company directors,company number,Keyless search pages.,free,none,global,Open terms,A,tested-client,RANKVALUE,RANKEFFORT,RANKPRIORITY,RANKQUEUE,RANKNEXTSTEP,RANKEVIDENCE,2026-09-30
+XBRD-93,XBRD,Owners of Example Islands companies,Example Islands Registrar,,Who owns an Example Islands company,,No public route.,closed,none,Cayman Islands,,A,closed,RANKVALUE,RANKEFFORT,RANKPRIORITY,RANKQUEUE,RANKNEXTSTEP,RANKEVIDENCE,2026-10-05

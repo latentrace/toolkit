@@ -1,0 +1,101 @@
+{
+ "carryOverCount": 0,
+ "results": [
+  {
+   "agencyId": 90001,
+   "agencyName": "NORTHMARCH HARBOR COMMISSION",
+   "certificationDate": "2026-06-24T00:00:00",
+   "componentNames": [
+    {
+     "componentId": 91001,
+     "componentName": "NORTHMARCH HARBOR COMMISSION",
+     "positions": [
+      {
+       "expirationDate": null,
+       "hasManyIncumbenciesForPosition": false,
+       "hasManyPositionsForIncumbency": false,
+       "id": 9700001,
+       "incumbentBeginDate": "2025-02-03T00:00:00",
+       "incumbentVacateDate": null,
+       "individualId": 990001,
+       "isActing": "N",
+       "isHistoricalIncumbency": "N",
+       "isPerformingDutiesOf": "N",
+       "levelGradePay": "IV",
+       "location": "Northmarch",
+       "nameOfIncumbent": "AVERY LINDQVIST",
+       "payPlan": "EX",
+       "pbPubIncumbencyId": 9800001,
+       "positionId": 900101,
+       "positionStatus": "F",
+       "positionTitle": "CHAIR",
+       "salary": null,
+       "tenure": null,
+       "typeOfAppointment": "PAS"
+      },
+      {
+       "expirationDate": null,
+       "hasManyIncumbenciesForPosition": false,
+       "hasManyPositionsForIncumbency": false,
+       "id": 9700002,
+       "incumbentBeginDate": "2025-02-03T00:00:00",
+       "incumbentVacateDate": null,
+       "individualId": 990002,
+       "isActing": "N",
+       "isHistoricalIncumbency": "N",
+       "isPerformingDutiesOf": "N",
+       "levelGradePay": "V",
+       "location": "Northmarch",
+       "nameOfIncumbent": "WILHELMINA ALDERGROVE",
+       "payPlan": "EX",
+       "pbPubIncumbencyId": 9800002,
+       "positionId": 900102,
+       "positionStatus": "F",
+       "positionTitle": "COMMISSIONER",
+       "salary": null,
+       "tenure": null,
+       "typeOfAppointment": "PAS"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "agencyId": 90002,
+   "agencyName": "NORTHMARCH REGIONAL AUTHORITY",
+   "certificationDate": "2026-06-17T00:00:00",
+   "componentNames": [
+    {
+     "componentId": 91002,
+     "componentName": "NORTHMARCH REGIONAL AUTHORITY",
+     "positions": [
+      {
+       "expirationDate": null,
+       "hasManyIncumbenciesForPosition": false,
+       "hasManyPositionsForIncumbency": false,
+       "id": 9700003,
+       "incumbentBeginDate": "2025-02-03T00:00:00",
+       "incumbentVacateDate": null,
+       "individualId": 990003,
+       "isActing": "N",
+       "isHistoricalIncumbency": "N",
+       "isPerformingDutiesOf": "N",
+       "levelGradePay": "III",
+       "location": "Northmarch",
+       "nameOfIncumbent": "ODALYS PENHALIGON",
+       "payPlan": "EX",
+       "pbPubIncumbencyId": 9800003,
+       "positionId": 900103,
+       "positionStatus": "F",
+       "positionTitle": "EXECUTIVE DIRECTOR",
+       "salary": null,
+       "tenure": null,
+       "typeOfAppointment": "PAS"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "rowCount": 5
+}

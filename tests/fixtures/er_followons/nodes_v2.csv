@@ -1,0 +1,10 @@
+id,name,schema,subtype_legacy,classification,ownership_context,person_role,jurisdiction,nationality,incorporationDate,address,address_normalized,key_identifier,leiCode,taxNumber,registrationNumber,legalForm,status,tier,canonical_node_id,external_ids,notes,alias,topics,cikCode,uniqueEntityId,vatCode,cageCode,giiNumber,isin,isinCode,ticker,wikidataId,dunsCode,country,amountUsd
+O99001,Volnoretsk Progress LLC,Organization,,,,,RU,,,,,,,,,,active,tentative,,INN=0043012346;OGRN=1215000111116,[IXWORTH 2026-09-20: src=S90700] minted,,,,,,,,,,,,,,
+P99001,Ivan Petrov,Person,,,,,,,,,,,,,,,active,tentative,,INN=000100732230,[IXWORTH 2026-09-20: src=S90700] minted,,,,,,,,,,,,,,
+O99002,"Quillmere Synthetic Fund, L.P",Organization,,,,,No,,,No,,,DEMO00GRAPH000012737,,,,active,lead,,,[OGE_278E_EXTRACT 2026-05-13: src=S90177; minted from Lindqvist 278e parse],,,,,,,,,,,,,,
+O99003,Ridgeway Synthetic LLC,Organization,,,,,Inactive,,,Inactive,,,,,,,active,lead,,,[OGE_278E_DESROSIERS_MAIN_EXTRACT 2026-05-15: src=S90180; minted],,,,,,,,,,,,,,
+O99004,Synthetic Money Market Fund (SYNXX),Security,,,,,Yes,,,Yes,,,,,,,active,lead,,,[OGE_278E_MICAH_EXTRACT 2026-05-15: src=S90179; minted],,,,,,,,,,,,,,
+O99005,Yes Bank Synthetic,Organization,,,,,IN,,,Yes,,,,,,,active,lead,,,[TAG 2026-05-18: src=S1] address and jurisdiction differ; not a column shift,,,,,,,,,,,,,,
+O99006,Pettibone Construction Synthetic,Organization,,,,,US,,,,,,,,,,active,lead,,littlesis:entity:428,[LITTLESIS 2026-09-03: src=S90554],,,,,,,,,,,,,,
+O99007,Zurich Synthetic AG,Organization,,,,,CH,,,,,,,,,,active,lead,,ZEFIX=CHE-123.456.789;littlesis:entity:77,[TAG 2026-09-01: src=S2],,,,,,,,,,,,,,
+O99008,Untouched Synthetic Inc,Organization,,,,,US-DE,,,"1 Main St, Wilmington, DE",,,,,,,active,corroborated,,,[TAG 2026-06-01: src=S3],,,1234567,,,,,,,,,,,

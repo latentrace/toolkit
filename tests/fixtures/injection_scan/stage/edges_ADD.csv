@@ -1,0 +1,2 @@
+edge_id,source,target,relationship_canonical,original_verb,role,post,tier,Q,R,F,C,confidence_score,source_ids,startDate,endDate,status,extraction_method,lead_type,notes,amountUsd,currency,sharesValue
+E99901,P99902,O99901,HELD_POSITION_AT,guide at,guide,,corroborated,,,,,0.6,S99901,,,active,manual,,[FIXTURE 2026-10-04: src=S99901] Listed as a guide on the outfitter staff page.,,,

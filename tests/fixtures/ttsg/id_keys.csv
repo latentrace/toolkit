@@ -1,0 +1,7 @@
+name,gazette,id_number,tie,source,check
+Test Person,2017.9402.534,10000000146,"name, id (decision text)",synthetic fixture,
+Test Person,2017.9402.534,10000000148,"name, id (signature block)",synthetic fixture,
+Test Person,2019.9812.313,100*****46,"name, id masked",synthetic fixture,
+Test Person,2019.9812.313,100******46,"name, id masked (management article)",synthetic fixture,
+Test Person,2021.1000.1,123*****46,"name, id masked",synthetic fixture,
+Other Person,2008.7135.424,10000000146,"name, id",synthetic fixture,

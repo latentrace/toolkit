@@ -1,0 +1,105 @@
+{
+  "as_of": "2026-06-25",
+  "sections": [
+    {
+      "title": "Decisions waiting on you",
+      "items": [
+        {
+          "tag": "Y",
+          "text": "Alpha decision",
+          "source": "docs/Open_Loops.md | Open"
+        },
+        {
+          "tag": "Y",
+          "text": "Beta staging",
+          "source": "docs/Open_Loops.md | Open"
+        },
+        {
+          "tag": "Y",
+          "text": "DEMO-AWAITING: DONE -- staged, awaiting the maintainer apply",
+          "source": "work/RUNNING.md | job DEMO-AWAITING"
+        },
+        {
+          "tag": "R",
+          "text": "DEMO-BLOCKED: BLOCKED -- needs a the maintainer adjudication on the merge",
+          "source": "work/RUNNING.md | job DEMO-BLOCKED"
+        },
+        {
+          "tag": "Y",
+          "text": "Event-vs-Deal modeling convention.",
+          "source": "docs/pending.md | Open questions"
+        },
+        {
+          "tag": "Y",
+          "text": "Open vs gated access model.",
+          "source": "docs/pending.md | Open questions"
+        }
+      ]
+    },
+    {
+      "title": "Decisions made (FYI)",
+      "items": [
+        {
+          "tag": "G",
+          "text": "Delta ADR",
+          "source": "docs/Open_Loops.md | Open"
+        },
+        {
+          "tag": "G",
+          "text": "Epsilon migration: DONE and committed (abc1234); the lane is closed.",
+          "source": "docs/Open_Loops.md | Closed"
+        },
+        {
+          "tag": "G",
+          "text": "Fixture commit two: staged the demo apply",
+          "source": "git abc1234"
+        },
+        {
+          "tag": "G",
+          "text": "Fixture commit one: built the demo scaffold",
+          "source": "git def5678"
+        }
+      ]
+    },
+    {
+      "title": "Due this week",
+      "items": [
+        {
+          "tag": "Y",
+          "text": "Call NWRA to confirm RA service",
+          "source": "docs/outreach/Director_Todo.md | This week"
+        },
+        {
+          "tag": "Y",
+          "text": "File the name change and purpose amendment",
+          "source": "docs/outreach/Director_Todo.md | This week"
+        }
+      ]
+    },
+    {
+      "title": "Red/Yellow flags",
+      "items": [
+        {
+          "tag": "Y",
+          "text": "work/ holds 13628 files / 1067MB -- sweep per wrap-up ritual",
+          "source": "ops_check | work/ size"
+        },
+        {
+          "tag": "Y",
+          "text": "System_Architecture.md has no 'Last reviewed YYYY-MM-DD' line",
+          "source": "ops_check | System architecture doc currency"
+        },
+        {
+          "tag": "R",
+          "text": "dangling edge source O99999 not in nodes+deals+docs",
+          "source": "ops_check | Referential integrity"
+        },
+        {
+          "tag": "Y",
+          "text": "Arm the the canon-write approval model Part B enforcement",
+          "source": "docs/tasks.md | STATE: HIGH priority"
+        }
+      ]
+    }
+  ]
+}

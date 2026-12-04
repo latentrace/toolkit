@@ -1,0 +1,3 @@
+edge_id,source,target,relationship_canonical,original_verb,role,tier,Q,R,F,C,confidence_score,source_ids,startDate,endDate,status,extraction_method,lead_type,notes
+E99515,X9503,P99501,UNDERLYING_ASSET_OF,underlying_asset_of,,corroborated,,,,,,S99501,,,,manual,,
+E99516,X9502,O99504,UNDERLYING_ASSET_OF,underlying_asset_of,indirect_through_fund,corroborated,,,,,,S99501,,,,manual,,

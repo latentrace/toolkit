@@ -1,0 +1,6 @@
+set,node_id,name,status,notes
+winner,O90003,Skerrowmere Terminals LLC,held,The company the notice of award names
+winner,O90004,Skerrowmere Ferry Operations Inc,held,"Its direct subsidiary, which runs the ferries"
+sponsor,O90101,Quillmere Capital Partners II LP,held,The fund whose portfolio statement lists the winner
+sponsor,O90133,Quillmere Capital Management LP,held,The adviser that manages the fund
+campaign,O90206,Desrosiers for Northmarch Committee,held,The campaign committee of the secretary who named the chair

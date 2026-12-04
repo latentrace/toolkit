@@ -1,0 +1,41 @@
+# The toolkit as an installable tool, with one console: lt. Each pin matches requirements-test.txt or
+# requirements-render.txt, and PyMuPDF is in neither (AGPL-3.0, tests/test_no_agpl.py). A package joins dependencies with
+# the first module that imports it (tests/test_pyproject_covers_imports.py is red until it does).
+# Install: uv tool install --python 3.13 <the address of the wheel on the GitHub release>.
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "latentrace-toolkit"
+version = "0.2.1"
+description = "The method, schema, source catalogue, guardrails and tools for accountability work with public records."
+readme = "README.md"
+requires-python = ">=3.13"
+license = "Apache-2.0 AND CC-BY-4.0 AND MIT AND OFL-1.1"
+license-files = ["LICENSE", "LICENSE-docs", "NOTICE", "tools/dossier_build/fonts/OFL.txt"]
+authors = [{ name = "Latent Trace", email = "info@latentrace.org" }]
+dependencies = [
+    "requests==2.34.2",
+    "urllib3==2.8.0",
+    "certifi==2026.10.23",
+    "pandas==2.3.3",
+    "numpy==2.2.6",
+]
+
+[project.optional-dependencies]
+render = [
+    "reportlab==5.0.1",
+    "pypdf==6.21.4",
+    "pillow==13.0.0",
+]
+
+[project.scripts]
+lt = "tools.lt:main"
+
+# The tree's top-level directories as siblings in the environment's package directory, so a file's parents[1] still
+# finds the root. They would collide in a shared environment, and uv's tool install makes an isolated one. A root
+# script that ships joins this list (tests/test_pyproject_covers_imports.py is red until it does). env.tpl, the key-name
+# template `lt doctor` reads, rides with them.
+[tool.hatch.build.targets.wheel]
+only-include = ["wt", "tools", "demo", "docs", "schema", "inputs", "skills", "gate.py", "gen_schema_stubs.py", "ops_check.py", "orient.py", "state.py", "env.tpl"]

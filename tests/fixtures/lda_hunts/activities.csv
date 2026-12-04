@@ -1,0 +1,26 @@
+filing_uuid,filing_year,filing_period,registrant_id,registrant_name,client_id,client_name,general_issue_code,description,lobbyist_id,lobbyist_first_name,lobbyist_last_name,covered_position,new,government_entities
+F-A01,2025,first_quarter,1001,ALPHA STRATEGIES LLC,2000,CA1 CORP,BUD,Issues related to appropriations.,,Sam,Loe,,,Department of Defense (DOD)
+F-A02,2025,first_quarter,1001,ALPHA STRATEGIES LLC,2001,CA2 INC,BUD,Issues related to appropriations.,,Sam,Loe,,,Department of Defense (DOD)
+F-A03,2025,first_quarter,1001,ALPHA STRATEGIES LLC,2002,CA3 LLC,BUD,Issues related to appropriations.,,Jane,Roe,"Counsel, Senate Committee on Armed Services",,SENATE; Senate - Committee on Armed Services
+F-A04,2025,first_quarter,1001,ALPHA STRATEGIES LLC,2003,CA4 CO,BUD,Issues related to appropriations.,,Sam,Loe,,,Department of Defense (DOD)
+F-A05,2025,first_quarter,1001,ALPHA STRATEGIES LLC,2004,CA5 GROUP,BUD,Issues related to appropriations.,,Ann,Poe,"Program Analyst, Department of Energy",,Department of Defense (DOD)
+F-A06,2025,first_quarter,1001,ALPHA STRATEGIES LLC,2000,CA1 CORP,BUD,Issues related to appropriations.,,Sam,Loe,,,Department of Defense (DOD)
+F-A07,2025,first_quarter,1001,ALPHA STRATEGIES LLC,2001,CA2 INC,BUD,Monitoring tax legislation.,,Sam,Loe,,,Department of Defense (DOD)
+F-A08,2025,first_quarter,1001,ALPHA STRATEGIES LLC,2002,CA3 LLC,BUD,Monitoring tax legislation.,,Sam,Loe,,,Department of Defense (DOD)
+F-A09,2025,first_quarter,1001,ALPHA STRATEGIES LLC,2003,CA4 CO,BUD,"Met with the office of the Deputy Assistant Secretary to discuss the draft Section 1234 language on domestic sourcing of rare-earth magnets, the proposed exemption for suppliers under existing multi-year contracts, the timing of the implementing rule and the appropriations rider; provided a redline of the exemption paragraph and a one-page summary of supplier capacity by site; followed up by email with the committee's professional staff on the definition of 'domestic' and the waiver authority in subsection (c).",,Sam,Loe,,,Department of Defense (DOD)
+F-A10,2025,first_quarter,1001,ALPHA STRATEGIES LLC,2004,CA5 GROUP,BUD,Defense procurement issues.,,Sam,Loe,,,Department of Defense (DOD)
+F-A11,2025,first_quarter,1001,ALPHA STRATEGIES LLC,2000,CA1 CORP,BUD,Defense procurement issues.,,Sam,Loe,,,SENATE
+F-A12,2025,first_quarter,1001,ALPHA STRATEGIES LLC,2001,CA2 INC,BUD,Defense procurement issues.,,Sam,Loe,,,SENATE
+F-A13,2025,second_quarter,1001,ALPHA STRATEGIES LLC,2002,CA3 LLC,BUD,Defense procurement issues.,,Sam,Loe,,,SENATE
+F-A14,2025,second_quarter,1001,ALPHA STRATEGIES LLC,2002,CA3 LLC,BUD,Defense procurement issues; amended income.,,Sam,Loe,,,SENATE
+F-B01,2025,first_quarter,1002,BETA GROUP,3000,CB1 PLC,BUD,General business issues.,,Tom,Doe,,,HOUSE OF REPRESENTATIVES
+F-B02,2025,first_quarter,1002,BETA GROUP,3001,CB2 AG,BUD,Trade policy.,,Tom,Doe,"Legislative Assistant, Office of Rep. Smythe",,HOUSE OF REPRESENTATIVES
+F-B03,2025,first_quarter,1002,BETA GROUP,3002,CB3 SA,BUD,Trade policy.,,Tom,Doe,,,HOUSE OF REPRESENTATIVES
+F-B04,2025,first_quarter,1002,BETA GROUP,3000,CB1 PLC,BUD,Trade policy.,,Tom,Doe,,,HOUSE OF REPRESENTATIVES
+F-B05,2025,first_quarter,1002,BETA GROUP,3001,CB2 AG,BUD,Trade policy.,,Tom,Doe,,,HOUSE OF REPRESENTATIVES
+F-B06,2025,first_quarter,1002,BETA GROUP,3002,CB3 SA,BUD,Trade policy.,,Tom,Doe,,,HOUSE OF REPRESENTATIVES
+F-G01,2025,first_quarter,1003,GAMMA LOBBY,4001,GAMMA HOLDINGS,BUD,General business issues.,,Bob,Moe,"Head of Legislative Affairs, Chief Digital and Artificial Intelligence Office, Department of Defense",,Department of Defense (DOD); SENATE
+F-D01,2025,first_quarter,1004,DELTA PARTNERS,4002,DELTA SINGLE INC,BUD,General business issues.,,Di,Noe,,,SENATE
+F-E01,2025,first_quarter,1005,EPSILON,4003,EPSILON ONCE LLC,BUD,General business issues.,,Ed,Koe,,,SENATE
+F-T01,2025,first_quarter,1006,THETA ADVISORS,4004,THETA CORP,BUD,Energy policy.,,Al,Voe,,,SENATE
+F-T02,2025,second_quarter,1006,THETA ADVISORS,4004,THETA CORP,BUD,Energy policy.,,Al,Voe,,,SENATE

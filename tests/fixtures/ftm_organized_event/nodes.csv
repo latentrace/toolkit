@@ -1,0 +1,9 @@
+id,name,schema,subtype_legacy,classification,ownership_context,person_role,jurisdiction,nationality,incorporationDate,address,address_normalized,key_identifier,leiCode,taxNumber,registrationNumber,legalForm,status,tier,canonical_node_id,external_ids,notes,alias,topics,cikCode,uniqueEntityId,vatCode,cageCode,giiNumber,isin,isinCode,ticker,wikidataId,dunsCode,country,amountUsd
+P99301,Pat Planner,Person,,,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,
+O99301,Invented Summit Hosts Ltd,Organization,,media_outlet,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,
+O99302,Invented Investment Summit 2030,Event,,event_or_action,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,
+O99303,Invented Summit Bond,Security,,,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,
+O99304,Invented Trade Association,Organization,,,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,
+O99305,Invented v. Example,Event,litigation,,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,
+O99306,Invented Permit Office,Organization,,government,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,
+O99307,Invented Venue Permit 1,Security,license,specific_license,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,

@@ -1,0 +1,8 @@
+axis,value,definition,near_miss
+voice,own,"The speaker talks in their own voice, outside a paid segment","The host reading a sponsor's script is paid, not own"
+voice,paid,"A sponsor read or an ad the speaker is paid to deliver","A host praising a product with no sponsor cue is own"
+voice,quoting,"The speaker reports someone else's words","A guest's own statement is own for the guest"
+stance,asserts,"States something about the thing as fact","Naming it in passing is reports"
+stance,endorses,"Recommends it or says they use it","Describing what it is without recommending it is reports"
+stance,denies,"Says it does not work or should not be used","A caution about dose alone is asserts"
+stance,reports,"Names or describes it without a claim or a recommendation","A sponsor's praise read aloud is endorses, paid"

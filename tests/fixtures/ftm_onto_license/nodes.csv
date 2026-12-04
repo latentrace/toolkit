@@ -1,0 +1,9 @@
+id,name,schema,subtype_legacy,classification,ownership_context,person_role,jurisdiction,nationality,incorporationDate,address,address_normalized,key_identifier,leiCode,taxNumber,registrationNumber,legalForm,status,tier,canonical_node_id,external_ids,notes,alias,topics,cikCode,uniqueEntityId,vatCode,cageCode,giiNumber,isin,isinCode,ticker,wikidataId,dunsCode,country,amountUsd
+P99201,Pat Filer,Person,,,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,
+O99201,Invented Licensing Office,Organization,,government,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,
+O99202,Invented Refining Co,Organization,,,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,
+O99203,Invented General License 1,Security,license,general_license,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,
+O99204,Invented Specific License 2,Security,license,specific_license,,,,,,,,,,,,,revoked,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,
+O99205,Invented Energy Corp Common Stock,Security,,,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,
+O99206,Invented Licensing LLC,Organization,licensing,,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,
+O99207,Invented License Royalty,Security,,,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,

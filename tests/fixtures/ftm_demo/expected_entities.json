@@ -1,0 +1,882 @@
+[
+ {
+  "id": "wt-O91072",
+  "properties": {
+   "name": [
+    "Harrow Widgets Inc"
+   ]
+  },
+  "schema": "Asset"
+ },
+ {
+  "id": "wt-O91118",
+  "properties": {
+   "name": [
+    "Northmarch bank cash"
+   ]
+  },
+  "schema": "BankAccount"
+ },
+ {
+  "id": "wt-O90001",
+  "properties": {
+   "amountUsd": [
+    "1200000"
+   ],
+   "cikCode": [
+    "9900133"
+   ],
+   "classification": [
+    "pe_fund"
+   ],
+   "country": [
+    "US"
+   ],
+   "irsCode": [
+    "000000001"
+   ],
+   "jurisdiction": [
+    "US-DE"
+   ],
+   "legalForm": [
+    "limited_partnership"
+   ],
+   "leiCode": [
+    "DEMO00GRAPH000012931"
+   ],
+   "name": [
+    "Lindqvist Marine Engineering LLC"
+   ],
+   "registrationNumber": [
+    "9900001",
+    "801-000001"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Company"
+ },
+ {
+  "id": "wt-O99050",
+  "properties": {
+   "legalForm": [
+    "limited_liability_company"
+   ],
+   "name": [
+    "Sentinel Holdings LLC"
+   ]
+  },
+  "schema": "Company"
+ },
+ {
+  "id": "wt-E90005",
+  "properties": {
+   "director": [
+    "wt-P90001"
+   ],
+   "organization": [
+    "wt-O90034"
+   ],
+   "role": [
+    "HELD_POSITION_AT",
+    "Director"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Directorship"
+ },
+ {
+  "id": "wt-S90001",
+  "properties": {
+   "contentHash": [
+    "779a857000000000"
+   ],
+   "publishedAt": [
+    "2024-03-12"
+   ],
+   "sourceUrl": [
+    "https://example.org/votes/council"
+   ],
+   "title": [
+    "Regional Council: Roll Call Vote"
+   ]
+  },
+  "schema": "Document"
+ },
+ {
+  "id": "wt-S90002",
+  "properties": {
+   "publishedAt": [
+    "2026"
+   ],
+   "sourceUrl": [
+    "https://example.org/ethics/statement"
+   ],
+   "title": [
+    "Office of Public Ethics: Statement of Financial Interests"
+   ]
+  },
+  "schema": "Document"
+ },
+ {
+  "id": "wt-S90163",
+  "properties": {
+   "publishedAt": [
+    "2024-02-18"
+   ],
+   "sourceUrl": [
+    "https://example.org/ethics/agreement"
+   ],
+   "title": [
+    "Office of Public Ethics: Divestiture Agreement"
+   ]
+  },
+  "schema": "Document"
+ },
+ {
+  "id": "wt-S90177",
+  "properties": {
+   "sourceUrl": [
+    "https://example.org/ethics/nominee"
+   ],
+   "title": [
+    "Office of Public Ethics: Nominee Report"
+   ]
+  },
+  "schema": "Document"
+ },
+ {
+  "id": "wt-S90186",
+  "properties": {
+   "publishedAt": [
+    "2024-03-18"
+   ],
+   "sourceUrl": [
+    "https://example.org/authority/biography"
+   ],
+   "title": [
+    "Regional Authority: Biography"
+   ]
+  },
+  "schema": "Document"
+ },
+ {
+  "id": "wt-S90239",
+  "properties": {
+   "publishedAt": [
+    "2024-12-16"
+   ],
+   "sourceUrl": [
+    "https://example.org/ledger/terminal"
+   ],
+   "title": [
+    "The Northmarch Ledger: Terminal Deal"
+   ]
+  },
+  "schema": "Document"
+ },
+ {
+  "id": "wt-S90285",
+  "properties": {
+   "publishedAt": [
+    "2024-03-12"
+   ],
+   "sourceUrl": [
+    "https://example.org/authority/notice"
+   ],
+   "title": [
+    "Regional Authority: Notice"
+   ]
+  },
+  "schema": "Document"
+ },
+ {
+  "id": "wt-S90386",
+  "properties": {
+   "sourceUrl": [
+    "https://example.org/elections/a1"
+   ],
+   "title": [
+    "State Elections Board: Schedule A"
+   ]
+  },
+  "schema": "Document"
+ },
+ {
+  "id": "wt-S90387",
+  "properties": {
+   "sourceUrl": [
+    "https://example.org/elections/a2"
+   ],
+   "title": [
+    "State Elections Board: Schedule A"
+   ]
+  },
+  "schema": "Document"
+ },
+ {
+  "id": "wt-E90006",
+  "properties": {
+   "employee": [
+    "wt-P90001"
+   ],
+   "employer": [
+    "wt-O99005"
+   ],
+   "role": [
+    "HOLDS_POSITION",
+    "CEO"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Employment"
+ },
+ {
+  "id": "wt-D90012",
+  "properties": {
+   "category": [
+    "gift_or_transfer"
+   ],
+   "date": [
+    "2024-02-18"
+   ],
+   "description": [
+    "legal_authority=regional_charter; status=completed; instrument_legacy=irrevocable_trust_gift"
+   ],
+   "involved": [
+    "wt-P90001"
+   ],
+   "name": [
+    "Lindqvist Quillmere Divestiture to Family Trusts"
+   ]
+  },
+  "schema": "Event"
+ },
+ {
+  "id": "wt-ident-O90001-CRD-9900001",
+  "properties": {
+   "authority": [
+    "FINRA"
+   ],
+   "country": [
+    "us"
+   ],
+   "holder": [
+    "wt-O90001"
+   ],
+   "number": [
+    "9900001"
+   ],
+   "recordId": [
+    "CRD"
+   ],
+   "type": [
+    "CRD number"
+   ]
+  },
+  "schema": "Identification"
+ },
+ {
+  "id": "wt-ident-O90001-SEC-801-000001",
+  "properties": {
+   "authority": [
+    "U.S. Securities and Exchange Commission"
+   ],
+   "country": [
+    "us"
+   ],
+   "holder": [
+    "wt-O90001"
+   ],
+   "number": [
+    "801-000001"
+   ],
+   "recordId": [
+    "SEC#"
+   ],
+   "type": [
+    "Investment Adviser Registration (IARD 801-)"
+   ]
+  },
+  "schema": "Identification"
+ },
+ {
+  "id": "wt-ident-O97119-FEC-C99000027",
+  "properties": {
+   "authority": [
+    "U.S. Federal Election Commission"
+   ],
+   "country": [
+    "us"
+   ],
+   "holder": [
+    "wt-O97119"
+   ],
+   "number": [
+    "C99000027"
+   ],
+   "recordId": [
+    "FEC"
+   ],
+   "type": [
+    "FEC Committee ID"
+   ]
+  },
+  "schema": "Identification"
+ },
+ {
+  "id": "wt-E93409",
+  "properties": {
+   "member": [
+    "wt-P90001"
+   ],
+   "organization": [
+    "wt-O90061"
+   ],
+   "proof": [
+    "wt-S90177"
+   ],
+   "role": [
+    "HOLDS_POSITION"
+   ],
+   "startDate": [
+    "2016-08"
+   ]
+  },
+  "schema": "Membership"
+ },
+ {
+  "id": "wt-E90002",
+  "properties": {
+   "holder": [
+    "wt-P90001"
+   ],
+   "post": [
+    "wt-O96384"
+   ],
+   "proof": [
+    "wt-S90001"
+   ],
+   "startDate": [
+    "2024-03-18"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Occupancy"
+ },
+ {
+  "id": "wt-E99014",
+  "properties": {
+   "holder": [
+    "wt-P90001"
+   ],
+   "post": [
+    "wt-pos-E99014"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Occupancy"
+ },
+ {
+  "id": "wt-O90034",
+  "properties": {
+   "classification": [
+    "contractor"
+   ],
+   "jurisdiction": [
+    "US-DE"
+   ],
+   "legalForm": [
+    "limited_partnership"
+   ],
+   "leiCode": [
+    "DEMO00GRAPH000000127"
+   ],
+   "name": [
+    "Skerrowmere Terminals LLC"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Organization"
+ },
+ {
+  "id": "wt-O90061",
+  "properties": {
+   "classification": [
+    "pe_fund"
+   ],
+   "name": [
+    "Lindqvist Family GP LP"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Organization"
+ },
+ {
+  "id": "wt-O91070",
+  "properties": {
+   "classification": [
+    "pe_fund"
+   ],
+   "name": [
+    "Quillmere GP LLC"
+   ]
+  },
+  "schema": "Organization"
+ },
+ {
+  "id": "wt-O97119",
+  "properties": {
+   "classification": [
+    "political_party"
+   ],
+   "name": [
+    "Desrosiers for Northmarch Committee"
+   ],
+   "registrationNumber": [
+    "C99000027"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Organization"
+ },
+ {
+  "id": "wt-O99001",
+  "properties": {
+   "classification": [
+    "nonprofit_501c"
+   ],
+   "name": [
+    "Synthetic Charitable Foundation"
+   ],
+   "taxNumber": [
+    "990001234"
+   ]
+  },
+  "schema": "Organization"
+ },
+ {
+  "id": "wt-O99005",
+  "properties": {
+   "name": [
+    "Synthetic Operating Co"
+   ]
+  },
+  "schema": "Organization"
+ },
+ {
+  "id": "wt-O99006",
+  "properties": {
+   "name": [
+    "Synthetic Counsel LLP"
+   ]
+  },
+  "schema": "Organization"
+ },
+ {
+  "id": "wt-E92842",
+  "properties": {
+   "asset": [
+    "wt-O91072"
+   ],
+   "owner": [
+    "wt-P90001"
+   ],
+   "proof": [
+    "wt-S90002"
+   ],
+   "role": [
+    "UNDERLYING_ASSET_OF"
+   ],
+   "status": [
+    "divested"
+   ]
+  },
+  "schema": "Ownership"
+ },
+ {
+  "id": "wt-E94251",
+  "properties": {
+   "asset": [
+    "wt-O91118"
+   ],
+   "owner": [
+    "wt-P90001"
+   ],
+   "proof": [
+    "wt-S90177"
+   ],
+   "role": [
+    "SPOUSE_HOLDS_ASSET"
+   ]
+  },
+  "schema": "Ownership"
+ },
+ {
+  "id": "wt-E98402",
+  "properties": {
+   "asset": [
+    "wt-O91072"
+   ],
+   "owner": [
+    "wt-P90001"
+   ],
+   "proof": [
+    "wt-S90163"
+   ],
+   "role": [
+    "FORMER_BENEFICIAL_OWNER"
+   ],
+   "sharesValue": [
+    "250000"
+   ],
+   "status": [
+    "divested"
+   ]
+  },
+  "schema": "Ownership"
+ },
+ {
+  "id": "wt-E99012",
+  "properties": {
+   "asset": [
+    "wt-O99002"
+   ],
+   "owner": [
+    "wt-P90001"
+   ],
+   "role": [
+    "HOLDS_ASSET"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Ownership"
+ },
+ {
+  "id": "wt-E99013",
+  "properties": {
+   "asset": [
+    "wt-O99003"
+   ],
+   "owner": [
+    "wt-P90001"
+   ],
+   "role": [
+    "HOLDS_ASSET"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Ownership"
+ },
+ {
+  "id": "wt-E99019",
+  "properties": {
+   "asset": [
+    "wt-O99050"
+   ],
+   "owner": [
+    "wt-P90001"
+   ],
+   "role": [
+    "HOLDS_ASSET"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Ownership"
+ },
+ {
+  "id": "wt-E94227",
+  "properties": {
+   "beneficiary": [
+    "wt-P90001"
+   ],
+   "payer": [
+    "wt-O91070"
+   ],
+   "proof": [
+    "wt-S90177"
+   ],
+   "startDate": [
+    "2021-04"
+   ]
+  },
+  "schema": "Payment"
+ },
+ {
+  "id": "wt-E99304",
+  "properties": {
+   "amount": [
+    "36400"
+   ],
+   "beneficiary": [
+    "wt-O97119"
+   ],
+   "currency": [
+    "USD"
+   ],
+   "payer": [
+    "wt-P90001"
+   ],
+   "proof": [
+    "wt-S90386",
+    "wt-S90387"
+   ],
+   "startDate": [
+    "2016-07-11"
+   ]
+  },
+  "schema": "Payment"
+ },
+ {
+  "id": "wt-P90001",
+  "properties": {
+   "name": [
+    "Avery Lindqvist"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Person"
+ },
+ {
+  "id": "wt-P90051",
+  "properties": {
+   "jurisdiction": [
+    "US"
+   ],
+   "name": [
+    "Callum Desrosiers"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Person"
+ },
+ {
+  "id": "wt-O96384",
+  "properties": {
+   "name": [
+    "officeholder"
+   ],
+   "organization": [
+    "wt-O90050"
+   ]
+  },
+  "schema": "Position"
+ },
+ {
+  "id": "wt-pos-E99014",
+  "properties": {
+   "name": [
+    "Secretary"
+   ],
+   "organization": [
+    "wt-O99004"
+   ]
+  },
+  "schema": "Position"
+ },
+ {
+  "id": "wt-O90050",
+  "properties": {
+   "classification": [
+    "gov_entity"
+   ],
+   "name": [
+    "Northmarch Harbor Commission"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "PublicBody"
+ },
+ {
+  "id": "wt-O90229",
+  "properties": {
+   "classification": [
+    "gov_entity"
+   ],
+   "name": [
+    "Harbor Street Program"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "PublicBody"
+ },
+ {
+  "id": "wt-O99004",
+  "properties": {
+   "classification": [
+    "gov_entity"
+   ],
+   "name": [
+    "Synthetic Agency"
+   ]
+  },
+  "schema": "PublicBody"
+ },
+ {
+  "id": "wt-O99003",
+  "properties": {
+   "name": [
+    "Harbor Residence Property"
+   ]
+  },
+  "schema": "RealEstate"
+ },
+ {
+  "id": "wt-E90007",
+  "properties": {
+   "agent": [
+    "wt-O99006"
+   ],
+   "client": [
+    "wt-P90001"
+   ],
+   "role": [
+    "REPRESENTED_BY"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Representation"
+ },
+ {
+  "id": "wt-O99002",
+  "properties": {
+   "name": [
+    "Synthetic Holdings Inc"
+   ],
+   "ticker": [
+    "SYN"
+   ]
+  },
+  "schema": "Security"
+ },
+ {
+  "id": "wt-E90001",
+  "properties": {
+   "object": [
+    "wt-O90001"
+   ],
+   "proof": [
+    "wt-S90186"
+   ],
+   "role": [
+    "FOUNDED"
+   ],
+   "startDate": [
+    "2009"
+   ],
+   "subject": [
+    "wt-P90001"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E90008",
+  "properties": {
+   "object": [
+    "wt-P90001"
+   ],
+   "role": [
+    "APPOINTED"
+   ],
+   "startDate": [
+    "2024-03-12"
+   ],
+   "status": [
+    "active"
+   ],
+   "subject": [
+    "wt-P90051"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E90355",
+  "properties": {
+   "object": [
+    "wt-O90229"
+   ],
+   "proof": [
+    "wt-S90285"
+   ],
+   "role": [
+    "HAS_CONFLICT_WITH"
+   ],
+   "subject": [
+    "wt-P90001"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E99011",
+  "properties": {
+   "object": [
+    "wt-O99001"
+   ],
+   "role": [
+    "HOLDS_ASSET"
+   ],
+   "status": [
+    "active"
+   ],
+   "subject": [
+    "wt-P90001"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E99018",
+  "properties": {
+   "object": [
+    "wt-O90034"
+   ],
+   "proof": [
+    "wt-S90239"
+   ],
+   "role": [
+    "ADVOCATED_FOR"
+   ],
+   "startDate": [
+    "2024-12-16"
+   ],
+   "subject": [
+    "wt-P90001"
+   ]
+  },
+  "schema": "UnknownLink"
+ }
+]

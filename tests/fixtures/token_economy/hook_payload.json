@@ -1,0 +1,9 @@
+{
+ "hook_event_name": "PostToolUseFailure",
+ "tool_name": "Bash",
+ "tool_input": {
+  "command": "python3 -m pytest -q tests/test_x.py"
+ },
+ "transcript_path": "tests/fixtures/token_economy/two_failures.jsonl",
+ "tool_use_id": "tu_3"
+}

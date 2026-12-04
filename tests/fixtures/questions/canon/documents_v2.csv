@@ -1,0 +1,4 @@
+id,name,type,doc_type,date
+S1,Invented register extract one,document,register_extract,2025-03-01
+S2,Invented register extract two,document,register_extract,2025-06-18
+S3,Invented register extract three,document,register_extract,2018-01-01

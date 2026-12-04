@@ -1,0 +1,6 @@
+node_id,name,schema,query,aliases,role
+O97297,Pettibone Construction Group,Organization,Pettibone Construction Group,Pettibone Construction,contractor
+O97296,Trust for the Harbor Green,Organization,Trust for the Harbor Green,,donation_vehicle
+P90978,Perpetua Quennell,Person,Perpetua Quennell,,trust_officer
+O99001,Nonexistent Widget Seed,Organization,Nonexistent Widget Seed,,decoy
+O99002,Ambiguous Holdings,Organization,Ambiguous Holdings,,decoy

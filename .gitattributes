@@ -1,0 +1,42 @@
+# Byte-exactness is a project invariant: canonical CSVs are gated by sha256
+# and byte-identical comparisons, and .bak/diff machinery assumes files never
+# silently change. Disable ALL line-ending conversion repo-wide — what you
+# commit is what every checkout gets, byte for byte. (Kills the autocrlf
+# "LF will be replaced by CRLF" class before it touches data/.)
+* -text
+
+# Git for Windows' system gitattributes sends these types through its astextplain textconv, which hangs
+# `git log -p`, `git diff` and `git log -G` on some committed PDFs and froze the gitleaks history scan. Diff them as binary here,
+# so every machine and every tool sees the same diff and none waits on a converter.
+*.pdf -diff
+*.PDF -diff
+*.doc -diff
+*.DOC -diff
+*.docx -diff
+*.DOCX -diff
+*.docm -diff
+*.DOCM -diff
+*.dot -diff
+*.DOT -diff
+*.dotx -diff
+*.DOTX -diff
+*.dotm -diff
+*.DOTM -diff
+*.rtf -diff
+*.RTF -diff
+*.ods -diff
+*.ODS -diff
+*.odf -diff
+*.ODF -diff
+*.odt -diff
+*.ODT -diff
+
+# Every job appends one row to the signature sidecar (tools/deltas_add.py through
+# tools/loops/shard_logs.py::append_signature), so each landing on main conflicted every open branch
+# there, rows appended on both sides, resolved by keeping both. The union
+# driver keeps both. It merges line by line, which is safe here because the file is append-only, its
+# header never changes, and append_signature refuses a field with a line break (one record per line).
+# A union also keeps both copies of a row that came back to a branch by an earlier squash, so a record can
+# land twice; tests/test_shard_logs.py fails on that, and tools/loops/shard_logs.py::dedupe_signatures
+# removes the repeat.
+inputs/deltas_signature.csv merge=union

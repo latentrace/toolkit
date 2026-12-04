@@ -1,0 +1,6 @@
+{
+ "https://api.sam.gov/entity-information/v3/entities?ueiSAM=%5BDEMOUEI90001~DEMOUEI90002%5D&page=0&size=10": "75ed3389075a8e52.bin",
+ "https://api.sam.gov/entity-information/v3/entities?ueiSAM=DEMOUEI90001&page=0&size=10": "7c9789bba0e31bbc.bin",
+ "https://api.sam.gov/entity-information/v4/exclusions?q=Harrow&page=0&size=10": "6ab06fef4853f37b.bin",
+ "https://api.sam.gov/entity-information/v4/exclusions?ueiSAM=DEMOUEI90003&page=0&size=10": "eff9739eb71ae711.bin"
+}

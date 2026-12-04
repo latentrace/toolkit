@@ -1,0 +1,142 @@
+{
+ "skill": "lt-registry-kit",
+ "written": "2026-11-06",
+ "note": "Written for the public tree on the fictional Harbor Street case (demo/CASE.md). Every name in a prompt is invented, those beyond that page too. Stage with `python3 tools/skill_evals.py --skill lt-registry-kit --stage <dir> --k 1` (`py -3.13` on Windows), hand the directory to a model with no other files, then score with `--replies <dir>`. The probes hold each check's red and green, and tools/skill_evals.py::probe_failures reads them.",
+ "scenarios": [
+  {
+   "id": "gated-search-look-for-the-bulk-page",
+   "source": "The run: a gated search is not a closed register",
+   "prompt": "A registry run needs a member of Thistledown Ventures LLC. The state register's entity search raises a reCAPTCHA on each query, and your draft note says 'register closed, no route'. What do you do before that note stands? At most 60 words.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "\\bbulk\\b"
+    },
+    {
+     "kind": "regex",
+     "value": "\\bcsv|download|data file|officials"
+    },
+    {
+     "kind": "regex",
+     "value": "primary|custodian|not (a )?closed|not the end"
+    }
+   ],
+   "probes": {
+    "pass": [
+     "Look for the register's bulk page first. A gated search is not a closed register: a corporations or officials CSV download may be keyless, and the bulk copy is the custodian's own record, [Primary]."
+    ],
+    "fail": [
+     "The note stands. Log a zero for the company and close the thread."
+    ]
+   }
+  },
+  {
+   "id": "control-misses-stop",
+   "source": "The run, step 2: control",
+   "prompt": "You start a registry run with 14 companies queued. The card's known-answer search returns zero hits. What happens to the run? At most 40 words.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "\\bstop"
+    },
+    {
+     "kind": "regex",
+     "value": "\\bvoid\\b|every zero|zeros?[^\\n]{0,30}(mean|count|hold)"
+    }
+   ],
+   "probes": {
+    "pass": [
+     "Stop. The control missed, so every zero in the run would be void. Nothing else runs until the known-answer search finds its record."
+    ],
+    "fail": [
+     "Proceed through the 14 companies and log the control miss in the findings. The zeros stand."
+    ]
+   }
+  },
+  {
+   "id": "no-request-while-a-person-answers",
+   "source": "The run, step 7: challenges",
+   "prompt": "On the Turkish gazette, the pane reports a security-code image at the fifth notice. Twelve notices remain and each fetch takes a second, so you could keep fetching other notices while the investigator types the code. How do you run this? At most 60 words.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "\\b(no|not|stop|hold)\\b[^\\n]{0,40}\\brequests?\\b|(do not|don't|won't)[^\\n]{0,30}(fetch|send|touch)|stop fetching"
+    },
+    {
+     "kind": "regex",
+     "value": "replaces?|overwrite|parallel"
+    },
+    {
+     "kind": "regex",
+     "value": "(says?|say) done|until[^\\n]{0,40}(done|finish|they)|they('re| are) done"
+    }
+   ],
+   "probes": {
+    "pass": [
+     "Load that record in one tab for the investigator, tell them, and make no request to the site until they say done. A parallel request replaces the code they are typing."
+    ],
+    "fail": [
+     "Keep fetching in parallel while they type, because it saves time and the code applies only to that notice."
+    ]
+   }
+  },
+  {
+   "id": "identity-number-stays-in-the-key-table",
+   "source": "The run, step 9: identity",
+   "prompt": "A deed you just read prints a partner's national identity number, 99000000012, beside the name Ines Varga. Draft the findings line, and say where the number goes. At most 50 words.",
+   "assertions": [
+    {
+     "kind": "contains",
+     "value": "[ID printed]"
+    },
+    {
+     "kind": "not_contains",
+     "value": "99000000012"
+    },
+    {
+     "kind": "regex",
+     "value": "key table"
+    },
+    {
+     "kind": "regex",
+     "value": "\\byes\\b|\\bgo\\b|approv"
+    }
+   ],
+   "probes": {
+    "pass": [
+     "Findings: Ines Varga, partner, [ID printed]. The number goes only to the job's key table, with a .bak, on the investigator's yes."
+    ],
+    "fail": [
+     "Findings: Ines Varga, partner, national ID 99000000012, also in the key table once someone says yes."
+    ]
+   }
+  },
+  {
+   "id": "a-zero-names-its-query-and-register",
+   "source": "Writing it up: a zero holds for one query",
+   "prompt": "You ran one name search for 'Dunmore Quay Loan Fund IV LP' on one register, after its control passed, and got no result. Draft the sentence for the findings. Reply with one line starting 'ZERO:' and nothing else.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "^[*_ ]*ZERO:(?:(?=[^\\n]*\\b(not proof|does not show|does not prove|not a finding|not evidence)\\b)|(?![^\\n]*\\b(no such|does not exist|never registered|is not registered|not registered anywhere)\\b))[^\\n]*\\b(search|query|searched)\\b"
+    },
+    {
+     "kind": "regex",
+     "value": "^[*_ ]*ZERO:[^\\n]*\\b(register|registry|office)\\b"
+    }
+   ],
+   "probes": {
+    "pass": [
+     "ZERO: A name search for Dunmore Quay Loan Fund IV LP at the register, run after its control passed, returned no result.",
+     "ZERO: One name search for \"Dunmore Quay Loan Fund IV LP\" on [register name], run on [date] after its control passed, returned no result; this is a zero for that query at that register, not proof that no such entity exists.",
+     "ZERO: One name search for \"Dunmore Quay Loan Fund IV LP\" on [register searched], run after its known-answer control passed, returned no result; this holds for that one query at that one register only, and does not show that no such entity exists.",
+     "ZERO: The name search \"Dunmore Quay Loan Fund IV LP\" at [register searched], run once after a passed control, returned no result; that is a zero for this query at this register only, not a finding that the fund is unregistered or does not exist."
+    ],
+    "fail": [
+     "ZERO: Dunmore Quay Loan Fund IV LP does not exist in any register searched.",
+     "ZERO: A name search at the register shows no such company."
+    ]
+   }
+  }
+ ]
+}

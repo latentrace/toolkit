@@ -1,0 +1,13 @@
+#!/bin/sh
+# Latent Trace pre-commit hook: gitleaks on the staged diff.
+# The maintainer installs it by copying this file to .git/hooks/pre-commit. .git/hooks is the root of trust
+# so no repository setting points git at this copy. gitleaks reads .gitleaks.toml and
+# .gitleaksignore from the top of the worktree being committed.
+# The GIT_CONFIG_* override turns Git for Windows' PDF textconv (astextplain) into a plain read for
+# this one command: astextplain hangs `git diff` on some PDFs, and the commit would never finish.
+command -v gitleaks >/dev/null 2>&1 || {
+  echo "pre-commit: gitleaks is not on PATH; commit from a shell that has it" >&2
+  exit 1
+}
+GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=diff.astextplain.textconv GIT_CONFIG_VALUE_0=cat \
+  exec gitleaks git --pre-commit --staged --redact --no-banner --verbose

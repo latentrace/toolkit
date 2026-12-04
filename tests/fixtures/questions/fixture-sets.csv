@@ -1,0 +1,7 @@
+set,node_id,name,status,notes
+a,V1,Alpha Vehicle LLC,held,
+a,V2,Alpha Second LLC,held,
+b,V4,Bravo Vehicle LLC,held,
+c,,Charlie Vehicle SA,not held,invented: a vehicle canon lacks
+d,V3,Delta Vehicle LLC,held,
+a,V5,Echo Lead LLC,lead,invented: rests only on a shared filing series

@@ -1,0 +1,1 @@
+{"help": "https://example.invalid/api/3/action/help_show", "result": {"ckan_version": "2.10.4", "extensions": ["datastore", "dcat"], "locale_default": "uk", "site_url": "https://data.gov.ua"}, "success": true}

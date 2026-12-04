@@ -1,0 +1,137 @@
+{
+ "data": [
+  {
+   "attributes": {
+    "amount": null,
+    "category_id": 1,
+    "currency": null,
+    "description": "",
+    "description1": "President and CEO",
+    "description2": "",
+    "end_date": "",
+    "entity1_id": 601,
+    "entity2_id": 201,
+    "id": 9101,
+    "is_current": true,
+    "start_date": ""
+   },
+   "id": 9101,
+   "links": {
+    "self": "https://littlesis.org/relationships/9101"
+   },
+   "type": "relationships"
+  },
+  {
+   "attributes": {
+    "amount": null,
+    "category_id": 5,
+    "currency": null,
+    "description": "",
+    "description1": "Donor",
+    "description2": "",
+    "end_date": "",
+    "entity1_id": 101,
+    "entity2_id": 201,
+    "id": 9004,
+    "is_current": null,
+    "start_date": "2025-10-00"
+   },
+   "id": 9004,
+   "links": {
+    "self": "https://littlesis.org/relationships/9004"
+   },
+   "type": "relationships"
+  },
+  {
+   "attributes": {
+    "amount": null,
+    "category_id": 11,
+    "currency": null,
+    "description": "",
+    "description1": "Partner",
+    "description2": "",
+    "end_date": "",
+    "entity1_id": 201,
+    "entity2_id": 801,
+    "id": 9102,
+    "is_current": null,
+    "start_date": ""
+   },
+   "id": 9102,
+   "links": {
+    "self": "https://littlesis.org/relationships/9102"
+   },
+   "type": "relationships"
+  }
+ ],
+ "included": [
+  {
+   "attributes": {
+    "aliases": [],
+    "blurb": "(SYNTHETIC FIXTURE)",
+    "id": 601,
+    "name": "Perpetua Quennell",
+    "primary_ext": "Person",
+    "types": []
+   },
+   "id": 601,
+   "links": {
+    "self": "https://littlesis.org/entities/601"
+   },
+   "type": "entities"
+  },
+  {
+   "attributes": {
+    "aliases": [],
+    "blurb": "(SYNTHETIC FIXTURE)",
+    "id": 801,
+    "name": "Harbor Green Foundation",
+    "primary_ext": "Org",
+    "types": []
+   },
+   "id": 801,
+   "links": {
+    "self": "https://littlesis.org/entities/801"
+   },
+   "type": "entities"
+  },
+  {
+   "attributes": {
+    "aliases": [],
+    "blurb": "(SYNTHETIC FIXTURE)",
+    "id": 101,
+    "name": "Pettibone Construction Group",
+    "primary_ext": "Org",
+    "types": [
+     "Business"
+    ]
+   },
+   "id": 101,
+   "links": {
+    "self": "https://littlesis.org/entities/101"
+   },
+   "type": "entities"
+  },
+  {
+   "attributes": {
+    "aliases": [],
+    "blurb": "(SYNTHETIC FIXTURE)",
+    "id": 201,
+    "name": "Trust for the Harbor Green",
+    "primary_ext": "Org",
+    "types": [
+     "Organization"
+    ]
+   },
+   "id": 201,
+   "links": {
+    "self": "https://littlesis.org/entities/201"
+   },
+   "type": "entities"
+  }
+ ],
+ "meta": {
+  "currentPage": 1,
+  "pageCount": 1
+ }
+}

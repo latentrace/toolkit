@@ -1,0 +1,25 @@
+{
+  "entries": [
+    {
+      "path": "skills",
+      "include_only": [
+        "lt-catalogue",
+        "lt-courtlistener-litigation",
+        "lt-editorial-judge",
+        "lt-entity-resolution",
+        "lt-ftm-schema",
+        "lt-graph-mutation",
+        "lt-hydration-kickoff",
+        "lt-investigation-scoping",
+        "lt-invisible-writing",
+        "lt-legal-desk",
+        "lt-legal-research",
+        "lt-prepublication-review",
+        "lt-registry-kit",
+        "lt-research-triage",
+        "lt-reverse-engineering",
+        "lt-task-cards"
+      ]
+    }
+  ]
+}

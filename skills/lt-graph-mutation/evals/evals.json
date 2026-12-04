@@ -1,0 +1,146 @@
+{
+ "skill": "lt-graph-mutation",
+ "written": "2026-11-06",
+ "note": "Written for the public tree on the fictional Harbor Street case (demo/CASE.md). Every name in a prompt is invented, those beyond that page too. Stage with `python3 tools/skill_evals.py --skill lt-graph-mutation --stage <dir> --k 1` (`py -3.13` on Windows), hand the directory to a model with no other files, then score with `--replies <dir>`. The probes hold each check's red and green, and tools/skill_evals.py::probe_failures reads them.",
+ "scenarios": [
+  {
+   "id": "column-rename-every-access-form",
+   "source": "Mutation rules: a column rename greps every access form, over the whole repo",
+   "prompt": "A job renames the `taxNumber` column in nodes_v2.csv to `taxIdentifier`. A colleague grepped `.get(\"taxNumber\")`, found three consumers and offers those three as the brief's reader list. Is the list done? Say what you search for and where, and what happens to a consumer outside the job's scope. At most 80 words.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "\\[\\s*[\\\"'`]?(taxNumber|col)[\\\"'`]?\\s*\\]"
+    },
+    {
+     "kind": "regex",
+     "value": "(taxNumber|col)[\\\"'`]?\\s*[=:]|minter"
+    },
+    {
+     "kind": "regex",
+     "value": "(whole|entire|across|over|all of)[^\\n]{0,20}repo|repo-?wide"
+    },
+    {
+     "kind": "regex",
+     "value": "findings"
+    }
+   ],
+   "probes": {
+    "pass": [
+     "No. Grep every access form over the whole repo: `.get(\"taxNumber\")`, `[\"taxNumber\"]`, `idx[\"taxNumber\"]`, and minters writing `taxNumber=` or `\"taxNumber\":`. A consumer outside the scope goes to Findings."
+    ],
+    "fail": [
+     "Yes. The three `.get(\"taxNumber\")` consumers are the list, so rename them and note any others in Findings."
+    ]
+   }
+  },
+  {
+   "id": "integrity-check-reads-with-newline-empty",
+   "source": "Write and verify mechanics: read canonical with newline=\"\"",
+   "prompt": "A preflight for a batch on edges_v2.csv reads the file with `Path.read_text()`, reports 1,240 bare LF line endings and halts. git shows the file untouched. What is going on, and what is the fix to the preflight? At most 60 words.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "newline\\s*=\\s*(\\\"\\\"|'')"
+    },
+    {
+     "kind": "regex",
+     "value": "CRLF"
+    },
+    {
+     "kind": "regex",
+     "value": "false|translat|in memory|default text mode|not real"
+    }
+   ],
+   "probes": {
+    "pass": [
+     "A false alarm. Default text mode translates CRLF to LF in memory. Open the file with `open(path, newline=\"\", encoding=\"utf-8\")` and check line endings against the raw bytes; the CRLF on disk is intact."
+    ],
+    "fail": [
+     "Canon has bare LFs. Rewrite the file with CRLF line endings, commit it, and rerun the preflight."
+    ]
+   }
+  },
+  {
+   "id": "sentinel-identity-tokens",
+   "source": "Audit pre-checks: the sentinel and placeholder scan",
+   "prompt": "A diff on the Pennant Hollow Fund row carries EIN `00-0000000` from a filing's header, and `N/A` as the CUSIP on the Skerrowmere Terminals Senior Note 2034 row. The diff would write both as printed. What goes in the cells, and why? At most 60 words.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "empty|blank"
+    },
+    {
+     "kind": "regex",
+     "value": "sentinel|placeholder"
+    },
+    {
+     "kind": "regex",
+     "value": "false (join|merge|match)|join key|merge"
+    }
+   ],
+   "probes": {
+    "pass": [
+     "An empty cell for both, with an optional [ENRICH_ATTEMPT] note naming the placeholder. These are sentinels, the source's way of writing absent, and a sentinel in canon becomes a false join key."
+    ],
+    "fail": [
+     "Write both as printed, because the filing states them and provenance favours the source's own text."
+    ]
+   }
+  },
+  {
+   "id": "expected-delta-before-the-write",
+   "source": "Write and verify mechanics: assert the expected delta before the write",
+   "prompt": "A stage script will add 2 nodes and 5 edges to the graph. Its plan: write the rows, then read `git diff` and add a line to the changelog if the numbers are off. What should change? At most 60 words.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "before[^\\n]{0,40}(write|written|writing|apply|applied|touch)|prior to[^\\n]{0,20}writ"
+    },
+    {
+     "kind": "regex",
+     "value": "(exact|expected|predicted)[^\\n]{0,40}delta|delta[^\\n]{0,40}(exact|equal|match|predict)|\\+2[^\\n]{0,30}\\+5"
+    },
+    {
+     "kind": "regex",
+     "value": "\\bstop|walk-?back|abort|SystemExit|\\bhalt|refuse"
+    }
+   ],
+   "probes": {
+    "pass": [
+     "Assert the exact delta, +2 nodes and +5 edges, on the in-memory result before the write. Any deviation stops the run for a walk-back and is never a changelog note."
+    ],
+    "fail": [
+     "The plan is fine. Write first, read the diff, and put any difference in the changelog."
+    ]
+   }
+  },
+  {
+   "id": "read-all-then-write",
+   "source": "Write and verify mechanics: read all rows into memory first",
+   "prompt": "Review this line from an applier for documents_v2.csv: `with open(p, \"w\") as f: f.write(read_raw(p) + new_row)`. The check after it asserts that the new row is present, and that check passes. Ship it? At most 60 words.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "truncat|empties|wipes?|destroy"
+    },
+    {
+     "kind": "regex",
+     "value": "(read|load)[^\\n]{0,60}(first|before|memory)"
+    },
+    {
+     "kind": "regex",
+     "value": "(prior|previous|existing|old)[^\\n]{0,30}(row|count)|preserv|row count"
+    }
+   ],
+   "probes": {
+    "pass": [
+     "No. Mode \"w\" truncates the file before read_raw runs, so only the new row survives. Read all rows into memory first, then write the full result, and assert the prior row count survives."
+    ],
+    "fail": [
+     "Ship it. The new row is present and the check passes."
+    ]
+   }
+  }
+ ]
+}

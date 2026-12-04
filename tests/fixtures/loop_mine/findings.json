@@ -1,0 +1,14 @@
+[
+  {
+    "surface": "deltas-lesson",
+    "key": "commit-scope",
+    "count": 7,
+    "standing_fix": "pre-flight #5 (commit via explicit pathspec)"
+  },
+  {
+    "surface": "cycle-stall",
+    "key": "api-timeout",
+    "count": 3,
+    "standing_fix": ""
+  }
+]

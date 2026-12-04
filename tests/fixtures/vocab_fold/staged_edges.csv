@@ -1,0 +1,9 @@
+edge_id,source,target,relationship_canonical,original_verb,role,tier,source_ids,notes,amountUsd,currency
+EF1,P99001,O99001,CONTRIBUTED_TO,hosted_two_nights,host_gift,lead,S99001,[FIXTURE 2026-11-29: src=S99001] Invented row: the subject hosted two nights of celebrations as a gift.,,
+EF2,P99001,P99002,RELATED_TO,sister_in_law_reported,sister_in_law,lead,S99001,[FIXTURE 2026-11-29: src=S99001] Invented row: reported as the subject's sister-in-law.,,
+EF3,P99001,O99001,CONTRIBUTED_TO,hosted_two_nights,host_gift,lead,S99001,[FIXTURE 2026-11-29: src=S99001] Invented row: the same hosting. [FOLD: in-kind gift of hospitality; no verb carries hosting and no amount is reported],,
+EF4,P99001,P99002,RELATED_TO,sister_in_law_reported,sister_in_law,lead,S99001,[FIXTURE 2026-11-29: src=S99001] Invented row: the same kinship. [FOLD: kinship reported but FAMILY_OF waits on SAMPLE-REPOINT],,
+EF5,P99001,O99002,DONATED_TO,donated,donor,corroborated,S99002,[FIXTURE 2026-11-29: src=S99002] Invented row: a contribution with its amount.,2500,USD
+EF6,P99003,O99002,DONATED_TO,gave,donor,lead,S99002,[FIXTURE 2026-11-29: src=S99002] Invented row: a donation reported with no figure.,,
+EF7,P99003,P99001,RELATED_TO,introduced_to,introducer,lead,S99001,[FIXTURE 2026-11-29: src=S99001] Invented row: already in canon. No reason given.,,
+EF8,P99003,P99002,RELATED_TO,same_city_same_day,,lead,S99001,[FIXTURE 2026-11-29: src=S99001] Invented row: an empty reason. [FOLD: ],,

@@ -1,0 +1,111 @@
+id,source
+LEGAL-01,CourtListener
+LEGAL-02,PACER
+LEGAL-03,OpenSanctions
+LEGAL-04,OFAC sanctions lists
+LEGAL-05,Consolidated Screening List
+LEGAL-06,SEC enforcement actions
+LEGAL-07,Justice Department press releases
+LEGAL-08,A source held from the public catalogue
+LEGAL-09,A source held from the public catalogue
+LEGAL-10,Inspector general reports (Oversight.gov)
+LEGAL-11,SAM.gov exclusions
+LEGAL-12,GAO bid protest decisions
+LEGAL-13,GAO reports
+LEGAL-14,Armed Services Board of Contract Appeals decisions
+LEGAL-15,Descrybe
+LEGAL-16,EPA ECHO
+LEGAL-17,State and county court records
+XBRD-01,OCCRP Aleph
+XBRD-02,UK Companies House and persons with significant control
+XBRD-03,ICIJ Offshore Leaks
+XBRD-04,Russian company register copies
+XBRD-05,Russian issuer disclosures
+XBRD-06,Turkish Trade Registry Gazette
+XBRD-07,"Gulf registers (DMCC directory, DIFC and DFSA registers)"
+XBRD-08,Swiss commercial register (Zefix) and UID register
+XBRD-09,Luxembourg Trade and Companies Register (RCS)
+XBRD-10,Foreign holdings of U.S. agricultural land (AFIDA)
+XBRD-11,FCC foreign-ownership filings
+XBRD-12,CFIUS reviews
+XBRD-13,Beneficial ownership information (BOI)
+XBRD-14,Cayman Islands company registry
+XBRD-15,Sayari (For Good program)
+NET-01,Wayback Machine
+NET-02,"Web search and extraction connectors (Exa, Tavily, Firecrawl)"
+NET-03,Browser session lane (in-app browser and Claude in Chrome)
+NET-04,A source held from the public catalogue
+NET-05,LittleSis
+NET-06,CREW FOIA library
+NET-07,The Accountability Project
+NET-08,America.gov
+NET-09,Data.gov catalog and api.data.gov
+NET-10,Federal MCP servers and agency AI use-case inventories
+NET-11,GSA Site Scanning API
+NET-12,DocumentCloud and MuckRock
+NET-13,A source held from the public catalogue
+NET-14,IRE and NICAR data library
+NET-15,Wikipedia and Wikidata
+NET-16,"Social and video platforms (Telegram previews, Rutube, YouTube)"
+NET-17,Instagram and LinkedIn
+NET-18,AI chat frontends and assistants on official sites (America.gov and its successors)
+LEGAL-18,CourtListener bulk data
+LEGAL-19,Delaware courts opinions and orders
+LEGAL-20,Wyoming Chancery Court orders and decisions
+LEGAL-21,South Dakota eCourts
+LEGAL-22,re:SearchNM
+LEGAL-23,New Mexico Case Lookup
+LEGAL-24,NMOneSource (New Mexico appellate opinions)
+LEGAL-25,"Texas trial courts and county clerks (re:SearchTX; Collin, Dallas, Tarrant and Denton portals)"
+NET-19,Media Cloud (online news search and source directory)
+XBRD-16,A source held from the public catalogue
+XBRD-17,A source held from the public catalogue
+XBRD-18,A source held from the public catalogue
+NET-20,A source held from the public catalogue
+XBRD-19,A source held from the public catalogue
+NET-21,A source held from the public catalogue
+NET-22,A source held from the public catalogue
+XBRD-20,A source held from the public catalogue
+XBRD-21,A source held from the public catalogue
+LEGAL-26,A source held from the public catalogue
+XBRD-22,A source held from the public catalogue
+XBRD-23,A source held from the public catalogue
+XBRD-24,A source held from the public catalogue
+XBRD-25,A source held from the public catalogue
+LEGAL-27,UK Find Case Law (judgments of England and Wales and the UK tribunals)
+LEGAL-28,A source held from the public catalogue
+LEGAL-29,A source held from the public catalogue
+LEGAL-30,A source held from the public catalogue
+LEGAL-31,A source held from the public catalogue
+LEGAL-32,A source held from the public catalogue
+XBRD-26,A source held from the public catalogue
+LEGAL-33,A source held from the public catalogue
+XBRD-27,A source held from the public catalogue
+XBRD-28,A source held from the public catalogue
+LEGAL-34,A source held from the public catalogue
+NET-24,A source held from the public catalogue
+NET-25,A source held from the public catalogue
+NET-26,A source held from the public catalogue
+XBRD-37,A source held from the public catalogue
+XBRD-29,A source held from the public catalogue
+XBRD-30,A source held from the public catalogue
+XBRD-31,A source held from the public catalogue
+XBRD-49,A source held from the public catalogue
+LEGAL-37,A source held from the public catalogue
+LEGAL-38,A source held from the public catalogue
+XBRD-50,A source held from the public catalogue
+XBRD-51,A source held from the public catalogue
+XBRD-52,A source held from the public catalogue
+XBRD-53,A source held from the public catalogue
+XBRD-54,A source held from the public catalogue
+XBRD-55,A source held from the public catalogue
+LEGAL-41,A source held from the public catalogue
+LEGAL-42,A source held from the public catalogue
+LEGAL-43,A source held from the public catalogue
+LEGAL-44,A source held from the public catalogue
+LEGAL-45,A source held from the public catalogue
+NET-23,A source held from the public catalogue
+LEGAL-46,A source held from the public catalogue
+XBRD-56,A source held from the public catalogue
+NET-27,A source held from the public catalogue
+LEGAL-47,Violation Tracker Global (corporate penalties from 700+ regulators in 60+ jurisdictions)

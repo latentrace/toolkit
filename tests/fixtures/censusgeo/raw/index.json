@@ -1,0 +1,5 @@
+{
+ "https://geocoding.geo.census.gov/geocoder/geographies/onelineaddress?address=1+Nowhere+Rd%2C+Nowhere&benchmark=Public_AR_Current&format=json&vintage=Current_Current": "4096d7383a3135e3.bin",
+ "https://geocoding.geo.census.gov/geocoder/geographies/onelineaddress?address=100+Courthouse+Sq%2C+Demo%2C+LA&benchmark=Public_AR_Current&format=json&vintage=Current_Current": "80ab1744e5339867.bin",
+ "https://geocoding.geo.census.gov/geocoder/geographies/onelineaddress?address=1600+Pennsylvania+Avenue+NW%2C+Washington%2C+DC+20500&benchmark=Public_AR_Current&format=json&vintage=Current_Current": "3720fc48a73566b3.bin"
+}

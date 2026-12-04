@@ -1,0 +1,25 @@
+{
+ "data": [
+  {
+   "attributes": {
+    "aliases": [],
+    "blurb": "(SYNTHETIC FIXTURE)",
+    "id": 201,
+    "name": "Trust for the Harbor Green",
+    "primary_ext": "Org",
+    "types": [
+     "Organization"
+    ]
+   },
+   "id": 201,
+   "links": {
+    "self": "https://littlesis.org/entities/201"
+   },
+   "type": "entities"
+  }
+ ],
+ "meta": {
+  "currentPage": 1,
+  "pageCount": 1
+ }
+}

@@ -1,0 +1,10 @@
+id,name,schema,subtype_legacy,classification,ownership_context,person_role,jurisdiction,nationality,incorporationDate,address,address_normalized,key_identifier,leiCode,taxNumber,registrationNumber,legalForm,status,tier,canonical_node_id,external_ids,notes,alias,topics,cikCode,uniqueEntityId,vatCode,cageCode,giiNumber,isin,isinCode,ticker,wikidataId,dunsCode,country,amountUsd
+P99601,Xia Worker,Person,,,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,
+P99602,Yan Member,Person,,,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,
+P99603,Zed Principal,Person,,,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,
+O99601,Example Employer Co,Organization,,,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,
+O99602,Example Former Employer Inc,Organization,,,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,
+O99603,Example Club Inc,Organization,,,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,
+O99604,Example Association,Organization,,,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,
+O99605,Example Board Co,Organization,,,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,
+O99606,Example Agency,Organization,,,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,

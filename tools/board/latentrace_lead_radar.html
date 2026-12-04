@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latent Trace · Lead Radar</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.js" integrity="sha384-iU8HYtnGQ8Cy4zl7gbNMOhsDTTKX02BTXptVP/vqAWIaTfM7isw76iyZCsjL2eVi" crossorigin="anonymous"></script>
+<style>
+  :root{
+    color-scheme: dark;
+    --bg:#0a0c10; --bg2:#0e1116; --panel:#13171e; --panel2:#171c24; --line:#262d38;
+    --ink:#e7ecf2; --ink2:#9aa6b4; --ink3:#5f6b7a;
+    --amber:#ffb000; --amber-dim:#caa53e; --teal:#3fb6b2;
+    --gt:#5fd08a; --corr:#3fb6b2; --tent:#ffb000; --lead:#5a6675;
+    --hot:#ff7a59;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#141a24 0%,var(--bg) 55%);
+    color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased;font-size:14px}
+  .mono{font-family:var(--mono)}
+  .wrap{max-width:1080px;margin:0 auto;padding:22px 20px 60px}
+
+  header{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    border-bottom:1px solid var(--line);padding-bottom:13px}
+  h1{font-size:17px;letter-spacing:2.5px;margin:0;font-weight:700;color:var(--amber)}
+  h1 .s{color:#4a5562}
+  .badge{font-size:10px;letter-spacing:1.5px;background:var(--amber);color:#0a0c10;padding:2px 8px;border-radius:3px;font-weight:800}
+  .sub{color:var(--ink2);font-size:12.5px;margin-top:7px}
+  .seed{margin-top:12px;font-size:11.5px;color:var(--amber-dim);background:rgba(255,176,0,.06);
+    border:1px solid #3a3320;border-radius:7px;padding:8px 12px}
+  .cap{margin-top:10px;font-size:11.5px;color:var(--ink3);font-style:italic}
+
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center;margin-top:22px;
+    background:linear-gradient(180deg,var(--panel) 0%,var(--bg2) 100%);
+    border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+  @media(max-width:840px){.hero{grid-template-columns:1fr}}
+  .chartbox{position:relative;height:380px}
+  .axkey{display:flex;flex-direction:column;gap:14px}
+  .axkey h2{font-size:11px;letter-spacing:1.5px;color:var(--ink3);text-transform:uppercase;margin:0 0 2px}
+  .axrow{display:flex;gap:10px;align-items:flex-start}
+  .swatch{width:12px;height:12px;border-radius:3px;flex:none;margin-top:3px}
+  .axrow b{font-weight:600}
+  .axrow .d{color:var(--ink2);font-size:12.5px}
+  .hubnote{font-size:11.5px;color:var(--ink3);border-top:1px dashed var(--line);padding-top:11px}
+
+  .secttl{font-size:11px;letter-spacing:1.6px;color:var(--ink3);text-transform:uppercase;
+    margin:30px 0 12px;font-weight:700;display:flex;gap:10px;align-items:center}
+  .secttl .hint{font-weight:400;letter-spacing:0;text-transform:none;color:var(--ink3);font-size:11.5px}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:0;
+    margin-bottom:11px;display:grid;grid-template-columns:5px 1fr;overflow:hidden;cursor:pointer;
+    transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease}
+  .card:hover{transform:translateY(-2px);border-color:#39424f;box-shadow:0 8px 26px rgba(0,0,0,.35)}
+  .stripe{width:5px}
+  .stripe.open{background:var(--amber)} .stripe.split{background:linear-gradient(180deg,var(--gt),var(--amber))}
+  .stripe.settled{background:var(--gt)}
+  .cbody{padding:14px 17px}
+  .crow1{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .rank{font-family:var(--mono);font-size:11px;color:var(--ink3);width:18px;flex:none}
+  .ctitle{font-size:15px;font-weight:600;color:var(--ink)}
+  .chip{font-size:10px;font-weight:700;letter-spacing:.4px;padding:1px 7px;border-radius:999px;white-space:nowrap}
+  .chip.lead{background:#22272f;color:#aab4c1;border:1px solid #333c47}
+  .rung{font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:5px;white-space:nowrap}
+  .rung.open{background:rgba(255,176,0,.12);color:var(--amber);border:1px solid #4a3a1b}
+  .rung.split{background:rgba(63,182,178,.12);color:var(--teal);border:1px solid #234b49}
+  .rung.settled{background:rgba(95,208,138,.12);color:var(--gt);border:1px solid #244e38}
+  .dormant{font-size:10px;font-weight:700;letter-spacing:.5px;color:var(--hot);display:inline-flex;align-items:center;gap:5px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 0 rgba(255,122,89,.6);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,122,89,.5)}70%{box-shadow:0 0 0 7px rgba(255,122,89,0)}100%{box-shadow:0 0 0 0 rgba(255,122,89,0)}}
+  .sowhat{color:var(--ink2);font-size:13px;margin-top:7px}
+  .metrics{display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin-top:11px}
+  .metric{display:flex;flex-direction:column;gap:4px;min-width:128px}
+  .metric .lbl{font-size:9.5px;letter-spacing:.8px;color:var(--ink3);text-transform:uppercase}
+  .histo{display:flex;height:9px;border-radius:5px;overflow:hidden;background:#1c222b;width:160px}
+  .histo i{height:100%;display:block;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+  .held{font-family:var(--mono);font-size:13px;color:var(--ink)}
+  .held small{color:var(--ink3)}
+  .gapbar{width:120px;height:9px;border-radius:5px;background:#1c222b;overflow:hidden}
+  .gapbar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--amber));transition:width .9s cubic-bezier(.2,.7,.2,1)}
+  .gapval{font-family:var(--mono);font-size:13px;color:var(--amber)}
+  .sig{font-family:var(--mono);font-size:13px}
+  .sig b{color:var(--teal)}
+
+  .drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,92vw);background:var(--panel2);
+    border-left:1px solid var(--line);box-shadow:-20px 0 50px rgba(0,0,0,.5);
+    transform:translateX(100%);transition:transform .26s cubic-bezier(.2,.7,.2,1);z-index:30;
+    overflow-y:auto;padding:22px 22px 40px}
+  .drawer.open{transform:translateX(0)}
+  .drawer .x{position:absolute;top:14px;right:16px;color:var(--ink3);background:none;border:none;font-size:20px;cursor:pointer}
+  .drawer h3{margin:2px 40px 4px 0;font-size:17px}
+  .drawer .pkg{font-size:11px;color:var(--ink3);font-family:var(--mono)}
+  .dsect{margin-top:18px}
+  .dsect .h{font-size:10.5px;letter-spacing:1.2px;color:var(--ink3);text-transform:uppercase;margin-bottom:8px}
+  .rec{padding:9px 0;border-bottom:1px solid #20262f;font-size:13px;color:var(--ink)}
+  .rec:last-child{border-bottom:0}
+  .rec .sc{font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:4px;margin-right:7px;letter-spacing:.4px}
+  .sc.Primary{background:#0f1b27;color:#9fd0ff;border:1px solid #2f6da8}
+  .sc.Secondary{background:#181327;color:#d3bcff;border:1px solid #6a4fb0}
+  .sc.Pointer{background:#211a0c;color:#ffce7a;border:1px solid #9a7320}
+  .sc.More{background:#1a1f27;color:#8a95a3;border:1px solid #333c47}
+  .vv{background:#11161d;border:1px solid var(--line);border-radius:8px;padding:11px 13px;font-size:12.5px;color:var(--ink2);margin-top:6px}
+  .vv b{color:var(--ink)}
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .26s;z-index:20}
+  .scrim.on{opacity:1;pointer-events:auto}
+
+  footer{margin-top:26px;border-top:1px solid var(--line);padding-top:13px;font-size:11px;color:var(--ink3);font-family:var(--mono);line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1 class="mono">LATENTRACE <span class="s">//</span> LEAD RADAR</h1>
+      <div class="sub">Where the next verification pass pays off most. Find / Fix-stage triage across the open leads.</div>
+    </div>
+    <span class="badge mono">INTERNAL</span>
+  </header>
+
+  <div class="seed mono" id="seedline"></div>
+  <div class="cap">Each spoke is an independent open lead. Position is verification status, not a link between leads. The record draws no connection these spokes do not each carry on their own.</div>
+
+  <div class="hero">
+    <div class="chartbox"><canvas id="radar"></canvas></div>
+    <div class="axkey">
+      <div>
+        <h2>The two axes</h2>
+        <div class="axrow"><span class="swatch" style="background:var(--amber)"></span><div><b>Records held</b><div class="d">How verified, not how true. The share of a lead's anchor edges whose primary or secondary record is actually in hand.</div></div></div>
+        <div class="axrow" style="margin-top:10px"><span class="swatch" style="background:var(--teal)"></span><div><b>Verified share</b><div class="d">The share of anchor edges at corroborated or ground truth. Composition, not a truth score; the per-lead tier mix is beside every row.</div></div></div>
+        <div class="axrow" style="margin-top:10px"><span class="swatch" style="background:#3a4350"></span><div><b>Signal axis: dark</b><div class="d" id="signalnote">Checkable-activity signal is not yet derivable (a dark axis is honest; a buzz axis is not). Rank runs on evidence composition alone.</div></div></div>
+      </div>
+      <div class="hubnote">Read the gap: where amber runs outside teal, records already in hand have not yet been verified into corroborated ground. That is where a pass pays. The hub is the open-lead set, not any person.</div>
+    </div>
+  </div>
+
+  <div class="secttl">Triage worklist <span class="hint">ranked by unverified share (a sort key over the tier mix, not an evidence score), never truncated. Every lead carries the Lead chip; click any row for its records.</span></div>
+  <div id="worklist"></div>
+
+  <footer>
+    Firewall: every checkable-activity item is a lead capped at Alleged with a verify-via route, never written to canon. Evidence is shown as a rung badge plus a tier histogram plus a records-held ratio, never a single truth score.
+  </footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer"></aside>
+
+<script src="lead_radar_data.js"></script>
+<script>
+const TIER=[['ground_truth','--gt'],['corroborated','--corr'],['tentative','--tent'],['lead','--lead']];
+const cssv=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+// Data comes ONLY from the derive (tools/board/derive_lead_radar.py over quiescent
+// canon + lead_registry.json). Zero hand-set numbers in this file, by spec hard-no.
+const PAYLOAD=window.LEAD_RADAR_DATA;
+if(!PAYLOAD){
+  document.getElementById('seedline').textContent='NO DERIVED DATA. Run: python3 tools/board/derive_lead_radar.py (terminal lane, canon quiescent) to generate lead_radar_data.js beside this file.';
+  throw new Error('lead_radar_data.js missing');
+}
+const leads=PAYLOAD.leads;           // already ranked by sort_key desc at derive time
+document.getElementById('seedline').textContent=
+  `DERIVED ${PAYLOAD.generated_at} from edges_v2.csv @ ${PAYLOAD.canon_head||'?'} via lead_registry.json. `+
+  `Signal axis dark (rank = unverified share of anchor edges). Held off: ${(PAYLOAD.held_off||[]).join(', ')||'none'} (the maintainer call).`;
+if(PAYLOAD.signal&&PAYLOAD.signal.reason)document.getElementById('signalnote').textContent=PAYLOAD.signal.reason;
+
+// ---- worklist ----
+function histoHTML(l){
+  return TIER.map(([k,v])=>{const n=l.hist[k]||0;if(!n)return'';return `<i style="width:${n/l.total*100}%;background:${cssv(v)}" title="${n} ${k}"></i>`;}).join('');
+}
+const wl=document.getElementById('worklist');
+leads.forEach((l,i)=>{
+  const c=document.createElement('div');c.className='card';
+  c.innerHTML=`<div class="stripe ${l.rungClass}"></div><div class="cbody">
+    <div class="crow1"><span class="rank">${String(i+1).padStart(2,'0')}</span>
+      <span class="ctitle">${l.title}</span>
+      <span class="chip lead">LEAD</span>
+      <span class="rung ${l.rungClass}">${l.rung}</span>
+      ${l.high_stakes_flag?'<span class="dormant"><span class="dot"></span>HIGH STAKES · SIGNAL DARK</span>':''}</div>
+    <div class="sowhat">${l.sowhat}</div>
+    <div class="metrics">
+      <div class="metric"><span class="lbl">Evidence (tier mix)</span><div class="histo">${histoHTML(l)}</div></div>
+      <div class="metric"><span class="lbl">Records held</span><span class="held">${l.held}<small> / ${l.total} edges</small></span></div>
+      <div class="metric"><span class="lbl">Verified share</span><span class="sig"><b>${l.verified_pct}%</b> corr+gt</span></div>
+      <div class="metric"><span class="lbl">Sort key (unverified share)</span><div class="gapbar"><i style="width:0%" data-gap="${l.sort_key}"></i></div></div>
+    </div></div>`;
+  c.addEventListener('click',()=>openDrawer(l));
+  wl.appendChild(c);
+});
+setTimeout(()=>document.querySelectorAll('.gapbar i').forEach(b=>b.style.width=b.dataset.gap+'%'),60);
+
+// ---- radar (built AFTER the worklist: the worklist is the instrument, the chart
+// is the picture, and a CDN failure must not take the instrument down) ----
+try{
+  new Chart(document.getElementById('radar'),{
+    type:'radar',
+    data:{labels:leads.map(l=>l.short.split('\n')),
+      datasets:[
+        {label:'Records held',data:leads.map(l=>l.held_pct),borderColor:cssv('--amber'),
+         backgroundColor:'rgba(255,176,0,.13)',borderWidth:2,pointBackgroundColor:cssv('--amber'),pointRadius:3},
+        {label:'Verified share',data:leads.map(l=>l.verified_pct),borderColor:cssv('--teal'),
+         backgroundColor:'rgba(63,182,178,.12)',borderWidth:2,pointBackgroundColor:cssv('--teal'),pointRadius:3}
+      ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{title:i=>leads[i[0].dataIndex].title}}},
+      scales:{r:{min:0,max:100,ticks:{stepSize:25,display:false},grid:{color:'#222936'},angleLines:{color:'#222936'},
+        pointLabels:{color:cssv('--ink2'),font:{size:10.5}}}},
+      animation:{duration:900,easing:'easeOutCubic'}}
+  });
+}catch(err){
+  document.querySelector('.chartbox').innerHTML=
+    '<div style="color:var(--ink3);font-size:12px;padding-top:150px;text-align:center">chart unavailable ('
+    +String(err&&err.message||err).slice(0,80)+'); the ranked worklist below is the instrument</div>';
+}
+
+// ---- drawer ----
+const drawer=document.getElementById('drawer'),scrim=document.getElementById('scrim');
+function openDrawer(l){
+  const recs=l.records.map(([n,s])=>`<div class="rec"><span class="sc ${s}">${s==='Pointer'?'NO RECORD YET':(s==='More'?'MORE':s)}</span>${n}</div>`).join('');
+  drawer.innerHTML=`<button class="x" onclick="closeDrawer()">&times;</button>
+    <div class="pkg">${l.pkg}</div><h3>${l.title}</h3>
+    <span class="rung ${l.rungClass}">${l.rung}</span>
+    <div class="dsect"><div class="h">So what</div><div style="color:var(--ink2);font-size:13px">${l.sowhat}</div></div>
+    <div class="dsect"><div class="h">Evidence in hand (${l.held} of ${l.total} anchor edges have a record)</div><div class="histo" style="width:100%;height:11px">${histoHTML(l)}</div>
+      <div style="margin-top:12px">${recs}</div></div>
+    <div class="dsect"><div class="h">Verify-via (the route that closes the gap)</div><div class="vv">${l.verify}</div></div>`;
+  drawer.classList.add('open');scrim.classList.add('on');
+}
+function closeDrawer(){drawer.classList.remove('open');scrim.classList.remove('on');}
+scrim.addEventListener('click',closeDrawer);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer();});
+</script>
+</body>
+</html>

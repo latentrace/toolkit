@@ -1,0 +1,12 @@
+# BB-5.8 FtM env -- PRIMARY image (model + validation; matches the signed schema map).
+# followthemoney 4.9.2 = the version the BB-5.8 LIVE GATE validated the signed schema
+# map against on 2026-06-15. PyICU is the compile-against-libicu-dev dependency that
+# forces this Docker image to exist (the REAL ICU build, not the host icu stub).
+#
+# nomenklatura is NOT in this image. Every PyPI nomenklatura (<=2.2.3) pins
+# followthemoney<3.0.0, so it CANNOT coexist with ftm 4.9.2 (ResolutionImpossible).
+# The matching/xref layer therefore lives in the SEPARATE xref image
+# (requirements.xref.txt + Dockerfile.xref) on the ftm 2.9.x era. See
+# work/ftm_export/FINDINGS.md F11 (the nomenklatura<->ftm major-version split).
+followthemoney==4.9.2
+PyICU

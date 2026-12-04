@@ -1,0 +1,11 @@
+id,group,source,custodian,url,answers,keys,access,cost,api_key,coverage,licence,tier,status,reviewed
+CORP-91,CORP,Example Company Register,Example Registrar Office,https://example.org/companies,Company directors and officers of example companies,company number,Keyless search pages. A bulk file each month.,free,none,global,Open terms,A,tested-client,2026-09-30
+INFL-91,INFL,Example campaign finance,Example Election Commission,https://example.org/finance,Contributions to candidates and committees,committee id,An API that takes EXAMPLE_API_KEY.,free,free key,United States,Public domain,A,tested-client,2026-10-01
+LEGAL-91,LEGAL,Türkiye Örnek Gazette,Örnek Kayıt Bureau,,Ticaret kayıt notices,,A person reads it at a browser.,free,none,Türkiye,,A,manual,2026-10-02
+XBRD-91,XBRD,Länder register courts,The Länder's register courts,https://example.org/register,Commercial register extracts,register number,A portal per state.,free and paid tiers,none,Germany,Portal terms,A,reachable,2026-10-03
+XBRD-92,XBRD,Правосудие example portal,Министерство example,,Судебные решения and court decisions,,A portal in one language.,free,none,global,,B,candidate,2026-10-04
+XBRD-93,XBRD,Owners of Example Islands companies,Example Islands Registrar,,Who owns an Example Islands company,,No public route: the register is closed by law.,closed,none,Cayman Islands,,A,closed,2026-10-05
+XBRD-94,XBRD,İstanbul example chamber,Oficiul Național example,https://example.org/chamber,Chamber members and notices,,A search page.,unverified,account,Romania; Bulgaria,,A,per-job,2026-10-06
+NET-91,NET,Example keyed service,Example Service Ltd,https://example.org/service,A service we hold a key for,,An account page.,paid,paid key,global,Vendor terms,C,held,2026-10-07
+GOVM-91,GOVM,AT&T example contracts,Example Procurement Office,https://example.org/contracts,US-EU contracts and d'Ivoire notes,,A bulk file.,free,none,United States: Delaware,Open terms,A-mirror,on-trigger,2026-10-08
+SECT-91,SECT,Example sector tool,None; a local tool,,CELLSENTINEL run this and act on it,,A local command.,free,none,global,,n/a,dropped,2026-11-04

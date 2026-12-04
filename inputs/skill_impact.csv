@@ -1,0 +1,11 @@
+date,skill,skill_sha,baseline_sha,commit,k,scenarios,held_in,held_in_before,held_in_after,held_out_before,held_out_after,verdict,decision,decided_by,pattern,note
+2026-11-06,lt-deck,69b197b0a701,,000000000000,1,5,,,,,5/5,BASELINE,baseline,,,"Synthetic row: it shows the ledger's shape, and no run stands behind it. Your first real baseline row replaces it."
+2026-11-06,lt-graph-mutation,5fb83e88237d,,000000000000,1,5,,,,,5/5,BASELINE,baseline,,,"Synthetic row: it shows the ledger's shape, and no run stands behind it. Your first real baseline row replaces it."
+2026-11-06,lt-investigation-scoping,0fee96e0136d,,000000000000,1,5,,,,,5/5,BASELINE,baseline,,,"Synthetic row: it shows the ledger's shape, and no run stands behind it. Your first real baseline row replaces it."
+2026-11-06,lt-registry-kit,6957df57200b,,000000000000,1,5,,,,,5/5,BASELINE,baseline,,,"Synthetic row: it shows the ledger's shape, and no run stands behind it. Your first real baseline row replaces it."
+2026-11-06,lt-hydration-kickoff,35ec8cd5d370,,000000000000,1,9,,,,,9/9,BASELINE,baseline,,,"Synthetic row: it shows the ledger's shape, and no run stands behind it. Your first real baseline row replaces it."
+2026-11-06,lt-research-triage,69f98f31170a,,000000000000,1,9,,,,,9/9,BASELINE,baseline,,,"Synthetic row: it shows the ledger's shape, and no run stands behind it. Your first real baseline row replaces it."
+2026-11-06,lt-entity-resolution,561bc8961297,,000000000000,1,9,,,,,9/9,BASELINE,baseline,,,"Synthetic row: it shows the ledger's shape, and no run stands behind it. Your first real baseline row replaces it."
+2026-11-06,lt-editorial-judge,679ae51a6e03,,000000000000,1,18,,,,,18/18,BASELINE,baseline,,,"Synthetic row: it shows the ledger's shape, and no run stands behind it. Your first real baseline row replaces it."
+2026-11-06,lt-terminal-jobs,04e2335764e1,,000000000000,1,18,,,,,18/18,BASELINE,baseline,,,"Synthetic row: it shows the ledger's shape, and no run stands behind it. Your first real baseline row replaces it."
+2026-11-06,lt-graph-mutation,b4f6bd1e2df3,5fb83e88237d,000000000000,1,5,read-all-then-write,0/1,1/1,4/4,3/4,REJECT,rejected,the investigator,a synthetic candidate edit that raised one scenario and dropped another,Synthetic row: the gate refuses a trade-off that raises the total. No run stands behind it.

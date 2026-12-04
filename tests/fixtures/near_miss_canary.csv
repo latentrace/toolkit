@@ -1,0 +1,10 @@
+cand_id,name,schema,expect_not,true_node_id,true_node_name,reason
+NM-C1,Eastvale Public Harbor Fund,Organization,CLEAR,O90028,Eastvale PHF,acronym vs expansion (PHF <-> Public Harbor Fund)
+NM-C2,Northmarch Climate & Governance Improvement Fund,Organization,CLEAR,O90098,NCGI,acronym vs expansion (NCGI)
+NM-C3,Larkspur,Organization,CLEAR,O90030,Larkspur (Eastvale),candidate core subset of node core (gap 2)
+NM-C4,Portus,Organization,CLEAR,O90081,Portus (Harbor Power Corp),candidate core subset of node core (gap 2)
+NM-C5,"Dunmore Trust Bank, N.A.",Organization,CLEAR,O90045,Dunmore Trust,node core subset of candidate core (gap 2)
+NM-K1,Yuri Melnik,Person,,,,CONTROL: genuinely new -> must stay CLEAR
+NM-K2,Eli Gill,Person,,,,CONTROL: genuinely new -> must stay CLEAR
+NM-K3,Brain Co.,Organization,,,,CONTROL: genuinely new -> must stay CLEAR
+NM-K4,Nikola Mladek,Person,,,,CONTROL: genuinely new -> must stay CLEAR

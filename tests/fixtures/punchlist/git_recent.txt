@@ -1,0 +1,2 @@
+abc1234 Fixture commit two: staged the demo apply
+def5678 Fixture commit one: built the demo scaffold

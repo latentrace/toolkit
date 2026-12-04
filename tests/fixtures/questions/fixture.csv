@@ -1,0 +1,8 @@
+id,question,source,query,needs,status,notes
+Q-TYPE,An invented vessel carries a flag.,tests/fixtures/questions,shared_holder,schema:Vessel=vessel,active,
+Q-VERB,An invented person is kin to a holder of a vehicle in each of two sets.,tests/fixtures/questions,shared_holder,schema:Person; verb:OWNS; verb:FAMILY_OF=kinship; catalogue:X-01,active,
+Q-SOURCE,An invented register names the owners.,tests/fixtures/questions,shared_holder,schema:Person; catalogue:?nowhere=an uncatalogued register,active,
+Q-DROPPED,An invented dropped source names the owners.,tests/fixtures/questions,shared_holder,catalogue:X-02,active,
+Q-HYD,An invented person gave to a committee.,tests/fixtures/questions,shared_holder,schema:Person; verb:DONATED_TO=contribution,active,
+Q-ANS,An invented person holds a vehicle in each of two sets.,tests/fixtures/questions,shared_holder,schema:Person; verb:OWNS; verb:HOLDS_POSITION; verb:ORGANIZER_OF=organizer; catalogue:X-01,active,
+Q-OLD,An invented retired question.,tests/fixtures/questions,shared_holder,,retired,invented: retired for the test

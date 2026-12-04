@@ -1,0 +1,279 @@
+"""The README is the first page a stranger reads, and it is written for one who has never seen GitHub: a person who writes
+code skips to the technical part, and the reverse does not happen. Its order, its length, its links and its install
+lines are held here, because each of them drifts when nobody is looking."""
+import re
+import tomllib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+README = (ROOT / "README.md").read_text(encoding="utf-8")
+VERSION = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+BLOB = "https://github.com/latentrace/toolkit/blob/main/"
+# The order and the walk-through follow the maintainer's rewrite of the README (2026-12-03): "Get started" took the place
+# of "Walk me through it", and the Google Doc became the plain-English guide linked from the intro.
+ORDER = ["## What you can ask", "## Get started", "## What leaves your computer", "## For technical readers",
+         "## Security", "## Licences", "## Acknowledgements", "## Contributing"]
+GUIDE = "https://latentrace.org/toolkit/doc"
+# the work the toolkit learned from, each credited by name, with a link where one is public
+CREDITS = [("FollowTheMoney", "https://followthemoney.tech/", ("OCCRP", "OpenSanctions")),
+           ("zavod", "https://zavod.opensanctions.org/", ("OpenSanctions",)),
+           ("News Atom", "https://newsatom.xyz/", ("Sannuta Raghu", "Reuters Institute for the Study of Journalism")),
+           ("muck", "https://github.com/upascal/muck", ("Ulysses Pascal", "hypothesis playbooks", "pattern library")),
+           ("Following the Money in Crypto Markets", "https://github.com/0xkleio/following-the-money",
+            ("Kleio Kalamaridi", "Catherine Sotirakou", "Constantinos Mourlas", "Coin Laundry")),
+           ("auto-ontology", "https://github.com/NVIDIA/auto-ontology", ("NVIDIA",)),
+           ("Gauntlet Loop", "https://somethingbig.ai/gauntlet-loop", ("Matt Shumer",)),
+           ("Data2Story", "https://arxiv.org/abs/2606.11176", ("Lin, El, Shi, Lu, Torr and Zou", "identifier checks")),
+           ("Why is AI-generated language so hard to understand?", "https://arxiv.org/abs/2610.29162",
+            ("Clark, Martin and Mahowald", "dense-sentence rules")),
+           ("Matt Stiles", "https://github.com/stiles", ("flight-tracer", "ezesri", "laspeedcameras.com")),
+           ("God's Eye View", "https://github.com/bilawalsidhu/gods-eye-view", ("Bilawal Sidhu",))]
+# Claude Code for Everyone left the Acknowledgements on 2026-12-04 (the maintainer's edit); the desktop route still
+# names the course and its author, and test_the_course_comes_before_the_toolkit_and_is_said_to_be_someone_elses holds it.
+
+
+def plain():
+    return " ".join(README.split())
+
+
+def paragraphs():
+    """The paragraphs above the first section, the title left out."""
+    return [p for p in README.split("\n## ", 1)[0].split("\n\n") if p and not p.startswith(("#", "<!--"))]
+
+
+def intro():
+    return " ".join(" ".join(paragraphs()).split())
+
+
+def section(heading):
+    return README.split("\n%s\n" % heading, 1)[1].split("\n## ", 1)[0]
+
+
+def step(number):
+    return section("## Get started").split("\n### %d. " % number, 1)[1].split("\n### ", 1)[0]
+
+
+def desktop():
+    """The Claude Code desktop route, folded under Get started."""
+    return section("## Get started").split("<details>", 1)[1].split("</details>", 1)[0]
+
+
+def test_no_status_comment_or_pending_line_is_left():
+    assert "<!--" not in README
+    assert "pending" not in README.lower()
+
+
+def test_the_sections_come_in_the_fixed_order():
+    assert [h for h in re.findall(r"^## .+$", README, re.M)] == ORDER
+
+
+def test_the_first_paragraph_says_what_and_for_whom():
+    tagline = paragraphs()[0]
+    assert tagline.startswith("**Find what you didn't know.") and tagline.endswith("Show how you know.**"), tagline
+    for word in ("journalists", "nonprofits", "public records", "plain English", "no coding experience"):
+        assert word in intro(), word
+
+
+def test_the_plain_english_guide_is_offered_before_the_first_section():
+    """A reader for whom this site is the obstacle gets a way off it before anything else. The address is the project's
+    own, so the guide behind it can move without a release."""
+    links = re.findall(r"\[plain-English guide\]\((\S+?)\)", README)
+    assert links == [GUIDE]
+    assert GUIDE in intro()
+
+
+def test_the_top_of_the_page_offers_the_start_and_the_way_past_it():
+    top = intro()
+    for link in ("(#get-started)", "(#for-technical-readers)"):
+        assert link in top, link
+    assert top.index("#get-started") < top.index("#for-technical-readers")
+
+
+def test_a_reader_who_has_never_used_github_is_told_what_this_page_is():
+    for words in ("New to GitHub?", "installs nothing", "don't need an account"):
+        assert words in intro(), words
+
+
+def test_each_link_inside_the_page_lands_on_a_heading():
+    anchors = {re.sub(r"[^a-z0-9 -]", "", h.lower()).strip().replace(" ", "-")
+               for h in re.findall(r"^#+ (.+)$", README, re.M)}
+    inside = re.findall(r"\]\(#([^)]+)\)", README)
+    assert inside
+    assert [a for a in inside if a not in anchors] == []
+
+
+def test_the_walk_through_is_numbered_and_needs_no_terminal():
+    """A command in the walk-through would send a first-time reader to a terminal, so its blocks hold sentences to type
+    to the assistant and nothing else."""
+    body = section("## Get started")
+    assert [int(n) for n in re.findall(r"^### (\d+)\. ", body, re.M)] == [1, 2, 3, 4]
+    blocks = [b.strip() for b in re.findall(r"^ *```(?:text)?\n(.+?)^ *```", body, re.M | re.S)]
+    assert len(blocks) == 3
+    for block in blocks:
+        assert re.match(r"[A-Z]", block) and block.endswith((".", "?")), block
+    for command in ("winget", "brew install", "uv tool", "git clone", "pip install", "/plugin ", "lt doctor"):
+        assert command not in body, command
+
+
+def test_the_walk_through_downloads_this_release_and_no_branch():
+    zips = re.findall(r"\(https://github\.com/latentrace/toolkit/archive/([^)]+)\)", README)
+    assert zips == ["refs/tags/v%s.zip" % VERSION]
+    assert "v%s ZIP" % VERSION in desktop()
+
+
+def test_the_tree_is_one_the_upload_takes():
+    """Anthropic's pages on uploads (read 2026-11-24): one manifest, at the top of the archive or one folder down, no
+    top-level bin/, at most 5,000 files and 200 MB. GitHub's archive of a tag holds the tree under one folder."""
+    made = {".git", "__pycache__", ".pytest_cache", "work"}
+    files = [p for p in ROOT.rglob("*") if p.is_file() and not made & set(p.relative_to(ROOT).parts)]
+    manifests = [p for p in files if p.parts[-2:] == (".claude-plugin", "plugin.json")]
+    assert manifests == [ROOT / ".claude-plugin" / "plugin.json"]
+    assert not (ROOT / "bin").exists()
+    assert len(files) <= 5000
+    assert sum(p.stat().st_size for p in files) <= 200 * 1024 * 1024
+
+
+def test_the_course_comes_before_the_toolkit_and_is_said_to_be_someone_elses():
+    """The course has Claude install a program, which the injection gate refuses once the plugin is in."""
+    route = " ".join(desktop().split())
+    for words in ("Optional", "https://ccforeveryone.com/", "by Carl Vellotti", "before adding the toolkit",
+                  "installs a small program"):
+        assert words in route, words
+    assert route.index("ccforeveryone.com") < route.index("ZIP")
+
+
+def test_the_first_question_has_a_known_answer():
+    assert "Where can I look up a legal entity identifier?" in step(2) and "**CORP-03**" in step(2)
+    catalogue = (ROOT / "docs" / "sources" / "Data_Catalogue.md").read_text(encoding="utf-8")
+    assert re.search(r"^\| CORP-03 \| \[GLEIF\]", catalogue, re.M)
+
+
+def test_the_page_says_what_leaves_the_computer():
+    body = section("## What leaves your computer")
+    for words in ("sends nothing to Latent Trace", "opens no network connection", "driver", "does not control"):
+        assert words in body, words
+
+
+def test_the_page_says_what_the_plugin_runs_sends_and_fetches():
+    """Anthropic's directory reads the README for everything a plugin runs, sends or fetches."""
+    bullet = "- **Plugins and skills.** "
+    line = next(x for x in section("## What leaves your computer").splitlines() if x.startswith(bullet))
+    sentences = re.split(r"(?<=\.) ", line[len(bullet):])
+    runs = [s for s in sentences if s.startswith("Claude Code runs ")]
+    assert runs and all(h in runs[0] for h in ("three local hooks", "session notice", "injection gate",
+                                                "commit-claim guard", "Python", "open no connection"))
+    assert "The skills and documents send nothing on their own." in sentences
+    client = sentences[sentences.index("The skills and documents send nothing on their own.") + 1]
+    assert client.startswith("Your AI client sends your questions") and "does not control" in client
+
+
+def test_the_licences_name_the_mark_as_held_apart():
+    licences = section("## Licences")
+    assert "`.claude-plugin/icon.png`" in licences and "all rights reserved" in licences
+    assert "LICENSES/LicenseRef-LatentTrace-Mark.txt" in licences
+
+
+def test_the_acknowledgements_credit_each_project_by_name_and_link():
+    """A credit cut to clear a lint is a credit lost, so each one is held here: the project's
+    name as its link where a public page exists, and the people or organizations behind it in the same line."""
+    lines = [x for x in section("## Acknowledgements").splitlines() if x.startswith("- ")]
+    assert len(lines) == len(CREDITS)
+    for name, url, behind in CREDITS:
+        mark = "[%s](%s)" % (name, url) if url else name
+        line = next((x for x in lines if mark in x), None)
+        assert line, name
+        for words in behind:
+            assert words in line, words
+
+
+def test_the_position_on_sources_and_accuracy_is_stated():
+    text = plain()
+    for words in ("free, open source and built on open records", "charge or need a key; the catalogue says which",
+                  "no claim about the accuracy", "Check the underlying sources before relying on any finding"):
+        assert words in text, words
+
+
+def test_the_licences_no_warranty_terms_are_stated():
+    text = plain()
+    assert "Apache-2.0 sections 7 and 8" in text and "CC BY 4.0 section 5" in text
+
+
+def test_the_case_and_its_names_are_said_to_be_invented_here_and_on_the_case_page():
+    assert "people, organizations and events in the case are invented" in step(3)
+    assert "Every name, number and event is invented." in (ROOT / "demo" / "CASE.md").read_text(encoding="utf-8")
+
+
+def test_the_word_targets_hold():
+    """1,250 words for what a first-time reader reads, and 1,100 for the rest but the Security section, which the
+    security review added and holds to its own length in tests/test_security_docs.py, and the Acknowledgements, which
+    hold to 350 of their own so a credit never costs another section its words. The first two caps
+    were 950 and 1,000 until the maintainer's rewrite of 2026-12-03, which ran to 1,220 and 1,085; they were raised to
+    hold that length from 2026-12-04."""
+    assert len(README.split("\n## What leaves your computer\n")[0].split()) <= 1250
+    assert sum(len(section(h).split()) for h in ORDER[2:] if h not in ("## Security", "## Acknowledgements")) <= 1100
+    assert len(section("## Acknowledgements").split()) <= 350
+
+
+def test_the_technical_part_names_each_route():
+    body = section("## For technical readers").split("### Project tree")[0]
+    assert re.findall(r"^### (.+)$", body, re.M) == ["Plugins", "Command-line tools (CLI)", "Catalogue server (MCP)",
+                                                     "Clone the repository"]
+
+
+def test_the_install_lines_are_the_decided_ones():
+    for line in ("/plugin marketplace add latentrace/toolkit", "/plugin install latentrace@latentrace",
+                 "winget install astral-sh.uv", "brew install uv", "uv tool install --python 3.13 ",
+                 "lt doctor --profile solo", "git clone https://github.com/latentrace/toolkit",
+                 "python3 tools/lt.py doctor --profile solo", "python3 orient.py",
+                 'python3 -m pytest -q -m "not live_graph"', "py -3.13"):
+        assert line in README, line
+
+
+def test_the_wheel_address_is_this_version():
+    addresses = re.findall(r"releases/download/v([\d.]+)/latentrace_toolkit-([\d.]+)-py3-none-any\.whl", README)
+    assert addresses and set(addresses) == {(VERSION, VERSION)}
+
+
+def test_each_relative_link_sits_in_the_published_set_and_exists():
+    """The site publishes the README and docs/ alone, so a relative link anywhere else would die there."""
+    links = [t for t in re.findall(r"\]\(([^)#\s]+)", README) if not t.startswith(("http://", "https://", "mailto:"))]
+    assert links
+    assert [t for t in links if not t.startswith("docs/")] == []
+    assert [t for t in links if not (ROOT / t).exists()] == []
+
+
+def test_each_file_view_link_names_a_real_file():
+    targets = re.findall(r"\]\(%s([^)#\s]+)" % re.escape(BLOB), README)
+    assert targets
+    assert [t for t in targets if not (ROOT / t).exists()] == []
+
+
+def test_the_project_tree_names_what_exists():
+    block = README.split("### Project tree")[1].split("```")[1]
+    names = [line.split()[0] for line in block.splitlines() if line.strip()]
+    assert names
+    top = None
+    for name in names:
+        if name.startswith("./"):
+            continue
+        indented = next(l for l in block.splitlines() if l.strip().startswith(name)).startswith(" ")
+        path = (top / name) if indented and top else ROOT / name
+        assert path.exists(), name
+        if not indented:
+            top = ROOT / name
+
+
+def test_agents_names_only_documents_in_this_tree():
+    """A directory or a dated path in AGENTS.md is one a job creates, and a plain file must exist already."""
+    named = re.findall(r"`(docs/[^`\s<]+\.md)`", (ROOT / "AGENTS.md").read_text(encoding="utf-8"))
+    assert named
+    assert [n for n in named if not (ROOT / n).exists()] == []
+
+
+def test_the_clone_route_installs_before_it_reads_the_graph():
+    """orient.py runs state.py, which needs pandas, so on a clean machine the install comes first."""
+    assert README.index("python3 -m pip install -r requirements-test.txt") < README.index("python3 orient.py")
+
+
+def test_the_scale_down_note_is_there():
+    assert "One person working alone, with no approval key" in plain()

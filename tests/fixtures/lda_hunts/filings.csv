@@ -1,0 +1,26 @@
+filing_uuid,filing_type,filing_type_display,filing_year,filing_period,dt_posted,income,expenses,termination_date,registrant_id,house_registrant_id,registrant_name,client_id,client_name,client_state,client_country,client_ppb_country,client_general_description,n_activities,issue_codes,lobbyists,covered_positions,government_entities,foreign_entities,affiliated_organizations,filing_document_url
+F-A01,Q1,Q1,2025,first_quarter,2025-04-20,18000,,,1001,,ALPHA STRATEGIES LLC,2000,CA1 CORP,,US,,,1,,,,,,,https://lda.senate.gov/filings/public/filing/F-A01/print/
+F-A02,Q1,Q1,2025,first_quarter,2025-04-20,19000,,,1001,,ALPHA STRATEGIES LLC,2001,CA2 INC,,US,,,1,,,,,,,https://lda.senate.gov/filings/public/filing/F-A02/print/
+F-A03,Q1,Q1,2025,first_quarter,2025-04-20,20000,,,1001,,ALPHA STRATEGIES LLC,2002,CA3 LLC,,US,,,1,,,,,,,https://lda.senate.gov/filings/public/filing/F-A03/print/
+F-A04,Q1,Q1,2025,first_quarter,2025-04-20,20000,,,1001,,ALPHA STRATEGIES LLC,2003,CA4 CO,,US,,,1,,,,,,ALPHA PARENT INC,https://lda.senate.gov/filings/public/filing/F-A04/print/
+F-A05,Q1,Q1,2025,first_quarter,2025-04-20,21000,,,1001,,ALPHA STRATEGIES LLC,2004,CA5 GROUP,,US,,,1,,,,,,,https://lda.senate.gov/filings/public/filing/F-A05/print/
+F-A06,Q1,Q1,2025,first_quarter,2025-04-20,22000,,,1001,,ALPHA STRATEGIES LLC,2000,CA1 CORP,,US,,,1,,,,,,,https://lda.senate.gov/filings/public/filing/F-A06/print/
+F-A07,Q1,Q1,2025,first_quarter,2025-04-20,20500,,,1001,,ALPHA STRATEGIES LLC,2001,CA2 INC,,US,,,1,,,,,"ZETA STATE HOLDING CO., LTD",,https://lda.senate.gov/filings/public/filing/F-A07/print/
+F-A08,Q1,Q1,2025,first_quarter,2025-04-20,19500,,,1001,,ALPHA STRATEGIES LLC,2002,CA3 LLC,,US,,,1,,,,,,,https://lda.senate.gov/filings/public/filing/F-A08/print/
+F-A09,Q1,Q1,2025,first_quarter,2025-04-20,20000,,,1001,,ALPHA STRATEGIES LLC,2003,CA4 CO,,US,,,1,,,,,,,https://lda.senate.gov/filings/public/filing/F-A09/print/
+F-A10,Q1,Q1,2025,first_quarter,2025-04-20,21000,,,1001,,ALPHA STRATEGIES LLC,2004,CA5 GROUP,,US,,,1,,,,,,,https://lda.senate.gov/filings/public/filing/F-A10/print/
+F-A11,Q1,Q1,2025,first_quarter,2025-04-20,300000,,,1001,,ALPHA STRATEGIES LLC,2000,CA1 CORP,,US,,,1,,,,,,,https://lda.senate.gov/filings/public/filing/F-A11/print/
+F-A12,Q1,Q1,2025,first_quarter,2025-04-20,1000,,,1001,,ALPHA STRATEGIES LLC,2001,CA2 INC,,US,,,1,,,,,,,https://lda.senate.gov/filings/public/filing/F-A12/print/
+F-A13,Q2,Q2,2025,second_quarter,2025-04-20,20000,,,1001,,ALPHA STRATEGIES LLC,2002,CA3 LLC,,US,,,1,,,,,,,https://lda.senate.gov/filings/public/filing/F-A13/print/
+F-A14,Q2A,Q2A,2025,second_quarter,2025-04-20,25000,,,1001,,ALPHA STRATEGIES LLC,2002,CA3 LLC,,US,,,1,,,,,,,https://lda.senate.gov/filings/public/filing/F-A14/print/
+F-B01,Q1,Q1,2025,first_quarter,2025-04-20,50000,,,1002,,BETA GROUP,3000,CB1 PLC,,US,,,1,,,,,OMEGA HOLDINGS SA,,https://lda.senate.gov/filings/public/filing/F-B01/print/
+F-B02,Q1,Q1,2025,first_quarter,2025-04-20,52000,,,1002,,BETA GROUP,3001,CB2 AG,,US,,,1,,,,,,,https://lda.senate.gov/filings/public/filing/F-B02/print/
+F-B03,Q1,Q1,2025,first_quarter,2025-04-20,48000,,,1002,,BETA GROUP,3002,CB3 SA,,US,,,1,,,,,OMEGA HOLDINGS SA,,https://lda.senate.gov/filings/public/filing/F-B03/print/
+F-B04,Q1,Q1,2025,first_quarter,2025-04-20,51000,,,1002,,BETA GROUP,3000,CB1 PLC,,US,,,1,,,,,,,https://lda.senate.gov/filings/public/filing/F-B04/print/
+F-B05,Q1,Q1,2025,first_quarter,2025-04-20,49000,,,1002,,BETA GROUP,3001,CB2 AG,,US,,,1,,,,,OMEGA HOLDINGS SA,,https://lda.senate.gov/filings/public/filing/F-B05/print/
+F-B06,Q1,Q1,2025,first_quarter,2025-04-20,90000,,,1002,,BETA GROUP,3002,CB3 SA,,US,,,1,,,,,,,https://lda.senate.gov/filings/public/filing/F-B06/print/
+F-G01,Q1,Q1,2025,first_quarter,2025-04-20,400000,,,1003,,GAMMA LOBBY,4001,GAMMA HOLDINGS,,US,,,1,,,,,,,https://lda.senate.gov/filings/public/filing/F-G01/print/
+F-D01,Q1,Q1,2025,first_quarter,2025-04-20,5000,,,1004,,DELTA PARTNERS,4002,DELTA SINGLE INC,,US,,,1,,,,,,,https://lda.senate.gov/filings/public/filing/F-D01/print/
+F-E01,Q1,Q1,2025,first_quarter,2025-04-20,8000,,,1005,,EPSILON,4003,EPSILON ONCE LLC,,US,,,1,,,,,,,https://lda.senate.gov/filings/public/filing/F-E01/print/
+F-T01,Q1,Q1,2025,first_quarter,2025-04-20,150000,,,1006,,THETA ADVISORS,4004,THETA CORP,,US,,,1,,,,,,,https://lda.senate.gov/filings/public/filing/F-T01/print/
+F-T02,Q2,Q2,2025,second_quarter,2025-04-20,150000,,,1006,,THETA ADVISORS,4004,THETA CORP,,US,,,1,,,,,,,https://lda.senate.gov/filings/public/filing/F-T02/print/

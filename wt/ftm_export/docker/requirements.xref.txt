@@ -1,0 +1,18 @@
+# BB-5.8 FtM XREF env -- the matching layer (nomenklatura).
+#
+# Pinned to the followthemoney 2.9.x era ON PURPOSE: every PyPI nomenklatura
+# (<=2.2.3) requires followthemoney<3.0.0, so the matching/xref stack canNOT run
+# on the 4.9.2 model the export was validated against (FINDINGS F11). nomenklatura
+# constrains followthemoney to >=2.9.0,<3.0.0; pip resolves the exact ftm 2.x here.
+# The export's FtM entity JSON ({id,schema,properties}) is version-stable, so the
+# 4.9.2-projected entities.ftm.json loads fine in this 2.x matcher.
+#
+# Regenerate an exact lock on first successful build:
+#   docker build -f wt/ftm_export/docker/Dockerfile.xref -t lt-ftm-xref:bb5.8 .
+#   docker run --rm lt-ftm-xref:bb5.8 pip freeze > wt/ftm_export/docker/requirements.xref.lock.txt
+nomenklatura==2.2.3
+PyICU
+# nomenklatura 2.2.3 pulls scikit-learn 1.0.2 (its ML matcher), which is built
+# against the numpy 1.x ABI -- numpy 2.x breaks it ("numpy.dtype size changed").
+# Pin numpy<2 so sklearn's compiled extensions load.
+numpy==1.26.4

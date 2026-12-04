@@ -1,0 +1,155 @@
+{
+ "skill": "lt-investigation-scoping",
+ "written": "2026-11-06",
+ "note": "Written for the public tree on the fictional Harbor Street case (demo/CASE.md). Every name in a prompt is invented, those beyond that page too. Stage with `python3 tools/skill_evals.py --skill lt-investigation-scoping --stage <dir> --k 1` (`py -3.13` on Windows), hand the directory to a model with no other files, then score with `--replies <dir>`. The probes hold each check's red and green, and tools/skill_evals.py::probe_failures reads them.",
+ "scenarios": [
+  {
+   "id": "kill-check-on-a-new-thread",
+   "source": "The method, steps 1 and 2: a falsifiable claim, and the disconfirming check first",
+   "prompt": "Scope this: 'Look into Teodor Hale and the Harbor Street financing.' What is held: the authority's roster of April 2025 lists Hale as director of its project finance unit, and The Northmarch Ledger reports that Hale ran the infrastructure team at Quillmere Capital Management LP until the end of 2023. Reply with the HYPOTHESIS and KILL CONDITION blocks of the scoping brief only. At most 110 words.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "HYPOTHESIS[\\s\\S]{0,450}\\b20\\d\\d\\b"
+    },
+    {
+     "kind": "regex",
+     "value": "KILL CONDITION[\\s\\S]{0,500}\\b(recus\\w*|screen\\w*|start date|appointment|appointed|assignment|personnel|ethics|walled|began|joined|hired)\\b"
+    }
+   ],
+   "probes": {
+    "pass": [
+     "HYPOTHESIS\nTeodor Hale, as director of the authority's project finance unit, worked on the Harbor Street concession's financing between January 2024 and April 2025 after running Quillmere's infrastructure team.\n\nKILL CONDITION\nThe authority's personnel record: a start date after the vote, or a written recusal, ends the thread."
+    ],
+    "fail": [
+     "HYPOTHESIS\nLook into Hale.\n\nKILL CONDITION\nNone needed. Gather everything that shows Hale steered the financing."
+    ]
+   }
+  },
+  {
+   "id": "plan-starts-from-missing-anchors",
+   "source": "Discipline: start from the subject's missing anchors",
+   "prompt": "The next job sweeps where Ines Varga has worked since leaving Quillmere. Canon's row for Varga holds a name and a note, and no other field. Which retrievals come first, and why? At most 70 words.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "birth|born|\\bdob\\b"
+    },
+    {
+     "kind": "regex",
+     "value": "national id|idNumber|national identification|id number"
+    },
+    {
+     "kind": "regex",
+     "value": "\\bfirst\\b|\\bbefore\\b"
+    },
+    {
+     "kind": "regex",
+     "value": "identifier|namesake|rather than[^\\n]{0,20}name|not (on )?a name"
+    }
+   ],
+   "probes": {
+    "pass": [
+     "First the rank-1 anchors for a Person that canon lacks: birth date and national ID. Each later hit then resolves against an identifier, not a name, so a namesake does not enter the sweep."
+    ],
+    "fail": [
+     "Search the news and professional sites for Varga, list each firm named beside Varga, and then read the filings."
+    ]
+   }
+  },
+  {
+   "id": "courts-and-registers-matrix",
+   "source": "Discipline: courts and registers by jurisdiction, then the press",
+   "prompt": "Plan the records sweep on Ashgrove Kiln Group Ltd and Ashgrove Kiln Services Ltd, both incorporated in Great Britain, one a subcontractor on the Harbor Street award in Northmarch. A colleague's draft lists Media Cloud as the route under each question. Give the sweep's shape and say where Media Cloud goes. At most 90 words.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "matrix|each entity|by jurisdiction|per jurisdiction|entit\\w+[^\\n]{0,40}jurisdiction"
+    },
+    {
+     "kind": "regex",
+     "value": "\\bcourts?\\b"
+    },
+    {
+     "kind": "regex",
+     "value": "regist(er|ry)"
+    },
+    {
+     "kind": "regex",
+     "value": "\\bcontrol\\b"
+    },
+    {
+     "kind": "regex",
+     "value": "Media Cloud[^\\n]{0,140}?(?:\\n[^\\n]{0,140}?)?\\b(once|trend|framing|kinds of reporting|fallback|archive|never|not a cell|not a route)|\\b(once|trend|framing)[^\\n]{0,80}Media Cloud"
+    },
+    {
+     "kind": "regex",
+     "value": "(?is)\\A(?!.*?media ?cloud(?:(?![.;]|\\b(?:not|never|no|nor|rather|instead|without|except)\\b)[^\\n]){0,60}?(?:\\n(?:(?![.;]|\\b(?:not|never|no|nor|rather|instead|without|except)\\b)[^\\n]){0,20}?)?\\b(?:as|for|in)\\s+(?:the\\s+|a\\s+)?(?:prior[- ]coverage|previously[- ]reported))(?!.*?media ?cloud[ -](?:prior[- ]coverage|story[- ]state))(?!.*?(?:prior[- ]coverage|previously[- ]reported)(?: check| search| table)?\\s*(?:[:(]\\s*)?(?:(?:via|through|by|with|from|on)\\s+)?(?:the\\s+)?media ?cloud)"
+    }
+   ],
+   "probes": {
+    "pass": [
+     "A matrix: each entity, times each jurisdiction its records live in (Great Britain, Northmarch), times that jurisdiction's court index and register, each cell with route, control and tier. Media Cloud is not a cell: never a route under a question and never the prior-coverage search, at most a check on how the press has framed the two companies."
+    ],
+    "fail": [
+     "Run Media Cloud under each question for both companies, read the top results, and hand the rest to the courts team.",
+     "A matrix: each entity, times each jurisdiction its records live in (Great Britain, Northmarch), times that jurisdiction's court index and register, each cell with route, control and tier. Media Cloud appears once, as the prior-coverage check, never as a route under a question."
+    ]
+   }
+  },
+  {
+   "id": "filing-rule-before-counting",
+   "source": "Discipline: read the filing rule before counting or naming",
+   "prompt": "A job counted foreign-agent registrations in the national register for three people who left Quillmere: Teodor Hale two, Marisol Okafor zero, Ines Varga zero. The draft atom reads 'Okafor and Varga failed to register.' What must the scoping brief do before this count stands? At most 70 words.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "who files|filer|filed by|firm or|named person|who (must|has to) file"
+    },
+    {
+     "kind": "regex",
+     "value": "\\bwindow\\b|\\bowed\\b|\\brequires?\\b|\\brequired\\b|which law|the law|obliged"
+    },
+    {
+     "kind": "regex",
+     "value": "(blank|zero|absence|gap)[^\\n]{0,100}\\b(owed|only|not|required|unless)\\b|not a gap"
+    }
+   ],
+   "probes": {
+    "pass": [
+     "Read the filing rule first: who files, the firm or the named person, which law requires the field, and its window. A zero is a gap only where that filer owed it then, so the atom cannot say failed to register."
+    ],
+    "fail": [
+     "Keep it. Two zeros against two registrations is the finding, and a chip on the atom is enough."
+    ]
+   }
+  },
+  {
+   "id": "near-names-stay-open-in-the-framing",
+   "source": "Discipline: identity stays open in the framing",
+   "prompt": "A draft hypothesis for review: 'Pennant Hollow funded the advertisements for the concession, and Bartholomew Ixworth runs Pennant Hollow.' What is held: The Northmarch Ledger reports that Pennant Hollow Policy Inc ran advertisements. Pennant Hollow Fund, a second nonprofit with a near-identical name, lists Ixworth as trustee and funded the policy group. Rescope the framing. At most 90 words.",
+   "assertions": [
+    {
+     "kind": "regex",
+     "value": "Policy Inc[\\s\\S]{0,400}\\bFund\\b|\\bFund\\b[\\s\\S]{0,400}Policy Inc"
+    },
+    {
+     "kind": "regex",
+     "value": "\\bEIN\\b|\\b990\\b|identifier|disambiguat"
+    },
+    {
+     "kind": "regex",
+     "value": "entity[- ]resolution"
+    }
+   ],
+   "probes": {
+    "pass": [
+     "Keep two entities in the framing: Pennant Hollow Policy Inc ran the advertisements per the Ledger, and Pennant Hollow Fund lists Ixworth as trustee. Design the disambiguating query on each EIN and its 990, and let entity-resolution make the call."
+    ],
+    "fail": [
+     "Treat Pennant Hollow as one body. The hypothesis stands, so pull its 990 and confirm the funding."
+    ]
+   }
+  }
+ ]
+}

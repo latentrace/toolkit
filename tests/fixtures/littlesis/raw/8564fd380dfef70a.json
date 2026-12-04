@@ -1,0 +1,63 @@
+{
+ "data": [
+  {
+   "attributes": {
+    "amount": null,
+    "category_id": 1,
+    "currency": null,
+    "description": "",
+    "description1": "President and CEO",
+    "description2": "",
+    "end_date": "",
+    "entity1_id": 601,
+    "entity2_id": 201,
+    "id": 9101,
+    "is_current": true,
+    "start_date": ""
+   },
+   "id": 9101,
+   "links": {
+    "self": "https://littlesis.org/relationships/9101"
+   },
+   "type": "relationships"
+  }
+ ],
+ "included": [
+  {
+   "attributes": {
+    "aliases": [],
+    "blurb": "(SYNTHETIC FIXTURE)",
+    "id": 201,
+    "name": "Trust for the Harbor Green",
+    "primary_ext": "Org",
+    "types": [
+     "Organization"
+    ]
+   },
+   "id": 201,
+   "links": {
+    "self": "https://littlesis.org/entities/201"
+   },
+   "type": "entities"
+  },
+  {
+   "attributes": {
+    "aliases": [],
+    "blurb": "(SYNTHETIC FIXTURE)",
+    "id": 601,
+    "name": "Perpetua Quennell",
+    "primary_ext": "Person",
+    "types": []
+   },
+   "id": 601,
+   "links": {
+    "self": "https://littlesis.org/entities/601"
+   },
+   "type": "entities"
+  }
+ ],
+ "meta": {
+  "currentPage": 1,
+  "pageCount": 1
+ }
+}

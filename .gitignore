@@ -1,0 +1,21 @@
+# What a clone of this toolkit never commits.
+
+# Secrets. A key stays out of the repository, whatever else changes.
+.env
+.env.*
+
+# Scratch and your own graph. Both are anchored to the root, which is what keeps demo/data/ tracked: an unanchored
+# data/ would ignore the demo graph as well, and a build that honours this file would ship without it.
+# Your canonical tables stay out until you decide otherwise; to track them, delete the /data/ line.
+/work/
+/data/
+
+# Bytecode, test caches and build output.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+/venv/
+/build/
+/dist/
+*.egg-info/

@@ -1,0 +1,35 @@
+id,name,group,block,catalogue_rows,hunt_kind,hunt_ref,notes
+the-revolver,The revolver,join,core,INFL-03;OFFL-02;OFFL-01,module,wt/sources/lda/lda_hunts.py,"revolving_door, the LDA self-match leg only; catalogue rows from an earlier job's section 5; the entry's prose names none"
+asset-held-while-deciding,Asset held while deciding,join,core,OFFL-01;OFFL-03;GOVM-01,screen,asset-held-while-deciding,catalogue rows from an earlier job's section 5; the entry's prose names none
+alumni-placement,"Alumni placement, both directions",join,core,OFFL-02;OFFL-08;CORP-02,hand,,catalogue rows from an earlier job's section 5; the entry's prose names none
+capital-toward-a-decision,Capital toward a decision,join,core,INFL-02;INFL-03;INFL-01;GOVM-01,hand,,catalogue rows from an earlier job's section 5; the entry's prose names none; the interval is its measuring instrument
+the-undisclosed-version,The undisclosed version,join,core,INFL-01;INFL-03;CORP-02;OFFL-01,hand,,catalogue rows from an earlier job's section 5; the entry's prose names none
+the-red-flag-disclosure,The red-flag disclosure,join,muck-2026-10-03,INFL-03,hand,,
+the-foreign-front,Foreign influence through a domestic front,join,muck-2026-10-03,INFL-01;INFL-03,module,wt/sources/lda/lda_hunts.py,"foreign_principals; the entry also names the owner's own register, group XBRD, with no one row"
+the-peer-relative-anomaly,The peer-relative anomaly,filing-set,muck-2026-10-03,GOVM-01;INFL-02;INFL-03,module,wt/sources/lda/lda_hunts.py,peer_anomalies
+the-one-shot-whale,The one-shot whale,filing-set,muck-2026-10-03,GOVM-01;INFL-02;INFL-03,module,wt/sources/lda/lda_hunts.py,one_shot_whales
+say-against-pay,Say against pay,join,muck-2026-10-03,INFL-02;INFL-03;OFFL-10;GOVM-12,hand,,GOVM-12 for the widened form (the government's account against its own books)
+concentration-on-one-body,Concentration on one body,filing-set,muck-2026-10-03,GOVM-01;INFL-03,hand,,
+boilerplate-and-the-filing-mill,Boilerplate and the filing mill,filing-set,muck-2026-10-03,INFL-01;INFL-03,module,wt/sources/lda/lda_hunts.py,boilerplate
+the-slip,The slip,filing-set,muck-2026-10-03,INFL-01;INFL-03,module,wt/sources/lda/lda_hunts.py,slips
+the-parked-title,The parked title,instrument,impact-2026-10-03,ASSET-09;LEGIS-05,hand,,
+the-side-conveyance,The side conveyance,instrument,impact-2026-10-03,ASSET-09;LEGIS-05,hand,,
+the-other-sides-form,The other side's form,join,impact-2026-10-03,CORP-01;GOVM-12;INFL-03;INFL-04,hand,,
+one-name-many-persons,"One name, many persons",structure,impact-2026-10-03,CORP-03;CORP-05;CORP-14;INFL-04;LEGIS-05,hand,,
+the-dark-layer,The dark layer,structure,impact-2026-10-03,CORP-03;GOVM-01;GOVM-12;INFL-04,hand,,
+two-registers-two-stories,"Two registers, two stories",join,impact-2026-10-03,CORP-01;CORP-03;CORP-05;INFL-04,hand,,
+the-window-and-the-room,The window and the room,structure,impact-2026-10-03,INFL-04;NET-01,hand,,
+recapitalization-on-the-eve,The recapitalization on the eve,timing,impact-2026-10-03,XBRD-02;XBRD-04;XBRD-06;XBRD-07,hand,,the-interval measures it once the gazette dates are in canon as dated edges
+the-facilitator-as-the-subject,The facilitator as the subject,structure,impact-2026-10-03,ASSET-09;CORP-08;CORP-09;CORP-10;CORP-11;CORP-12;CORP-13;CORP-14;CORP-15;LEGAL-01;LEGAL-04;LEGAL-19;LEGAL-20;LEGAL-21;LEGAL-22;LEGAL-23;LEGAL-24;XBRD-07,hand,,
+the-no-charge-agreement,The no-charge agreement,instrument,impact-2026-10-03,CORP-05;INFL-11,hand,,
+the-stacked-gift,The stacked gift,join,impact-2026-10-03,CORP-05;INFL-02;INFL-07;INFL-08;INFL-11;LEGIS-05,hand,,the entry says it runs as code; none is built
+the-interval,The interval,timing,measure-2026-10-04,CORP-05;INFL-02;INFL-11;XBRD-06,screen,the-interval,over canon's dated facts
+the-burst,The burst,timing,measure-2026-10-04,CORP-05;GOVM-12;INFL-01;INFL-03;XBRD-06,screen,the-burst,over canon's dated facts
+the-dollar-exact-step,The dollar-exact step,join,measure-2026-10-04,GOVM-01;GOVM-12;INFL-02;INFL-11,hand,,the entry says it runs as code; none is built
+the-account-that-outgrows-its-appropriation,The account that outgrows its appropriation,filing-set,measure-2026-10-04,GOVM-01;GOVM-12,module,wt/sources/omb/sf133_ratio.py,
+the-busy-zero,The busy zero,filing-set,measure-2026-10-04,CORP-05;GOVM-01;INFL-04;NET-01,hand,,
+the-pivot,The pivot,timing,measure-2026-10-04,CORP-05;NET-01,hand,,
+two-totals-two-measures,"Two totals, two measures",join,measure-2026-10-04,GOVM-12,hand,,GOVM-12 for the SF133 line the entry names
+the-common-hand,The common hand,structure,measure-2026-10-04,ASSET-09;CORP-05;INFL-04;LEGAL-01;XBRD-06,hand,,
+the-revival,The revival,timing,measure-2026-10-04,CORP-05;INFL-04;NET-01,hand,,
+the-next-edition,The next edition,filing-set,ire-2026-11-03,OFFL-01;INFL-03;INFL-01;CORP-01,hand,,first hunt planned in by hand until that job lands a module

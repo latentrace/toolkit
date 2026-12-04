@@ -1,0 +1,24 @@
+# The maintainers review everything (GOVERNANCE.md). The team is created with the organization;
+# the first maintainer is its first member.
+*       @latentrace/maintainers
+
+# Named again below: the paths where one merged change runs on every user's machine or decides what ships. The
+# catch-all above already covers them; these lines keep them covered if it is ever narrowed, and the main branch's
+# ruleset requires a code owner's review (tests/test_workflows.py holds the list).
+#
+# The workflows, the release helper, the hashed locks and Dependabot's file: what builds and attests a release.
+/.github/                       @latentrace/maintainers
+# What runs at each session start, each shell command and each stop, and the manifests that install it.
+/hooks/                         @latentrace/maintainers
+/.claude-plugin/                @latentrace/maintainers
+/.claude/                       @latentrace/maintainers
+# The guard and the security appliers, for a clone that loads the project's settings.
+/tools/hooks/                   @latentrace/maintainers
+/tools/security/                @latentrace/maintainers
+# The source catalogue: a changed address here is served to every user and every MCP client.
+/docs/sources/                  @latentrace/maintainers
+# What the wheel declares and pins, and this file.
+/pyproject.toml                 @latentrace/maintainers
+/requirements-test.txt          @latentrace/maintainers
+/requirements-render.txt        @latentrace/maintainers
+/CODEOWNERS                     @latentrace/maintainers

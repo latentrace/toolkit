@@ -1,0 +1,7 @@
+key,text
+baseline_reads,"axes.csv in this run folder, then the unit and its two neighbors"
+definition,"A named product, supplement, drug or company the speaker talks about"
+near_miss,"The word function used as an ordinary noun is not the company Function Tonics"
+out_of_scope_value,"An empty labels list, with read true"
+costlier_error,"A miss, because a count of how often a product comes up is a floor only if misses are rare"
+negatives_sample,"Eight unlabeled units per counted label, read by a person"

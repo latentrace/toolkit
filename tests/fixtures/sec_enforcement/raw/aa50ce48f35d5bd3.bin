@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0" xml:base="https://www.sec.gov/">
+  <channel>
+    <title>Litigation Releases</title>
+    <link>https://www.sec.gov/</link>
+    <description>Fixture feed</description>
+    <language>en</language>
+    <item>
+      <title>Skerrowmere Ferry Operations Inc</title>
+      <link>https://www.sec.gov/enforcement-litigation/litigation-releases/lr-90013</link>
+      <description>Skerrowmere Ferry Operations Inc</description>
+      <pubDate>Wed, 30 Sep 2026 13:10:00 -0400</pubDate>
+      <dc:creator>LR-90013</dc:creator>
+      <guid isPermaLink="false">fixture-LR-90013</guid>
+    </item>
+    <item>
+      <title>Teodor Hale</title>
+      <link>https://www.sec.gov/enforcement-litigation/litigation-releases/lr-90012</link>
+      <description>Teodor Hale</description>
+      <pubDate>Wed, 30 Sep 2026 12:40:00 -0400</pubDate>
+      <dc:creator>LR-90012</dc:creator>
+      <guid isPermaLink="false">fixture-LR-90012</guid>
+    </item>
+    <item>
+      <title>Lindqvist Marine Engineering LLC and Avery Lindqvist</title>
+      <link>https://www.sec.gov/enforcement-litigation/litigation-releases/lr-90011</link>
+      <description>Lindqvist Marine Engineering LLC and Avery Lindqvist</description>
+      <pubDate>Tue, 29 Sep 2026 17:45:00 -0400</pubDate>
+      <dc:creator>LR-90011</dc:creator>
+      <guid isPermaLink="false">fixture-LR-90011</guid>
+    </item>
+  </channel>
+</rss>

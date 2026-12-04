@@ -1,0 +1,55 @@
+{
+ "data": [
+  {
+   "attributes": {
+    "aliases": [],
+    "blurb": "(SYNTHETIC FIXTURE)",
+    "id": 101,
+    "name": "Pettibone Construction Group",
+    "primary_ext": "Org",
+    "types": [
+     "Business"
+    ]
+   },
+   "id": 101,
+   "links": {
+    "self": "https://littlesis.org/entities/101"
+   },
+   "type": "entities"
+  },
+  {
+   "attributes": {
+    "aliases": [],
+    "blurb": "(SYNTHETIC FIXTURE)",
+    "id": 103,
+    "name": "A. Jameson Pettibone",
+    "primary_ext": "Person",
+    "types": []
+   },
+   "id": 103,
+   "links": {
+    "self": "https://littlesis.org/entities/103"
+   },
+   "type": "entities"
+  },
+  {
+   "attributes": {
+    "aliases": [],
+    "blurb": "(SYNTHETIC FIXTURE)",
+    "id": 104,
+    "name": "Pettibone Construction Group California",
+    "primary_ext": "Org",
+    "types": []
+   },
+   "id": 104,
+   "links": {
+    "self": "https://littlesis.org/entities/104"
+   },
+   "type": "entities"
+  }
+ ],
+ "meta": {
+  "currentPage": 1,
+  "pageCount": 1
+ }
+}

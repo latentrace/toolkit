@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[Deck title, two to four words]</title>
+<meta name="description" content="[One sentence: what the deck shows and for whom.]">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23000'/%3E%3Ccircle cx='50' cy='50' r='28' fill='none' stroke='%23fff' stroke-width='9'/%3E%3C/svg%3E">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="deckmark" viewBox="0 0 100 100"><circle cx="50" cy="50" r="28" fill="none" stroke="currentColor" stroke-width="8"/></symbol></svg>
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="#1" aria-label="First slide">
+      <svg class="lt" aria-hidden="true"><use href="#deckmark"/></svg>
+      <b>[Organization]</b><span class="hide-narrow">/ [short deck name]</span>
+    </a>
+    <div class="bar-actions">
+      <button id="index-toggle" aria-pressed="false" aria-controls="index">Index <kbd>I</kbd></button>
+      <button id="read-toggle" aria-pressed="false" aria-label="Show all slides in reading order">Show all <kbd>R</kbd></button>
+      <button id="overview" aria-pressed="false" aria-label="Thumbnail overview">Overview <kbd>O</kbd></button>
+      <button id="notes-toggle" aria-pressed="false" aria-controls="notes">Notes <kbd>N</kbd></button>
+      <button id="fullscreen" aria-label="Toggle full screen">Full screen <kbd>F</kbd></button>
+    </div>
+  </header>
+
+    <main class="viewport" id="viewport">
+    <div class="stage" id="stage">
+
+      <!-- 01 · Title. Name, subtitle, presenter and audience; nothing else. -->
+      <section class="slide title" id="slide-1" data-label="01" data-section="Main" data-chapter="[Organization]" aria-label="Slide 1: [Organization]">
+        <svg class="mark" aria-hidden="true"><use href="#deckmark"/></svg>
+        <h1>[Organization]</h1>
+        <p class="sub">[What the work is, in four to six words]</p>
+        <p class="who">[Presenter] · with [audience, organisation]</p>
+        <aside class="notes">
+          <p>[Thirty seconds: what went to them, and what they will see. Then straight to the first record.]</p>
+        </aside>
+      </section>
+
+      <!-- 02 · A comparison that builds: first record, then the second beside it, then both consequential fields highlighted and the finding. -->
+      <section class="slide" id="slide-2" data-label="02" data-chapter="[Headline as a finding]" data-steps="2" aria-label="Slide 2: [Headline as a finding]">
+        <div class="eyebrow">[Topic] · [entity]</div>
+        <h2>[Headline, three to eight words, stated as the finding]</h2>
+        <div class="body">
+          <div class="docs">
+            <div class="doc">
+              <div class="src">[Custodian] · [document] · [page or date]</div>
+              <div class="row"><span class="l">[Field]</span><span class="r"><b>[Value as printed]</b></span></div>
+              <div class="row"><span class="l">[Field]</span><span class="r mono"><span class="hl" data-reveal="2">[The consequential value]</span></span></div>
+              <div class="recon">Transcribed from the held copy · Held · SHA-256 [prefix]… · <a href="#7">[ledger id]</a></div>
+            </div>
+            <div class="doc rv" data-reveal="1">
+              <div class="src">[Second custodian] · [document] · [date]</div>
+              <div class="row"><span class="l">[Field]</span><span class="r"><b>[Value as printed]</b></span></div>
+              <div class="row"><span class="l">[Field]</span><span class="r mono"><span class="hl" data-reveal="2">[The differing value]</span></span></div>
+              <div class="recon">Transcribed from the held copy · Held · SHA-256 [prefix]… · <a href="#7">[ledger id]</a></div>
+            </div>
+          </div>
+          <p class="x take rv" data-reveal="2"><b>[The finding in one sentence.]</b> [What the newsroom can do with it.]</p>
+        </div>
+        <aside class="notes">
+          <p>[The first record: who published it and what it prints.]</p>
+          <p>Click. [The second record, and why it matters beside the first.]</p>
+          <p>Click. [The finding, and the practical use. Detail and provenance live here, not on the slide.]</p>
+        </aside>
+      </section>
+
+      <!-- 03 · A search that changes in place: one fixed field, the query and result swap, then the record appears. -->
+      <section class="slide" id="slide-3" data-label="03" data-chapter="[Headline]" data-steps="2" aria-label="Slide 3: [Headline]">
+        <div class="eyebrow">[Collection searched] · [where it stops]</div>
+        <h2>[Headline, stated as the method's payoff]</h2>
+        <div class="body">
+          <div class="searchbox">
+            <span class="sl">Search</span>
+            <span class="q"><span class="swap"><span class="q0">[first query]</span><span class="q1"><span class="chg">[changed part]</span>[rest of query]</span></span></span>
+            <span class="sr"><span class="r0">[first result]</span><span class="r1"><b>[second result]</b></span></span>
+          </div>
+          <div class="cols3">
+            <div class="record rv" data-reveal="1">
+              <div class="src">[Register] · [number]</div>
+              <div class="nm">[ENTITY NAME AS REGISTERED]</div>
+              <div class="row"><span class="l">[Field]</span><span class="r">[Value]</span></div>
+              <div class="row"><span class="l">[Field]</span><span class="r">[Value]</span></div>
+              <div class="recon">[Where it was read] · <a href="#7">[ledger id]</a></div>
+            </div>
+            <div class="keys rv" data-reveal="2">
+              <div class="k">[What the record connects to]</div>
+              <div class="kr"><span class="t">[Type]</span><span>[Relationship, as the record labels it]</span></div>
+              <div class="kr"><span class="t">[Type]</span><span>[Relationship, as the record labels it]</span></div>
+            </div>
+          </div>
+          <p class="x take rv" data-reveal="2"><b>[The payoff in one sentence.]</b></p>
+        </div>
+        <aside class="notes">
+          <p>[The first query and what it returned.]</p>
+          <p>Click. [What changed in the query, and the record it produced.]</p>
+          <p>Click. [What the record connects to, labelled only as the record labels it.]</p>
+        </aside>
+      </section>
+
+      <!-- 04 · Closing: where this could go. Plain statements, no question marks. -->
+      <section class="slide" id="slide-4" data-label="04" data-chapter="Where this could go from here" aria-label="Slide 4: Where this could go from here">
+        <div class="eyebrow">For discussion</div>
+        <h2>Where this could go from here</h2>
+        <div class="body">
+          <ul class="qs plain">
+            <li><b>[Their need, first.]</b> [A live question, a hard source set, a stalled investigation; the offer to work alongside.]</li>
+            <li><b>[The methods carry over.]</b> [The methods by name, and that they apply beyond this story.]</li>
+            <li><b>[Glad to share.]</b> [What is on offer, including where each approach works and where it doesn't.]</li>
+          </ul>
+        </div>
+        <aside class="notes"><p>[Leave this up.]</p></aside>
+      </section>
+
+      <!-- A · Appendix divider. Short labels that fit on one line. -->
+      <section class="slide divider appx" id="slide-5" data-label="A" data-section="Appendix" data-chapter="Appendix" aria-label="Appendix">
+        <div class="eyebrow">For selective discussion</div>
+        <h2>Appendix</h2>
+        <ol>
+          <li><a href="#6"><span>A1</span>[Short label]</a></li>
+          <li><a href="#7"><span>A2</span>Source ledger</a></li>
+        </ol>
+        <aside class="notes"><p>The inventories, counts and limitations, for anything the desk wants to go into.</p></aside>
+      </section>
+
+      <!-- A1 · Appendix page: every appendix page opens with its so-what line. -->
+      <section class="slide appx" id="slide-6" data-label="A1" data-chapter="[Appendix page]" aria-label="Appendix 1: [Appendix page]">
+        <div class="eyebrow">Appendix 1</div>
+        <h2>[Appendix page title]</h2>
+        <p class="sowhat">[One line: what this page lets the reader do.]</p>
+        <div class="body">
+          <div class="ap2">
+            <div class="blk"><div class="k">[Heading]</div>[Two or three sentences.]</div>
+            <div class="blk"><div class="k">[Heading]</div>[Two or three sentences.]</div>
+          </div>
+        </div>
+        <div class="foot"><p>[One line of method or scope.]</p></div>
+        <aside class="notes"><p>[What this page is for.]</p></aside>
+      </section>
+
+      <!-- A2 · Source ledger. Every citation chip on the main slides links here. -->
+      <section class="slide appx" id="slide-7" data-label="A2" data-chapter="Source ledger" aria-label="Appendix 2: Source ledger">
+        <div class="eyebrow">Appendix 2</div>
+        <h2>Source ledger</h2>
+        <p class="sowhat">Every citation on the main slides resolves to one of these rows.</p>
+        <div class="body">
+          <table class="ap dense">
+            <tbody>
+              <tr><td>[ID]</td><td>[Record, custodian, date · label · Held · SHA-256 prefix]</td></tr>
+              <tr><td>[ID]</td><td>[Record, custodian, date · label]</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="foot"><p>Held files carry the first characters of their SHA-256.</p></div>
+        <aside class="notes"><p>The index into the annex ledgers.</p></aside>
+      </section>
+
+    </div>
+  </main>
+
+  <aside class="notes-panel" id="notes" aria-label="Speaker notes" aria-hidden="true">
+    <h3>Speaker notes <button id="close-notes" class="mono" style="float: right; background: none; border: 0; cursor: pointer; color: inherit;" aria-label="Close notes">×</button></h3>
+    <div id="notes-content"></div>
+  </aside>
+  <aside class="index-panel" id="index" aria-label="Slide index" aria-hidden="true">
+    <h3>Index <button id="close-index" class="mono" style="float: right; background: none; border: 0; cursor: pointer; color: inherit;" aria-label="Close index">×</button></h3>
+    <ul id="index-list"></ul>
+  </aside>
+
+  <footer class="bottombar">
+    <div class="chapter" id="chapter"></div>
+    <nav class="nav" aria-label="Slide navigation">
+      <button id="prev" aria-label="Previous">←</button>
+      <span id="count" aria-live="polite">01 / 07</span><span id="stepdots" aria-hidden="true"></span>
+      <button id="next" aria-label="Next">→</button>
+    </nav>
+    <div class="hint hide-narrow">click, space or arrows advance · <kbd>#n</kbd> opens slide n · appendix from slide A</div>
+  </footer>
+  <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+</div>
+<script src="deck.js"></script>
+</body>
+</html>

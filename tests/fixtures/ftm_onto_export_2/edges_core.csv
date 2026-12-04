@@ -1,0 +1,12 @@
+edge_id,source,target,relationship_canonical,original_verb,role,post,tier,Q,R,F,C,confidence_score,source_ids,startDate,endDate,status,extraction_method,lead_type,notes,sharesValue
+E99101,P99101,S99101,AUTHORED,authored,,,corroborated,,,,,,S99101,,,,manual,,,
+E99102,P99102,S99101,NAMED_IN,named_in,,,corroborated,,,,,,S99101,,,,manual,,,
+E99103,P99101,S99101,CONTRIBUTING_AUTHOR,contributing_author,lead author,,corroborated,,,,,,S99101,,,,manual,,,
+E99104,O99101,O99102,HAS_LIABILITY_WITH,has_liability_with,borrower,,corroborated,,,,,,S99101,,,,manual,,,
+E99105,O99103,P99103,REGISTERED_FARA_FOR,registered_fara_for,fara_agent,,corroborated,,,,,,S99101,,,,manual,,,
+E99106,O99104,O99105,SUBSIDIARY_OF,subsidiary_of,component,,corroborated,,,,,,S99101,,,,manual,,,
+E99107,O99101,O99106,DEFENDANT,defendant,,,corroborated,,,,,,S99101,,,,manual,,,
+E99108,P99102,O99106,PLAINTIFF,plaintiff,lead plaintiff,,corroborated,,,,,,S99101,,,,manual,,,
+E99109,O99106,P99101,PLAINTIFF,plaintiff,,,corroborated,,,,,,S99101,,,,manual,,,
+E99110,P99101,O99108,PARTICIPATED_IN,participated_in,,,corroborated,,,,,,S99101,,,,manual,,,
+E99111,P99102,O99107,RULED_ON,ruled_on,,,corroborated,,,,,,S99101,,,,manual,,,

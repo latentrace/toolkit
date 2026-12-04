@@ -1,0 +1,12 @@
+id,name,schema,subtype_legacy,classification,ownership_context,person_role,jurisdiction,nationality,incorporationDate,address,address_normalized,key_identifier,leiCode,taxNumber,registrationNumber,legalForm,status,tier,canonical_node_id,external_ids,notes,alias,topics,cikCode,uniqueEntityId,vatCode,cageCode,giiNumber,isin,isinCode,ticker,wikidataId,dunsCode,country,amountUsd
+P99101,Ada Author,Person,,,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,
+P99102,Ben Named,Person,,,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,
+P99103,Cal Principal,Person,foreign_principal,,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,
+O99101,Example Debtor LLC,Organization,,,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,
+O99102,Example Bank NA,Organization,bank,,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,
+O99103,Example Agent LLC,Organization,,,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,
+O99104,Example Sub LLC,Organization,,,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,
+O99105,Example Parent Inc,Organization,,,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,
+O99106,Doe v. Example Debtor LLC,Event,event_or_action,,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,
+O99107,In re Example Trust,Event,litigation,,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,
+O99108,Example Summit 2026,Event,event,,,,,,,,,,,,,,active,,,,[TAG 2026-11-29: src=invented; fixture],,,,,,,,,,,,,,

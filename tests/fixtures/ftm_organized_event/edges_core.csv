@@ -1,0 +1,7 @@
+edge_id,source,target,relationship_canonical,original_verb,role,post,tier,Q,R,F,C,confidence_score,source_ids,startDate,endDate,status,extraction_method,lead_type,notes,sharesValue
+E99301,O99301,O99302,ORGANIZED_EVENT,organiser,organiser,,corroborated,,,,,,S99301,2030-04-25,,,manual,,,
+E99302,P99301,O99302,ORGANIZED_EVENT,organiser,organiser,,corroborated,,,,,,S99301,,,,manual,,,
+E99303,O99303,O99302,ORGANIZED_EVENT,organiser,organiser,,tentative,,,,,,S99301,,,,manual,,,
+E99304,P99301,O99304,ORGANIZED_EVENT,organiser,organiser,,tentative,,,,,,S99301,,,,manual,,,
+E99305,P99301,O99305,ORGANIZED_EVENT,organiser,organiser,,tentative,,,,,,S99301,,,,manual,,,
+E99306,O99306,O99307,LICENSOR_OF,issued,,,corroborated,,,,,,S99301,2030-01-10,,active,manual,,,

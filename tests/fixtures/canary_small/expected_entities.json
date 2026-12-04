@@ -1,0 +1,3562 @@
+[
+ {
+  "id": "wt-O90031",
+  "properties": {
+   "name": [
+    "Lindqvist Household Investment Account"
+   ],
+   "proof": [
+    "wt-S90002"
+   ]
+  },
+  "schema": "BankAccount"
+ },
+ {
+  "id": "wt-O90033",
+  "properties": {
+   "name": [
+    "Lindqvist Household Managed Portfolio Account"
+   ],
+   "proof": [
+    "wt-S90002"
+   ]
+  },
+  "schema": "BankAccount"
+ },
+ {
+  "id": "wt-O90001",
+  "properties": {
+   "classification": [
+    "corporate_other"
+   ],
+   "jurisdiction": [
+    "US-DE"
+   ],
+   "legalForm": [
+    "LLC"
+   ],
+   "name": [
+    "Lindqvist Marine Engineering LLC"
+   ],
+   "proof": [
+    "wt-S90002"
+   ],
+   "status": [
+    "active"
+   ],
+   "taxNumber": [
+    "000000001"
+   ]
+  },
+  "schema": "Company"
+ },
+ {
+  "id": "wt-O90003",
+  "properties": {
+   "cageCode": [
+    "0DEM0"
+   ],
+   "cikCode": [
+    "9900001"
+   ],
+   "classification": [
+    "contractor"
+   ],
+   "irsCode": [
+    "000000002"
+   ],
+   "jurisdiction": [
+    "US-DE"
+   ],
+   "legalForm": [
+    "LLC"
+   ],
+   "leiCode": [
+    "DEMO00GRAPH000000127"
+   ],
+   "name": [
+    "Skerrowmere Terminals LLC"
+   ],
+   "proof": [
+    "wt-S90012"
+   ],
+   "status": [
+    "active"
+   ],
+   "uniqueEntityId": [
+    "DEMOUEI00001"
+   ]
+  },
+  "schema": "Company"
+ },
+ {
+  "id": "wt-O90004",
+  "properties": {
+   "classification": [
+    "contractor"
+   ],
+   "jurisdiction": [
+    "US-DE"
+   ],
+   "leiCode": [
+    "DEMO00GRAPH000000224"
+   ],
+   "name": [
+    "Skerrowmere Ferry Operations Inc"
+   ],
+   "proof": [
+    "wt-S90012"
+   ],
+   "status": [
+    "active"
+   ],
+   "uniqueEntityId": [
+    "DEMOUEI00002"
+   ]
+  },
+  "schema": "Company"
+ },
+ {
+  "id": "wt-O90101",
+  "properties": {
+   "classification": [
+    "pe_fund"
+   ],
+   "jurisdiction": [
+    "US-DE"
+   ],
+   "legalForm": [
+    "limited_partnership"
+   ],
+   "leiCode": [
+    "DEMO00GRAPH000010118"
+   ],
+   "name": [
+    "Quillmere Capital Partners II LP"
+   ],
+   "proof": [
+    "wt-S90012"
+   ],
+   "registrationNumber": [
+    "805-000000101"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Company"
+ },
+ {
+  "id": "wt-O90124",
+  "properties": {
+   "classification": [
+    "holding_co"
+   ],
+   "jurisdiction": [
+    "GB"
+   ],
+   "leiCode": [
+    "DEMO00GRAPH000012155"
+   ],
+   "name": [
+    "Ashgrove Kiln Group Ltd"
+   ],
+   "proof": [
+    "wt-S90015"
+   ],
+   "status": [
+    "active"
+   ],
+   "vatCode": [
+    "NL000000000B01"
+   ]
+  },
+  "schema": "Company"
+ },
+ {
+  "id": "wt-O90125",
+  "properties": {
+   "classification": [
+    "contractor"
+   ],
+   "jurisdiction": [
+    "GB"
+   ],
+   "leiCode": [
+    "DEMO00GRAPH000012252"
+   ],
+   "name": [
+    "Ashgrove Kiln Services Ltd"
+   ],
+   "proof": [
+    "wt-S90007"
+   ],
+   "status": [
+    "active"
+   ],
+   "uniqueEntityId": [
+    "DEMOUEI00003"
+   ]
+  },
+  "schema": "Company"
+ },
+ {
+  "id": "wt-O90138",
+  "properties": {
+   "cikCode": [
+    "9900102"
+   ],
+   "classification": [
+    "contractor"
+   ],
+   "jurisdiction": [
+    "US-DE"
+   ],
+   "name": [
+    "Harrow Mills Corp"
+   ],
+   "proof": [
+    "wt-S90009"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Company"
+ },
+ {
+  "id": "wt-O90139",
+  "properties": {
+   "cikCode": [
+    "9900102"
+   ],
+   "classification": [
+    "contractor"
+   ],
+   "jurisdiction": [
+    "US-DE"
+   ],
+   "name": [
+    "HARROW MILLS CORP /DE/"
+   ],
+   "proof": [
+    "wt-S90009"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Company"
+ },
+ {
+  "id": "wt-O90168",
+  "properties": {
+   "classification": [
+    "holding_co"
+   ],
+   "jurisdiction": [
+    "US-DE"
+   ],
+   "legalForm": [
+    "limited_partnership"
+   ],
+   "leiCode": [
+    "DEMO00GRAPH000013416"
+   ],
+   "name": [
+    "Quillmere GP LP"
+   ],
+   "proof": [
+    "wt-S90011"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Company"
+ },
+ {
+  "id": "wt-O90092",
+  "properties": {
+   "name": [
+    "Harrow Mills Corp v. Northmarch Harbor Commission"
+   ],
+   "proof": [
+    "wt-S90010"
+   ]
+  },
+  "schema": "CourtCase"
+ },
+ {
+  "id": "wt-E90067",
+  "properties": {
+   "case": [
+    "wt-O90092"
+   ],
+   "party": [
+    "wt-O90138"
+   ],
+   "proof": [
+    "wt-S90009"
+   ],
+   "role": [
+    "PLAINTIFF",
+    "plaintiff"
+   ],
+   "startDate": [
+    "2024-05-21"
+   ]
+  },
+  "schema": "CourtCaseParty"
+ },
+ {
+  "id": "wt-E90068",
+  "properties": {
+   "case": [
+    "wt-O90092"
+   ],
+   "party": [
+    "wt-O90002"
+   ],
+   "proof": [
+    "wt-S90009"
+   ],
+   "role": [
+    "DEFENDANT",
+    "defendant"
+   ],
+   "startDate": [
+    "2024-05-21"
+   ]
+  },
+  "schema": "CourtCaseParty"
+ },
+ {
+  "id": "wt-E90043",
+  "properties": {
+   "creditor": [
+    "wt-O90122"
+   ],
+   "debtor": [
+    "wt-O90003"
+   ],
+   "proof": [
+    "wt-S90018"
+   ],
+   "startDate": [
+    "2024-07-09"
+   ]
+  },
+  "schema": "Debt"
+ },
+ {
+  "id": "wt-E90052",
+  "properties": {
+   "director": [
+    "wt-P90012"
+   ],
+   "organization": [
+    "wt-O90124"
+   ],
+   "proof": [
+    "wt-S90015"
+   ],
+   "role": [
+    "HOLDS_POSITION",
+    "director"
+   ],
+   "startDate": [
+    "2018"
+   ]
+  },
+  "schema": "Directorship"
+ },
+ {
+  "id": "wt-E90053",
+  "properties": {
+   "director": [
+    "wt-P90012"
+   ],
+   "organization": [
+    "wt-O90125"
+   ],
+   "proof": [
+    "wt-S90015"
+   ],
+   "role": [
+    "HOLDS_POSITION",
+    "director"
+   ],
+   "startDate": [
+    "2020"
+   ]
+  },
+  "schema": "Directorship"
+ },
+ {
+  "id": "wt-E90055",
+  "properties": {
+   "director": [
+    "wt-O90133"
+   ],
+   "organization": [
+    "wt-O90101"
+   ],
+   "proof": [
+    "wt-S90011"
+   ],
+   "role": [
+    "MANAGED_BY",
+    "investment_adviser"
+   ],
+   "startDate": [
+    "2017"
+   ]
+  },
+  "schema": "Directorship"
+ },
+ {
+  "id": "wt-E90056",
+  "properties": {
+   "director": [
+    "wt-O90133"
+   ],
+   "organization": [
+    "wt-O90102"
+   ],
+   "proof": [
+    "wt-S90011"
+   ],
+   "role": [
+    "MANAGED_BY",
+    "investment_adviser"
+   ],
+   "startDate": [
+    "2021"
+   ]
+  },
+  "schema": "Directorship"
+ },
+ {
+  "id": "wt-E90057",
+  "properties": {
+   "director": [
+    "wt-O90168"
+   ],
+   "organization": [
+    "wt-O90101"
+   ],
+   "proof": [
+    "wt-S90011"
+   ],
+   "role": [
+    "GENERAL_PARTNER_OF",
+    "general_partner"
+   ],
+   "startDate": [
+    "2017"
+   ]
+  },
+  "schema": "Directorship"
+ },
+ {
+  "id": "wt-E90058",
+  "properties": {
+   "director": [
+    "wt-O90169"
+   ],
+   "organization": [
+    "wt-O90168"
+   ],
+   "proof": [
+    "wt-S90011"
+   ],
+   "role": [
+    "GENERAL_PARTNER_OF",
+    "general_partner"
+   ],
+   "startDate": [
+    "2017"
+   ]
+  },
+  "schema": "Directorship"
+ },
+ {
+  "id": "wt-E90062",
+  "properties": {
+   "director": [
+    "wt-P90002"
+   ],
+   "endDate": [
+    "2024-05"
+   ],
+   "organization": [
+    "wt-O90133"
+   ],
+   "proof": [
+    "wt-S90011",
+    "wt-S90005"
+   ],
+   "role": [
+    "HELD_POSITION_AT",
+    "managing director"
+   ],
+   "startDate": [
+    "2015"
+   ],
+   "status": [
+    "resigned"
+   ]
+  },
+  "schema": "Directorship"
+ },
+ {
+  "id": "wt-E90064",
+  "properties": {
+   "director": [
+    "wt-P90004"
+   ],
+   "endDate": [
+    "2022"
+   ],
+   "organization": [
+    "wt-O90133"
+   ],
+   "proof": [
+    "wt-S90005"
+   ],
+   "role": [
+    "HELD_POSITION_AT",
+    "managing director"
+   ],
+   "startDate": [
+    "2014"
+   ],
+   "status": [
+    "resigned"
+   ]
+  },
+  "schema": "Directorship"
+ },
+ {
+  "id": "wt-E90079",
+  "properties": {
+   "director": [
+    "wt-P90007"
+   ],
+   "organization": [
+    "wt-O90157"
+   ],
+   "proof": [
+    "wt-S90014"
+   ],
+   "role": [
+    "TRUSTEE_OF",
+    "trustee"
+   ],
+   "startDate": [
+    "2021"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Directorship"
+ },
+ {
+  "id": "wt-S90001",
+  "properties": {
+   "publishedAt": [
+    "2021-03-15"
+   ],
+   "sourceUrl": [
+    "https://example.org/votes/council-2021-03-15"
+   ],
+   "title": [
+    "Regional Council: Roll Call Vote 9-4 on Commission Appointments"
+   ]
+  },
+  "schema": "Document"
+ },
+ {
+  "id": "wt-S90002",
+  "properties": {
+   "contentHash": [
+    "0000000000000000000000000000000000000000000000000000000000000001"
+   ],
+   "publishedAt": [
+    "2025-02-03"
+   ],
+   "sourceUrl": [
+    "https://example.org/ethics/statements/lindqvist-2024"
+   ],
+   "title": [
+    "Office of Public Ethics: Statement of Financial Interests, Avery Lindqvist, 2024"
+   ]
+  },
+  "schema": "Document"
+ },
+ {
+  "id": "wt-S90003",
+  "properties": {
+   "publishedAt": [
+    "2025-04-06"
+   ],
+   "sourceUrl": [
+    "https://example.org/authority/key-officials-2025.pdf"
+   ],
+   "title": [
+    "Regional Authority: Key Officials 2025-04-06"
+   ]
+  },
+  "schema": "Document"
+ },
+ {
+  "id": "wt-S90004",
+  "properties": {
+   "publishedAt": [
+    "2021-04-02"
+   ],
+   "sourceUrl": [
+    "https://example.org/trade/engineer-takes-chair"
+   ],
+   "title": [
+    "Harbor Trade Weekly: Engineer who built the east pier takes the commission chair"
+   ]
+  },
+  "schema": "Document"
+ },
+ {
+  "id": "wt-S90005",
+  "properties": {
+   "publishedAt": [
+    "2025-03-11"
+   ],
+   "sourceUrl": [
+    "https://example.org/ledger/authority-hires-from-sponsor"
+   ],
+   "title": [
+    "The Northmarch Ledger: Authority hires from the winning bidder's sponsor"
+   ]
+  },
+  "schema": "Document"
+ },
+ {
+  "id": "wt-S90006",
+  "properties": {
+   "publishedAt": [
+    "2024-03-12"
+   ],
+   "sourceUrl": [
+    "https://example.org/commission/minutes-2024-03-12"
+   ],
+   "title": [
+    "Harbor Commission: Minutes and Roll Call of 12 March 2024"
+   ]
+  },
+  "schema": "Document"
+ },
+ {
+  "id": "wt-S90007",
+  "properties": {
+   "publishedAt": [
+    "2024-03-19"
+   ],
+   "sourceUrl": [
+    "https://example.org/authority/notice-of-award-harbor-street"
+   ],
+   "title": [
+    "Regional Authority: Notice of Award, Harbor Street Terminal"
+   ]
+  },
+  "schema": "Document"
+ },
+ {
+  "id": "wt-S90008",
+  "properties": {
+   "publishedAt": [
+    "2024-04-02"
+   ],
+   "sourceUrl": [
+    "https://example.org/commission/harbor-street-concession"
+   ],
+   "title": [
+    "Harbor Street Terminal Concession Agreement"
+   ]
+  },
+  "schema": "Document"
+ },
+ {
+  "id": "wt-S90009",
+  "properties": {
+   "publishedAt": [
+    "2024-05-21"
+   ],
+   "sourceUrl": [
+    "https://example.org/courts/superior/complaint-0001"
+   ],
+   "title": [
+    "Harrow Mills Corp v. Northmarch Harbor Commission: Complaint"
+   ]
+  },
+  "schema": "Document"
+ },
+ {
+  "id": "wt-S90010",
+  "properties": {
+   "publishedAt": [
+    "2025-02-18"
+   ],
+   "sourceUrl": [
+    "https://example.org/courts/superior/order-0001"
+   ],
+   "title": [
+    "Harrow Mills Corp v. Northmarch Harbor Commission: Order of Dismissal"
+   ]
+  },
+  "schema": "Document"
+ },
+ {
+  "id": "wt-S90011",
+  "properties": {
+   "publishedAt": [
+    "2024-03-28"
+   ],
+   "sourceUrl": [
+    "https://example.org/adviser/quillmere-form-adv-2024"
+   ],
+   "title": [
+    "Quillmere Capital Management LP: Form ADV 2024"
+   ]
+  },
+  "schema": "Document"
+ },
+ {
+  "id": "wt-S90012",
+  "properties": {
+   "publishedAt": [
+    "2023-12-31"
+   ],
+   "sourceUrl": [
+    "https://example.org/quillmere/partners-ii-portfolio-2023"
+   ],
+   "title": [
+    "Quillmere Capital Partners II LP: Portfolio Statement 2023"
+   ]
+  },
+  "schema": "Document"
+ },
+ {
+  "id": "wt-S90013",
+  "properties": {
+   "publishedAt": [
+    "2020-11-02"
+   ],
+   "sourceUrl": [
+    "https://example.org/elections/desrosiers-receipts-2020"
+   ],
+   "title": [
+    "State Elections Board: Desrosiers for Northmarch Committee Receipts 2020"
+   ]
+  },
+  "schema": "Document"
+ },
+ {
+  "id": "wt-S90014",
+  "properties": {
+   "publishedAt": [
+    "2024-11-15"
+   ],
+   "sourceUrl": [
+    "https://example.org/nonprofits/pennant-hollow-fund-990-2023"
+   ],
+   "title": [
+    "Pennant Hollow Fund: Form 990 for 2023"
+   ]
+  },
+  "schema": "Document"
+ },
+ {
+  "id": "wt-S90015",
+  "properties": {
+   "publishedAt": [
+    "2024-06-30"
+   ],
+   "sourceUrl": [
+    "https://example.org/ashgrove/annual-report-2023"
+   ],
+   "title": [
+    "Ashgrove Kiln Group Ltd: Annual Report 2023"
+   ]
+  },
+  "schema": "Document"
+ },
+ {
+  "id": "wt-S90016",
+  "properties": {
+   "publishedAt": [
+    "2024-04-10"
+   ],
+   "sourceUrl": [
+    "https://example.org/trade/ashgrove-wins-pier-work"
+   ],
+   "title": [
+    "Harbor Trade Weekly: Ashgrove Kiln wins Northmarch pier work"
+   ]
+  },
+  "schema": "Document"
+ },
+ {
+  "id": "wt-S90017",
+  "properties": {
+   "publishedAt": [
+    "2024-03-01"
+   ],
+   "sourceUrl": [
+    "https://example.org/commission/calendar-2024-02"
+   ],
+   "title": [
+    "Harbor Commission: Public Calendar, February 2024"
+   ]
+  },
+  "schema": "Document"
+ },
+ {
+  "id": "wt-S90018",
+  "properties": {
+   "publishedAt": [
+    "2024-07-09"
+   ],
+   "sourceUrl": [
+    "https://example.org/sos/financing-statement-0001"
+   ],
+   "title": [
+    "Secretary of State: Financing Statement, Skerrowmere Terminals LLC"
+   ]
+  },
+  "schema": "Document"
+ },
+ {
+  "id": "wt-S90019",
+  "properties": {
+   "publishedAt": [
+    "2025-05-01"
+   ],
+   "sourceUrl": [
+    "https://example.org/lei/merrowgate-extract"
+   ],
+   "title": [
+    "LEI Register: Extract for Merrowgate Marine LLC, Both Records"
+   ]
+  },
+  "schema": "Document"
+ },
+ {
+  "id": "wt-S90020",
+  "properties": {
+   "publishedAt": [
+    "2025-01-09"
+   ],
+   "sourceUrl": [
+    "https://example.org/forum/who-advises"
+   ],
+   "title": [
+    "Waterfront Forum: Who advises the commission?"
+   ]
+  },
+  "schema": "Document"
+ },
+ {
+  "id": "wt-S90021",
+  "properties": {
+   "publishedAt": [
+    "2024-03-20"
+   ],
+   "sourceUrl": [
+    "https://example.org/ethics/letters/aldergrove-2024-03-20"
+   ],
+   "title": [
+    "Commissioner Aldergrove: Letter to the Office of Public Ethics"
+   ]
+  },
+  "schema": "Document"
+ },
+ {
+  "id": "wt-S90022",
+  "properties": {
+   "publishedAt": [
+    "2019-01-31"
+   ],
+   "sourceUrl": [
+    "https://example.org/agents/hale-registrations"
+   ],
+   "title": [
+    "Foreign Agent Register: Teodor Hale, Two Registrations"
+   ]
+  },
+  "schema": "Document"
+ },
+ {
+  "id": "wt-S90023",
+  "properties": {
+   "publishedAt": [
+    "2022-08-30"
+   ],
+   "sourceUrl": [
+    "https://example.org/commission/eastvale-ferry-protocol"
+   ],
+   "title": [
+    "Eastvale Ferry Protocol"
+   ]
+  },
+  "schema": "Document"
+ },
+ {
+  "id": "wt-E90066",
+  "properties": {
+   "document": [
+    "wt-S90009"
+   ],
+   "entity": [
+    "wt-O90139"
+   ],
+   "proof": [
+    "wt-S90009"
+   ],
+   "role": [
+    "REFERENCED_IN",
+    "caption"
+   ],
+   "startDate": [
+    "2024-05-21"
+   ]
+  },
+  "schema": "Documentation"
+ },
+ {
+  "id": "wt-E90018",
+  "properties": {
+   "employee": [
+    "wt-P90001"
+   ],
+   "employer": [
+    "wt-O90001"
+   ],
+   "endDate": [
+    "2021-03-31"
+   ],
+   "proof": [
+    "wt-S90002"
+   ],
+   "role": [
+    "HELD_POSITION_AT",
+    "principal engineer"
+   ],
+   "startDate": [
+    "2009"
+   ],
+   "status": [
+    "resigned"
+   ]
+  },
+  "schema": "Employment"
+ },
+ {
+  "id": "wt-E90061",
+  "properties": {
+   "employee": [
+    "wt-P90007"
+   ],
+   "employer": [
+    "wt-O90133"
+   ],
+   "proof": [
+    "wt-S90011"
+   ],
+   "role": [
+    "HOLDS_POSITION",
+    "chief executive"
+   ],
+   "startDate": [
+    "2006"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Employment"
+ },
+ {
+  "id": "wt-E90070",
+  "properties": {
+   "employee": [
+    "wt-P90008"
+   ],
+   "employer": [
+    "wt-O90207"
+   ],
+   "proof": [
+    "wt-S90009"
+   ],
+   "role": [
+    "HOLDS_POSITION",
+    "partner"
+   ],
+   "startDate": [
+    "2024"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Employment"
+ },
+ {
+  "id": "wt-D90001",
+  "properties": {
+   "category": [
+    "contract"
+   ],
+   "date": [
+    "2024-04-02"
+   ],
+   "description": [
+    "value_usd=412000000-412000000; legal_authority=regional_charter; status=active; instrument_legacy=concession_agreement"
+   ],
+   "involved": [
+    "wt-P90001",
+    "wt-O90002",
+    "wt-O90148",
+    "wt-O90003",
+    "wt-O90004"
+   ],
+   "name": [
+    "Harbor Street Terminal Concession"
+   ],
+   "proof": [
+    "wt-S90008"
+   ]
+  },
+  "schema": "Event"
+ },
+ {
+  "id": "wt-D90002",
+  "properties": {
+   "category": [
+    "debt_finance"
+   ],
+   "date": [
+    "2024-07"
+   ],
+   "description": [
+    "value_usd=140000000-140000000; legal_authority=private; status=active; instrument_legacy=senior_secured_loan"
+   ],
+   "involved": [
+    "wt-O90122",
+    "wt-O90003"
+   ],
+   "name": [
+    "Skerrowmere Terminals Senior Loan"
+   ],
+   "proof": [
+    "wt-S90018"
+   ]
+  },
+  "schema": "Event"
+ },
+ {
+  "id": "wt-D90003",
+  "properties": {
+   "category": [
+    "ma_acquisition"
+   ],
+   "date": [
+    "2022-06"
+   ],
+   "description": [
+    "legal_authority=private; status=completed; instrument_legacy=all_cash_acquisition"
+   ],
+   "involved": [
+    "wt-O90101",
+    "wt-O90003"
+   ],
+   "name": [
+    "Quillmere II Purchase of Skerrowmere Terminals"
+   ],
+   "proof": [
+    "wt-S90012"
+   ]
+  },
+  "schema": "Event"
+ },
+ {
+  "id": "wt-O90091",
+  "properties": {
+   "name": [
+    "Harbor Commission vote of 12 March 2024"
+   ],
+   "proof": [
+    "wt-S90006"
+   ]
+  },
+  "schema": "Event"
+ },
+ {
+  "id": "wt-ident-O90101-PFID-805-000000101",
+  "properties": {
+   "authority": [
+    "U.S. Securities and Exchange Commission"
+   ],
+   "country": [
+    "us"
+   ],
+   "holder": [
+    "wt-O90101"
+   ],
+   "number": [
+    "805-000000101"
+   ],
+   "recordId": [
+    "PFID"
+   ],
+   "type": [
+    "Private Fund ID (Form ADV 805-)"
+   ]
+  },
+  "schema": "Identification"
+ },
+ {
+  "id": "wt-ident-O90102-PFID-805-000000102",
+  "properties": {
+   "authority": [
+    "U.S. Securities and Exchange Commission"
+   ],
+   "country": [
+    "us"
+   ],
+   "holder": [
+    "wt-O90102"
+   ],
+   "number": [
+    "805-000000102"
+   ],
+   "recordId": [
+    "PFID"
+   ],
+   "type": [
+    "Private Fund ID (Form ADV 805-)"
+   ]
+  },
+  "schema": "Identification"
+ },
+ {
+  "id": "wt-ident-O90133-CRD-9900001",
+  "properties": {
+   "authority": [
+    "FINRA"
+   ],
+   "country": [
+    "us"
+   ],
+   "holder": [
+    "wt-O90133"
+   ],
+   "number": [
+    "9900001"
+   ],
+   "recordId": [
+    "CRD"
+   ],
+   "type": [
+    "CRD number"
+   ]
+  },
+  "schema": "Identification"
+ },
+ {
+  "id": "wt-ident-O90133-SEC-801-000001",
+  "properties": {
+   "authority": [
+    "U.S. Securities and Exchange Commission"
+   ],
+   "country": [
+    "us"
+   ],
+   "holder": [
+    "wt-O90133"
+   ],
+   "number": [
+    "801-000001"
+   ],
+   "recordId": [
+    "SEC#"
+   ],
+   "type": [
+    "Investment Adviser Registration (IARD 801-)"
+   ]
+  },
+  "schema": "Identification"
+ },
+ {
+  "id": "wt-ident-O90202-NY_DOS-0000202",
+  "properties": {
+   "holder": [
+    "wt-O90202"
+   ],
+   "number": [
+    "0000202"
+   ],
+   "recordId": [
+    "NY_DOS"
+   ],
+   "type": [
+    "NY_DOS"
+   ]
+  },
+  "schema": "Identification"
+ },
+ {
+  "id": "wt-ident-O90206-FEC-C99000001",
+  "properties": {
+   "authority": [
+    "U.S. Federal Election Commission"
+   ],
+   "country": [
+    "us"
+   ],
+   "holder": [
+    "wt-O90206"
+   ],
+   "number": [
+    "C99000001"
+   ],
+   "recordId": [
+    "FEC"
+   ],
+   "type": [
+    "FEC Committee ID"
+   ]
+  },
+  "schema": "Identification"
+ },
+ {
+  "id": "wt-ident-P90003-FARA-9900001",
+  "properties": {
+   "authority": [
+    "U.S. Department of Justice (FARA Unit)"
+   ],
+   "country": [
+    "us"
+   ],
+   "holder": [
+    "wt-P90003"
+   ],
+   "number": [
+    "9900001"
+   ],
+   "recordId": [
+    "FARA"
+   ],
+   "type": [
+    "FARA Registration"
+   ]
+  },
+  "schema": "Identification"
+ },
+ {
+  "id": "wt-ident-P90003-FARA-9900002",
+  "properties": {
+   "authority": [
+    "U.S. Department of Justice (FARA Unit)"
+   ],
+   "country": [
+    "us"
+   ],
+   "holder": [
+    "wt-P90003"
+   ],
+   "number": [
+    "9900002"
+   ],
+   "recordId": [
+    "FARA"
+   ],
+   "type": [
+    "FARA Registration"
+   ]
+  },
+  "schema": "Identification"
+ },
+ {
+  "id": "wt-E90063",
+  "properties": {
+   "endDate": [
+    "2023-12"
+   ],
+   "member": [
+    "wt-P90003"
+   ],
+   "organization": [
+    "wt-O90133"
+   ],
+   "proof": [
+    "wt-S90005"
+   ],
+   "role": [
+    "HELD_POSITION_AT",
+    "head of infrastructure"
+   ],
+   "startDate": [
+    "2016"
+   ],
+   "status": [
+    "resigned"
+   ]
+  },
+  "schema": "Membership"
+ },
+ {
+  "id": "wt-E90002",
+  "properties": {
+   "holder": [
+    "wt-P90001"
+   ],
+   "post": [
+    "wt-O90021"
+   ],
+   "proof": [
+    "wt-S90001"
+   ],
+   "startDate": [
+    "2021-03-15"
+   ]
+  },
+  "schema": "Occupancy"
+ },
+ {
+  "id": "wt-E90024",
+  "properties": {
+   "holder": [
+    "wt-P90009"
+   ],
+   "post": [
+    "wt-O90024"
+   ],
+   "proof": [
+    "wt-S90003"
+   ],
+   "startDate": [
+    "2019"
+   ]
+  },
+  "schema": "Occupancy"
+ },
+ {
+  "id": "wt-E90025",
+  "properties": {
+   "holder": [
+    "wt-P90003"
+   ],
+   "post": [
+    "wt-O90022"
+   ],
+   "proof": [
+    "wt-S90003"
+   ],
+   "startDate": [
+    "2024-01"
+   ]
+  },
+  "schema": "Occupancy"
+ },
+ {
+  "id": "wt-E90026",
+  "properties": {
+   "holder": [
+    "wt-P90002"
+   ],
+   "post": [
+    "wt-O90023"
+   ],
+   "proof": [
+    "wt-S90005"
+   ],
+   "startDate": [
+    "2024-06"
+   ]
+  },
+  "schema": "Occupancy"
+ },
+ {
+  "id": "wt-E90027",
+  "properties": {
+   "holder": [
+    "wt-P90010"
+   ],
+   "post": [
+    "wt-pos-E90027"
+   ],
+   "proof": [
+    "wt-S90006"
+   ],
+   "startDate": [
+    "2022"
+   ]
+  },
+  "schema": "Occupancy"
+ },
+ {
+  "id": "wt-E90029",
+  "properties": {
+   "holder": [
+    "wt-P90005"
+   ],
+   "post": [
+    "wt-pos-E90029"
+   ],
+   "proof": [
+    "wt-S90001"
+   ],
+   "startDate": [
+    "2020"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Occupancy"
+ },
+ {
+  "id": "wt-O90102",
+  "properties": {
+   "classification": [
+    "pe_fund"
+   ],
+   "jurisdiction": [
+    "US-DE"
+   ],
+   "legalForm": [
+    "limited_partnership"
+   ],
+   "leiCode": [
+    "DEMO00GRAPH000010215"
+   ],
+   "name": [
+    "Quillmere Capital Partners III LP"
+   ],
+   "proof": [
+    "wt-S90011"
+   ],
+   "registrationNumber": [
+    "805-000000102"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Organization"
+ },
+ {
+  "id": "wt-O90122",
+  "properties": {
+   "classification": [
+    "bank_finance"
+   ],
+   "jurisdiction": [
+    "US-DE"
+   ],
+   "legalForm": [
+    "limited_partnership"
+   ],
+   "leiCode": [
+    "DEMO00GRAPH000011961"
+   ],
+   "name": [
+    "Dunmore Quay Loan Fund III LP"
+   ],
+   "proof": [
+    "wt-S90018"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Organization"
+ },
+ {
+  "id": "wt-O90123",
+  "properties": {
+   "classification": [
+    "bank_finance"
+   ],
+   "jurisdiction": [
+    "US-DE"
+   ],
+   "legalForm": [
+    "limited_partnership"
+   ],
+   "leiCode": [
+    "DEMO00GRAPH000012058"
+   ],
+   "name": [
+    "Dunmore Quay Loan Fund IV LP"
+   ],
+   "proof": [
+    "wt-S90018"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Organization"
+ },
+ {
+  "id": "wt-O90132",
+  "properties": {
+   "classification": [
+    "pe_fund"
+   ],
+   "jurisdiction": [
+    "US-DE"
+   ],
+   "legalForm": [
+    "limited_partnership"
+   ],
+   "leiCode": [
+    "DEMO00GRAPH000012931"
+   ],
+   "name": [
+    "Quillmere Capital Management, L.P."
+   ],
+   "proof": [
+    "wt-S90011"
+   ]
+  },
+  "schema": "Organization"
+ },
+ {
+  "id": "wt-O90133",
+  "properties": {
+   "alias": [
+    "Quillmere Partners (Full)",
+    "QUILLMERE CORP /DE/"
+   ],
+   "classification": [
+    "pe_fund"
+   ],
+   "jurisdiction": [
+    "US-DE"
+   ],
+   "legalForm": [
+    "limited_partnership"
+   ],
+   "leiCode": [
+    "DEMO00GRAPH000012931"
+   ],
+   "name": [
+    "Quillmere Capital Management LP"
+   ],
+   "proof": [
+    "wt-S90011"
+   ],
+   "registrationNumber": [
+    "9900001",
+    "801-000001"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Organization"
+ },
+ {
+  "id": "wt-O90154",
+  "properties": {
+   "classification": [
+    "holding_co"
+   ],
+   "legalForm": [
+    "limited_partnership"
+   ],
+   "name": [
+    "Ashgrove Kiln Investors LP"
+   ],
+   "proof": [
+    "wt-S90015"
+   ]
+  },
+  "schema": "Organization"
+ },
+ {
+  "id": "wt-O90155",
+  "properties": {
+   "classification": [
+    "holding_co"
+   ],
+   "legalForm": [
+    "LLC"
+   ],
+   "name": [
+    "Ashgrove Kiln Investors LLC"
+   ],
+   "proof": [
+    "wt-S90016"
+   ]
+  },
+  "schema": "Organization"
+ },
+ {
+  "id": "wt-O90156",
+  "properties": {
+   "classification": [
+    "nonprofit_501c"
+   ],
+   "jurisdiction": [
+    "US"
+   ],
+   "name": [
+    "Pennant Hollow Policy Inc"
+   ],
+   "proof": [
+    "wt-S90005"
+   ],
+   "status": [
+    "active"
+   ],
+   "taxNumber": [
+    "000000021"
+   ]
+  },
+  "schema": "Organization"
+ },
+ {
+  "id": "wt-O90157",
+  "properties": {
+   "classification": [
+    "nonprofit_501c"
+   ],
+   "jurisdiction": [
+    "US-DE"
+   ],
+   "name": [
+    "Pennant Hollow Fund"
+   ],
+   "proof": [
+    "wt-S90014"
+   ],
+   "status": [
+    "active"
+   ],
+   "taxNumber": [
+    "000000022"
+   ]
+  },
+  "schema": "Organization"
+ },
+ {
+  "id": "wt-O90169",
+  "properties": {
+   "classification": [
+    "holding_co"
+   ],
+   "jurisdiction": [
+    "US-DE"
+   ],
+   "legalForm": [
+    "LLC"
+   ],
+   "name": [
+    "Quillmere GP LLC"
+   ],
+   "proof": [
+    "wt-S90011"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Organization"
+ },
+ {
+  "id": "wt-O90201",
+  "properties": {
+   "classification": [
+    "contractor"
+   ],
+   "jurisdiction": [
+    "US-DE"
+   ],
+   "legalForm": [
+    "LLC"
+   ],
+   "leiCode": [
+    "DEMO00GRAPH000000321"
+   ],
+   "name": [
+    "Merrowgate Marine LLC"
+   ],
+   "proof": [
+    "wt-S90019"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Organization"
+ },
+ {
+  "id": "wt-O90202",
+  "properties": {
+   "classification": [
+    "corporate_other"
+   ],
+   "jurisdiction": [
+    "US-NY"
+   ],
+   "legalForm": [
+    "LLC"
+   ],
+   "leiCode": [
+    "DEMO00GRAPH000000418"
+   ],
+   "name": [
+    "Merrowgate Marine LLC"
+   ],
+   "proof": [
+    "wt-S90019"
+   ],
+   "registrationNumber": [
+    "0000202"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Organization"
+ },
+ {
+  "id": "wt-O90205",
+  "properties": {
+   "classification": [
+    "media_outlet"
+   ],
+   "jurisdiction": [
+    "US"
+   ],
+   "name": [
+    "The Northmarch Ledger"
+   ],
+   "proof": [
+    "wt-S90005"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Organization"
+ },
+ {
+  "id": "wt-O90206",
+  "properties": {
+   "classification": [
+    "political_committee"
+   ],
+   "jurisdiction": [
+    "US"
+   ],
+   "name": [
+    "Desrosiers for Northmarch Committee"
+   ],
+   "proof": [
+    "wt-S90013"
+   ],
+   "registrationNumber": [
+    "C99000001"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Organization"
+ },
+ {
+  "id": "wt-O90207",
+  "properties": {
+   "classification": [
+    "law_firm"
+   ],
+   "jurisdiction": [
+    "US"
+   ],
+   "name": [
+    "Wraxall Thorne LLP"
+   ],
+   "proof": [
+    "wt-S90009"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Organization"
+ },
+ {
+  "id": "wt-E90003",
+  "properties": {
+   "asset": [
+    "wt-O90001"
+   ],
+   "owner": [
+    "wt-P90001"
+   ],
+   "proof": [
+    "wt-S90002"
+   ],
+   "role": [
+    "OWNS",
+    "sole_member"
+   ],
+   "sharesValue": [
+    "100"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Ownership"
+ },
+ {
+  "id": "wt-E90004",
+  "properties": {
+   "asset": [
+    "wt-O90101"
+   ],
+   "owner": [
+    "wt-P90001"
+   ],
+   "proof": [
+    "wt-S90002"
+   ],
+   "role": [
+    "HOLDS_INTEREST_IN",
+    "equity_holder"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Ownership"
+ },
+ {
+  "id": "wt-E90005",
+  "properties": {
+   "asset": [
+    "wt-O90031"
+   ],
+   "owner": [
+    "wt-P90001"
+   ],
+   "proof": [
+    "wt-S90002"
+   ],
+   "role": [
+    "HOLDS_ASSET",
+    "account_holder"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Ownership"
+ },
+ {
+  "id": "wt-E90008",
+  "properties": {
+   "asset": [
+    "wt-O90003"
+   ],
+   "owner": [
+    "wt-P90001"
+   ],
+   "proof": [
+    "wt-S90002",
+    "wt-S90012"
+   ],
+   "role": [
+    "HOLDS_INTEREST_IN",
+    "indirect_through_fund"
+   ],
+   "startDate": [
+    "2022-06"
+   ]
+  },
+  "schema": "Ownership"
+ },
+ {
+  "id": "wt-E90017",
+  "properties": {
+   "asset": [
+    "wt-O90036"
+   ],
+   "owner": [
+    "wt-P90001"
+   ],
+   "proof": [
+    "wt-S90002"
+   ],
+   "role": [
+    "SPOUSE_HOLDS_ASSET",
+    "spouse_holding"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Ownership"
+ },
+ {
+  "id": "wt-E90039",
+  "properties": {
+   "asset": [
+    "wt-O90004"
+   ],
+   "owner": [
+    "wt-O90003"
+   ],
+   "proof": [
+    "wt-S90012"
+   ],
+   "role": [
+    "SUBSIDIARY_OF",
+    "direct_subsidiary"
+   ],
+   "startDate": [
+    "2022-06"
+   ]
+  },
+  "schema": "Ownership"
+ },
+ {
+  "id": "wt-E90040",
+  "properties": {
+   "asset": [
+    "wt-O90003"
+   ],
+   "owner": [
+    "wt-O90101"
+   ],
+   "proof": [
+    "wt-S90012"
+   ],
+   "role": [
+    "PORTFOLIO_COMPANY_OF",
+    "portfolio_company"
+   ],
+   "startDate": [
+    "2022-06"
+   ]
+  },
+  "schema": "Ownership"
+ },
+ {
+  "id": "wt-E90048",
+  "properties": {
+   "asset": [
+    "wt-O90125"
+   ],
+   "owner": [
+    "wt-O90124"
+   ],
+   "proof": [
+    "wt-S90015"
+   ],
+   "role": [
+    "SUBSIDIARY_OF",
+    "direct_subsidiary"
+   ]
+  },
+  "schema": "Ownership"
+ },
+ {
+  "id": "wt-E90050",
+  "properties": {
+   "asset": [
+    "wt-O90124"
+   ],
+   "owner": [
+    "wt-O90154"
+   ],
+   "proof": [
+    "wt-S90015"
+   ],
+   "role": [
+    "HOLDS_INTEREST_IN",
+    "minority_investor"
+   ],
+   "startDate": [
+    "2023"
+   ]
+  },
+  "schema": "Ownership"
+ },
+ {
+  "id": "wt-E90051",
+  "properties": {
+   "asset": [
+    "wt-O90124"
+   ],
+   "owner": [
+    "wt-O90155"
+   ],
+   "proof": [
+    "wt-S90016"
+   ],
+   "role": [
+    "HOLDS_INTEREST_IN",
+    "minority_investor"
+   ]
+  },
+  "schema": "Ownership"
+ },
+ {
+  "id": "wt-E90054",
+  "properties": {
+   "asset": [
+    "wt-O90124"
+   ],
+   "owner": [
+    "wt-O90102"
+   ],
+   "proof": [
+    "wt-S90011"
+   ],
+   "role": [
+    "HOLDS_INTEREST_IN",
+    "minority_investor"
+   ],
+   "startDate": [
+    "2024"
+   ]
+  },
+  "schema": "Ownership"
+ },
+ {
+  "id": "wt-E90059",
+  "properties": {
+   "asset": [
+    "wt-O90168"
+   ],
+   "owner": [
+    "wt-O90133"
+   ],
+   "role": [
+    "CONTROLS",
+    "inferred_control"
+   ]
+  },
+  "schema": "Ownership"
+ },
+ {
+  "id": "wt-E90083",
+  "properties": {
+   "asset": [
+    "wt-O90036"
+   ],
+   "owner": [
+    "wt-P90013"
+   ],
+   "proof": [
+    "wt-S90002"
+   ],
+   "role": [
+    "HOLDS_ASSET",
+    "account_holder"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Ownership"
+ },
+ {
+  "id": "wt-E90106",
+  "properties": {
+   "asset": [
+    "wt-O90037"
+   ],
+   "owner": [
+    "wt-O90122"
+   ],
+   "proof": [
+    "wt-S90018"
+   ],
+   "role": [
+    "UNDERLYING_ASSET_OF"
+   ]
+  },
+  "schema": "Ownership"
+ },
+ {
+  "id": "wt-E90107",
+  "properties": {
+   "asset": [
+    "wt-O90038"
+   ],
+   "owner": [
+    "wt-O90101"
+   ],
+   "proof": [
+    "wt-S90012"
+   ],
+   "role": [
+    "UNDERLYING_ASSET_OF"
+   ]
+  },
+  "schema": "Ownership"
+ },
+ {
+  "id": "wt-E90108",
+  "properties": {
+   "asset": [
+    "wt-O90037"
+   ],
+   "owner": [
+    "wt-O90101"
+   ],
+   "proof": [
+    "wt-S90012"
+   ],
+   "role": [
+    "UNDERLYING_ASSET_OF"
+   ]
+  },
+  "schema": "Ownership"
+ },
+ {
+  "id": "wt-E90109",
+  "properties": {
+   "asset": [
+    "wt-O90032"
+   ],
+   "owner": [
+    "wt-P90001"
+   ],
+   "proof": [
+    "wt-S90002"
+   ],
+   "role": [
+    "UNDERLYING_ASSET_OF"
+   ]
+  },
+  "schema": "Ownership"
+ },
+ {
+  "id": "wt-E90110",
+  "properties": {
+   "asset": [
+    "wt-O90035"
+   ],
+   "owner": [
+    "wt-P90001"
+   ],
+   "proof": [
+    "wt-S90002"
+   ],
+   "role": [
+    "UNDERLYING_ASSET_OF"
+   ]
+  },
+  "schema": "Ownership"
+ },
+ {
+  "id": "wt-E90111",
+  "properties": {
+   "asset": [
+    "wt-O90036"
+   ],
+   "owner": [
+    "wt-P90013"
+   ],
+   "proof": [
+    "wt-S90002"
+   ],
+   "role": [
+    "UNDERLYING_ASSET_OF"
+   ]
+  },
+  "schema": "Ownership"
+ },
+ {
+  "id": "wt-E90112",
+  "properties": {
+   "asset": [
+    "wt-O90031"
+   ],
+   "owner": [
+    "wt-P90001"
+   ],
+   "proof": [
+    "wt-S90002"
+   ],
+   "role": [
+    "UNDERLYING_ASSET_OF"
+   ]
+  },
+  "schema": "Ownership"
+ },
+ {
+  "id": "wt-E90113",
+  "properties": {
+   "asset": [
+    "wt-O90033"
+   ],
+   "owner": [
+    "wt-P90013"
+   ],
+   "proof": [
+    "wt-S90002"
+   ],
+   "role": [
+    "UNDERLYING_ASSET_OF"
+   ],
+   "status": [
+    "divested"
+   ]
+  },
+  "schema": "Ownership"
+ },
+ {
+  "id": "wt-E90114",
+  "properties": {
+   "asset": [
+    "wt-O90034"
+   ],
+   "owner": [
+    "wt-O90102"
+   ],
+   "proof": [
+    "wt-S90011"
+   ],
+   "role": [
+    "UNDERLYING_ASSET_OF"
+   ]
+  },
+  "schema": "Ownership"
+ },
+ {
+  "id": "wt-E90115",
+  "properties": {
+   "asset": [
+    "wt-O90036"
+   ],
+   "owner": [
+    "wt-O90102"
+   ],
+   "proof": [
+    "wt-S90011"
+   ],
+   "role": [
+    "UNDERLYING_ASSET_OF"
+   ]
+  },
+  "schema": "Ownership"
+ },
+ {
+  "id": "wt-E90116",
+  "properties": {
+   "asset": [
+    "wt-O90032"
+   ],
+   "owner": [
+    "wt-O90157"
+   ],
+   "proof": [
+    "wt-S90014"
+   ],
+   "role": [
+    "UNDERLYING_ASSET_OF"
+   ]
+  },
+  "schema": "Ownership"
+ },
+ {
+  "id": "wt-E90117",
+  "properties": {
+   "asset": [
+    "wt-O90038"
+   ],
+   "owner": [
+    "wt-O90157"
+   ],
+   "proof": [
+    "wt-S90014"
+   ],
+   "role": [
+    "UNDERLYING_ASSET_OF"
+   ]
+  },
+  "schema": "Ownership"
+ },
+ {
+  "id": "wt-E90118",
+  "properties": {
+   "asset": [
+    "wt-O90034"
+   ],
+   "owner": [
+    "wt-O90157"
+   ],
+   "proof": [
+    "wt-S90014"
+   ],
+   "role": [
+    "UNDERLYING_ASSET_OF"
+   ]
+  },
+  "schema": "Ownership"
+ },
+ {
+  "id": "wt-E90119",
+  "properties": {
+   "asset": [
+    "wt-O90036"
+   ],
+   "owner": [
+    "wt-O90133"
+   ],
+   "proof": [
+    "wt-S90011"
+   ],
+   "role": [
+    "UNDERLYING_ASSET_OF"
+   ]
+  },
+  "schema": "Ownership"
+ },
+ {
+  "id": "wt-E90120",
+  "properties": {
+   "asset": [
+    "wt-O90037"
+   ],
+   "owner": [
+    "wt-O90123"
+   ],
+   "proof": [
+    "wt-S90018"
+   ],
+   "role": [
+    "UNDERLYING_ASSET_OF"
+   ]
+  },
+  "schema": "Ownership"
+ },
+ {
+  "id": "wt-E90015",
+  "properties": {
+   "amount": [
+    "2500"
+   ],
+   "beneficiary": [
+    "wt-O90206"
+   ],
+   "currency": [
+    "USD"
+   ],
+   "payer": [
+    "wt-P90001"
+   ],
+   "proof": [
+    "wt-S90013"
+   ],
+   "startDate": [
+    "2020-10-12"
+   ]
+  },
+  "schema": "Payment"
+ },
+ {
+  "id": "wt-E90074",
+  "properties": {
+   "amount": [
+    "10000"
+   ],
+   "beneficiary": [
+    "wt-O90206"
+   ],
+   "currency": [
+    "USD"
+   ],
+   "payer": [
+    "wt-P90007"
+   ],
+   "proof": [
+    "wt-S90013"
+   ],
+   "startDate": [
+    "2020-09-30"
+   ]
+  },
+  "schema": "Payment"
+ },
+ {
+  "id": "wt-E90075",
+  "properties": {
+   "amount": [
+    "1000"
+   ],
+   "beneficiary": [
+    "wt-O90206"
+   ],
+   "currency": [
+    "USD"
+   ],
+   "payer": [
+    "wt-O90202"
+   ],
+   "proof": [
+    "wt-S90013"
+   ],
+   "startDate": [
+    "2020-10-02"
+   ]
+  },
+  "schema": "Payment"
+ },
+ {
+  "id": "wt-P90001",
+  "properties": {
+   "name": [
+    "Avery Lindqvist"
+   ],
+   "proof": [
+    "wt-S90002"
+   ],
+   "status": [
+    "active"
+   ],
+   "wikidataId": [
+    "Q999900001"
+   ]
+  },
+  "schema": "Person"
+ },
+ {
+  "id": "wt-P90002",
+  "properties": {
+   "name": [
+    "Marisol Okafor"
+   ],
+   "proof": [
+    "wt-S90005"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Person"
+ },
+ {
+  "id": "wt-P90003",
+  "properties": {
+   "name": [
+    "Teodor Hale"
+   ],
+   "proof": [
+    "wt-S90003"
+   ],
+   "registrationNumber": [
+    "9900001",
+    "9900002"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Person"
+ },
+ {
+  "id": "wt-P90004",
+  "properties": {
+   "name": [
+    "Ines Varga"
+   ],
+   "proof": [
+    "wt-S90005"
+   ]
+  },
+  "schema": "Person"
+ },
+ {
+  "id": "wt-P90005",
+  "properties": {
+   "jurisdiction": [
+    "US"
+   ],
+   "name": [
+    "Callum Desrosiers"
+   ],
+   "proof": [
+    "wt-S90001"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Person"
+ },
+ {
+  "id": "wt-P90007",
+  "properties": {
+   "name": [
+    "Bartholomew Ixworth"
+   ],
+   "proof": [
+    "wt-S90011"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Person"
+ },
+ {
+  "id": "wt-P90008",
+  "properties": {
+   "name": [
+    "Perpetua Quennell"
+   ],
+   "proof": [
+    "wt-S90009"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Person"
+ },
+ {
+  "id": "wt-P90009",
+  "properties": {
+   "name": [
+    "Odalys Penhaligon"
+   ],
+   "proof": [
+    "wt-S90003"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Person"
+ },
+ {
+  "id": "wt-P90010",
+  "properties": {
+   "name": [
+    "Wilhelmina Aldergrove"
+   ],
+   "proof": [
+    "wt-S90021"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Person"
+ },
+ {
+  "id": "wt-P90012",
+  "properties": {
+   "name": [
+    "Tobias Wrenfield"
+   ],
+   "proof": [
+    "wt-S90015"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "Person"
+ },
+ {
+  "id": "wt-P90013",
+  "properties": {
+   "name": [
+    "Sunniva Lindqvist"
+   ],
+   "proof": [
+    "wt-S90002"
+   ]
+  },
+  "schema": "Person"
+ },
+ {
+  "id": "wt-O90021",
+  "properties": {
+   "name": [
+    "Chair, Northmarch Harbor Commission"
+   ],
+   "organization": [
+    "wt-O90002"
+   ]
+  },
+  "schema": "Position"
+ },
+ {
+  "id": "wt-O90022",
+  "properties": {
+   "name": [
+    "Director, Project Finance Unit"
+   ],
+   "organization": [
+    "wt-O90002"
+   ]
+  },
+  "schema": "Position"
+ },
+ {
+  "id": "wt-O90023",
+  "properties": {
+   "name": [
+    "Deputy Director, Concessions Office"
+   ],
+   "organization": [
+    "wt-O90148"
+   ]
+  },
+  "schema": "Position"
+ },
+ {
+  "id": "wt-O90024",
+  "properties": {
+   "name": [
+    "Executive Director, Northmarch Regional Authority"
+   ],
+   "organization": [
+    "wt-O90148"
+   ]
+  },
+  "schema": "Position"
+ },
+ {
+  "id": "wt-pos-E90027",
+  "properties": {
+   "name": [
+    "commissioner"
+   ],
+   "organization": [
+    "wt-O90002"
+   ]
+  },
+  "schema": "Position"
+ },
+ {
+  "id": "wt-pos-E90029",
+  "properties": {
+   "name": [
+    "regional transport secretary"
+   ],
+   "organization": [
+    "wt-O90148"
+   ]
+  },
+  "schema": "Position"
+ },
+ {
+  "id": "wt-O90002",
+  "properties": {
+   "classification": [
+    "gov_entity"
+   ],
+   "jurisdiction": [
+    "US"
+   ],
+   "name": [
+    "Northmarch Harbor Commission"
+   ],
+   "proof": [
+    "wt-S90006"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "PublicBody"
+ },
+ {
+  "id": "wt-O90148",
+  "properties": {
+   "classification": [
+    "gov_entity"
+   ],
+   "jurisdiction": [
+    "US"
+   ],
+   "legalForm": [
+    "gov_entity"
+   ],
+   "name": [
+    "Northmarch Regional Authority"
+   ],
+   "proof": [
+    "wt-S90003"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "PublicBody"
+ },
+ {
+  "id": "wt-O90150",
+  "properties": {
+   "classification": [
+    "foreign_gov_entity"
+   ],
+   "legalForm": [
+    "gov_entity"
+   ],
+   "name": [
+    "Eastvale Provincial Government"
+   ],
+   "proof": [
+    "wt-S90023"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "PublicBody"
+ },
+ {
+  "id": "wt-O90203",
+  "properties": {
+   "classification": [
+    "gov_entity"
+   ],
+   "jurisdiction": [
+    "US"
+   ],
+   "name": [
+    "Northmarch Superior Court"
+   ],
+   "proof": [
+    "wt-S90010"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "PublicBody"
+ },
+ {
+  "id": "wt-O90204",
+  "properties": {
+   "classification": [
+    "gov_entity"
+   ],
+   "jurisdiction": [
+    "US"
+   ],
+   "name": [
+    "Northmarch Office of Public Ethics"
+   ],
+   "proof": [
+    "wt-S90002"
+   ],
+   "status": [
+    "active"
+   ]
+  },
+  "schema": "PublicBody"
+ },
+ {
+  "id": "wt-E90031",
+  "properties": {
+   "agent": [
+    "wt-P90003"
+   ],
+   "client": [
+    "wt-O90150"
+   ],
+   "endDate": [
+    "2019"
+   ],
+   "proof": [
+    "wt-S90022"
+   ],
+   "role": [
+    "REGISTERED_FARA_FOR",
+    "registrant"
+   ],
+   "startDate": [
+    "2016"
+   ],
+   "status": [
+    "withdrawn"
+   ]
+  },
+  "schema": "Representation"
+ },
+ {
+  "id": "wt-E90069",
+  "properties": {
+   "agent": [
+    "wt-P90008"
+   ],
+   "client": [
+    "wt-O90138"
+   ],
+   "role": [
+    "REPRESENTED_BY",
+    "lead_counsel"
+   ],
+   "startDate": [
+    "2024-05-21"
+   ]
+  },
+  "schema": "Representation"
+ },
+ {
+  "id": "wt-E90071",
+  "properties": {
+   "agent": [
+    "wt-O90207"
+   ],
+   "client": [
+    "wt-O90138"
+   ],
+   "proof": [
+    "wt-S90009"
+   ],
+   "role": [
+    "REPRESENTED_BY",
+    "counsel_of_record"
+   ],
+   "startDate": [
+    "2024-05-21"
+   ]
+  },
+  "schema": "Representation"
+ },
+ {
+  "id": "wt-O90032",
+  "properties": {
+   "name": [
+    "Northmarch Harbor Revenue Bond 2031"
+   ],
+   "proof": [
+    "wt-S90002"
+   ]
+  },
+  "schema": "Security"
+ },
+ {
+  "id": "wt-O90034",
+  "properties": {
+   "name": [
+    "Harrow Mills Corp Common Stock"
+   ],
+   "proof": [
+    "wt-S90002"
+   ],
+   "ticker": [
+    "DEMA"
+   ]
+  },
+  "schema": "Security"
+ },
+ {
+  "id": "wt-O90035",
+  "properties": {
+   "name": [
+    "Quillmere Capital Partners II LP Units"
+   ],
+   "proof": [
+    "wt-S90002"
+   ]
+  },
+  "schema": "Security"
+ },
+ {
+  "id": "wt-O90036",
+  "properties": {
+   "name": [
+    "Ashgrove Kiln Group 4.5 Percent Bond 2030"
+   ],
+   "proof": [
+    "wt-S90002"
+   ]
+  },
+  "schema": "Security"
+ },
+ {
+  "id": "wt-O90037",
+  "properties": {
+   "name": [
+    "Skerrowmere Terminals Senior Note 2034"
+   ],
+   "proof": [
+    "wt-S90018"
+   ]
+  },
+  "schema": "Security"
+ },
+ {
+  "id": "wt-O90038",
+  "properties": {
+   "name": [
+    "Dunmore Quay Loan Fund III LP Units"
+   ],
+   "proof": [
+    "wt-S90012"
+   ]
+  },
+  "schema": "Security"
+ },
+ {
+  "id": "wt-E90001",
+  "properties": {
+   "object": [
+    "wt-O90001"
+   ],
+   "proof": [
+    "wt-S90004"
+   ],
+   "role": [
+    "FOUNDED"
+   ],
+   "startDate": [
+    "2009"
+   ],
+   "subject": [
+    "wt-P90001"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E90006",
+  "properties": {
+   "object": [
+    "wt-P90001"
+   ],
+   "proof": [
+    "wt-S90001"
+   ],
+   "role": [
+    "APPOINTED"
+   ],
+   "startDate": [
+    "2021-03-15"
+   ],
+   "subject": [
+    "wt-P90005"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E90007",
+  "properties": {
+   "object": [
+    "wt-O90091"
+   ],
+   "proof": [
+    "wt-S90006"
+   ],
+   "role": [
+    "PARTICIPATED_IN"
+   ],
+   "startDate": [
+    "2024-03-12"
+   ],
+   "subject": [
+    "wt-P90001"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E90009",
+  "properties": {
+   "object": [
+    "wt-P90007"
+   ],
+   "proof": [
+    "wt-S90017"
+   ],
+   "role": [
+    "MET_WITH"
+   ],
+   "startDate": [
+    "2024-02-20"
+   ],
+   "subject": [
+    "wt-P90001"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E90012",
+  "properties": {
+   "object": [
+    "wt-O90092"
+   ],
+   "proof": [
+    "wt-S90009",
+    "wt-S90010"
+   ],
+   "role": [
+    "NAMED_IN",
+    "named_individually"
+   ],
+   "startDate": [
+    "2024-05-21"
+   ],
+   "subject": [
+    "wt-P90001"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E90013",
+  "properties": {
+   "object": [
+    "wt-P90001"
+   ],
+   "proof": [
+    "wt-S90005"
+   ],
+   "role": [
+    "INVESTIGATED"
+   ],
+   "startDate": [
+    "2025"
+   ],
+   "subject": [
+    "wt-O90204"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E90014",
+  "properties": {
+   "object": [
+    "wt-P90001"
+   ],
+   "proof": [
+    "wt-S90021"
+   ],
+   "role": [
+    "CRITICIZED"
+   ],
+   "startDate": [
+    "2024-03-20"
+   ],
+   "subject": [
+    "wt-P90010"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E90016",
+  "properties": {
+   "object": [
+    "wt-P90013"
+   ],
+   "proof": [
+    "wt-S90002"
+   ],
+   "role": [
+    "RELATED_TO"
+   ],
+   "subject": [
+    "wt-P90001"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E90019",
+  "properties": {
+   "object": [
+    "wt-P90001"
+   ],
+   "role": [
+    "RELATED_TO"
+   ],
+   "subject": [
+    "wt-P90004"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E90020",
+  "properties": {
+   "object": [
+    "wt-O90148"
+   ],
+   "proof": [
+    "wt-S90003"
+   ],
+   "role": [
+    "SUBSIDIARY_OF",
+    "component"
+   ],
+   "subject": [
+    "wt-O90002"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E90028",
+  "properties": {
+   "object": [
+    "wt-O90091"
+   ],
+   "proof": [
+    "wt-S90006"
+   ],
+   "role": [
+    "PARTICIPATED_IN"
+   ],
+   "startDate": [
+    "2024-03-12"
+   ],
+   "subject": [
+    "wt-P90010"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E90030",
+  "properties": {
+   "object": [
+    "wt-O90150"
+   ],
+   "proof": [
+    "wt-S90023"
+   ],
+   "role": [
+    "HAS_AGREEMENT_WITH"
+   ],
+   "startDate": [
+    "2022-08-30"
+   ],
+   "subject": [
+    "wt-O90002"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E90032",
+  "properties": {
+   "object": [
+    "wt-O90002"
+   ],
+   "proof": [
+    "wt-S90020"
+   ],
+   "role": [
+    "ADVISES"
+   ],
+   "subject": [
+    "wt-P90004"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E90033",
+  "properties": {
+   "object": [
+    "wt-O90091"
+   ],
+   "proof": [
+    "wt-S90006"
+   ],
+   "role": [
+    "PARTICIPATED_IN"
+   ],
+   "startDate": [
+    "2024-03-12"
+   ],
+   "subject": [
+    "wt-O90002"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E90035",
+  "properties": {
+   "object": [
+    "wt-O90003"
+   ],
+   "proof": [
+    "wt-S90007"
+   ],
+   "role": [
+    "AWARDED_TO"
+   ],
+   "startDate": [
+    "2024-03-19"
+   ],
+   "subject": [
+    "wt-O90148"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E90038",
+  "properties": {
+   "object": [
+    "wt-O90002"
+   ],
+   "proof": [
+    "wt-S90008"
+   ],
+   "role": [
+    "CONTRACTED_WITH"
+   ],
+   "startDate": [
+    "2024-04-02"
+   ],
+   "subject": [
+    "wt-O90003"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E90047",
+  "properties": {
+   "object": [
+    "wt-O90003"
+   ],
+   "proof": [
+    "wt-S90007"
+   ],
+   "role": [
+    "CONTRACTED_WITH"
+   ],
+   "startDate": [
+    "2024-03-19"
+   ],
+   "subject": [
+    "wt-O90125"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E90049",
+  "properties": {
+   "object": [
+    "wt-O90003"
+   ],
+   "proof": [
+    "wt-S90016"
+   ],
+   "role": [
+    "CONTRACTED_WITH"
+   ],
+   "startDate": [
+    "2024-04-10"
+   ],
+   "subject": [
+    "wt-O90124"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E90060",
+  "properties": {
+   "object": [
+    "wt-O90133"
+   ],
+   "proof": [
+    "wt-S90011"
+   ],
+   "role": [
+    "FOUNDED"
+   ],
+   "startDate": [
+    "2006"
+   ],
+   "subject": [
+    "wt-P90007"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E90065",
+  "properties": {
+   "object": [
+    "wt-O90133"
+   ],
+   "proof": [
+    "wt-S90011"
+   ],
+   "role": [
+    "NODE_REDIRECT_OF"
+   ],
+   "subject": [
+    "wt-O90132"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E90072",
+  "properties": {
+   "object": [
+    "wt-O90092"
+   ],
+   "proof": [
+    "wt-S90010"
+   ],
+   "role": [
+    "RULED_ON"
+   ],
+   "startDate": [
+    "2025-02-18"
+   ],
+   "subject": [
+    "wt-O90203"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E90076",
+  "properties": {
+   "object": [
+    "wt-P90005"
+   ],
+   "proof": [
+    "wt-S90013"
+   ],
+   "role": [
+    "SUPPORTED"
+   ],
+   "startDate": [
+    "2020"
+   ],
+   "subject": [
+    "wt-O90206"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E90077",
+  "properties": {
+   "object": [
+    "wt-O90004"
+   ],
+   "proof": [
+    "wt-S90005",
+    "wt-S90019"
+   ],
+   "role": [
+    "CONTRACTED_WITH"
+   ],
+   "startDate": [
+    "2024-09"
+   ],
+   "subject": [
+    "wt-O90201"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E90078",
+  "properties": {
+   "object": [
+    "wt-O90156"
+   ],
+   "proof": [
+    "wt-S90014"
+   ],
+   "role": [
+    "FUNDED"
+   ],
+   "startDate": [
+    "2023"
+   ],
+   "subject": [
+    "wt-O90157"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E90080",
+  "properties": {
+   "object": [
+    "wt-O90157"
+   ],
+   "proof": [
+    "wt-S90005"
+   ],
+   "role": [
+    "FUNDED"
+   ],
+   "startDate": [
+    "2023"
+   ],
+   "subject": [
+    "wt-O90133"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E90082",
+  "properties": {
+   "object": [
+    "wt-O90003"
+   ],
+   "proof": [
+    "wt-S90005"
+   ],
+   "role": [
+    "INVESTIGATED"
+   ],
+   "startDate": [
+    "2025-03-11"
+   ],
+   "subject": [
+    "wt-O90205"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E90084",
+  "properties": {
+   "object": [
+    "wt-O90003"
+   ],
+   "proof": [
+    "wt-S90021"
+   ],
+   "role": [
+    "HAS_CONFLICT_WITH"
+   ],
+   "startDate": [
+    "2024-03-20"
+   ],
+   "subject": [
+    "wt-P90001"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E90101",
+  "properties": {
+   "object": [
+    "wt-O90031"
+   ],
+   "proof": [
+    "wt-S90002"
+   ],
+   "role": [
+    "UNDERLYING_ASSET_OF"
+   ],
+   "subject": [
+    "wt-O90032"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E90102",
+  "properties": {
+   "object": [
+    "wt-O90031"
+   ],
+   "proof": [
+    "wt-S90002"
+   ],
+   "role": [
+    "UNDERLYING_ASSET_OF"
+   ],
+   "subject": [
+    "wt-O90033"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E90103",
+  "properties": {
+   "object": [
+    "wt-O90033"
+   ],
+   "proof": [
+    "wt-S90002"
+   ],
+   "role": [
+    "UNDERLYING_ASSET_OF"
+   ],
+   "subject": [
+    "wt-O90034"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E90104",
+  "properties": {
+   "object": [
+    "wt-O90033"
+   ],
+   "proof": [
+    "wt-S90002"
+   ],
+   "role": [
+    "UNDERLYING_ASSET_OF"
+   ],
+   "subject": [
+    "wt-O90035"
+   ]
+  },
+  "schema": "UnknownLink"
+ },
+ {
+  "id": "wt-E90105",
+  "properties": {
+   "object": [
+    "wt-O90033"
+   ],
+   "proof": [
+    "wt-S90002"
+   ],
+   "role": [
+    "UNDERLYING_ASSET_OF"
+   ],
+   "subject": [
+    "wt-O90036"
+   ]
+  },
+  "schema": "UnknownLink"
+ }
+]

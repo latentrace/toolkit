@@ -1,0 +1,80 @@
+{
+  "written": "2026-10-28",
+  "note": "Fixed before any run and committed first, so the rates are not tuned after the fact. Each skill has five prompts that should load it and three near misses that should not. No prompt names its skill; the probe does, as the known-answer control.",
+  "probe": {
+    "skill": "lt-terminal-jobs",
+    "prompt": "Use the lt-terminal-jobs skill: tee up a Claude Code job brief for re-running the FEC committee mint. Only load the skill and outline the brief's sections; do not write any file."
+  },
+  "skills": {
+    "lt-terminal-jobs": {
+      "should": [
+        "Write me a job brief for a Claude Code session that re-runs the FARA document-layer extraction, with the paste prompt I drop into the terminal.",
+        "Tee up the next leg of the GLEIF hydration as a terminal job. I'll run it on a local machine tonight.",
+        "The HARBOR-CANON run stopped halfway on a blocked fetch. Write the continuation brief so a fresh session can pick it up.",
+        "Turn the three follow-ups from yesterday's stanza into a dynamic workflow job I can launch from the terminal.",
+        "Before I hand this job to Claude Code, review the brief: is the stop-line clear, and is the write scope tight enough?"
+      ],
+      "near": [
+        "What does the --max-turns flag do in Claude Code's print mode?",
+        "Summarize what yesterday's FEC job changed, going by its stanza.",
+        "Fix the off-by-one in the date parsing in tools/loops/shard_logs.py."
+      ]
+    },
+    "lt-entity-resolution": {
+      "should": [
+        "Nodes O91043 and O95512 are both 'Quillmere Capital Management, L.P.'. Are they the same entity? If they are, merge them.",
+        "Work through the open POSSIBLE_DUPLICATE tags in nodes_v2.csv and decide which pairs collapse.",
+        "Run a dedup pass over the Person nodes; I think we have two of several people.",
+        "Is 'Lindqvist, Avery J.' (P90412) the same person as 'Avery Lindqvist' (P92210)? The FEC filings give different employers.",
+        "Two LLCs in the graph share a Delaware file number but have different names. Should they be one node?"
+      ],
+      "near": [
+        "Add an edge from the Quillmere node to its Luxembourg fund, tier tentative.",
+        "Find the LEI for Quillmere Capital Management in GLEIF.",
+        "Explain the difference between a parent and a subsidiary in an FtM Ownership record."
+      ]
+    },
+    "lt-editorial-judge": {
+      "should": [
+        "Review the Ixworth dossier draft before it goes to the Northmarch Ledger, and check that every claim carries the right source label.",
+        "Write the method note for the pickup brief: which records we used and how strong each finding is.",
+        "Edit this stakeholder one-pager. Tighten it, and make sure nothing says more than the filings show.",
+        "Run an adversarial pass over the evidence package's lede and its Landmines section.",
+        "Check the as-of date on every statute the dossier draft cites, and review the prose around them."
+      ],
+      "near": [
+        "Write a cold email introducing Latent Trace to a foundation program officer.",
+        "Fix the typo in the README's install section.",
+        "Give me the briefing's findings in three bullets for my own notes."
+      ]
+    },
+    "lt-graph-mutation": {
+      "should": [
+        "Add these twelve officer links from the Cyprus registry to edges_v2.csv as HELD_POSITION_AT, tier lead.",
+        "Rewire the edges that point at the tombstoned node O93301 to its survivor O91188.",
+        "Produce the diff CSV that adds the six new deals from the SEC filing to deals_v2.csv.",
+        "Change the tier on edge E95677 from tentative to corroborated now that we have the court record.",
+        "Write the documents_v2.csv rows for the four Luxembourg RCS filings we pulled today."
+      ],
+      "near": [
+        "How many ground_truth edges does the graph have right now?",
+        "List every edge in canon that touches Ixworth.",
+        "Are O91043 and O95512 the same company?"
+      ]
+    },
+    "lt-research-triage": {
+      "should": [
+        "Find where the Wyoming LLC filings for Harbor Safaris live online and how to get the officer list.",
+        "Fact-check the claim that Okafor chaired an IBA ethics panel in 2024, and find a source for it.",
+        "Which tool should I use to find a Turkish company's annual report PDF on the web, Exa or Firecrawl?",
+        "Look up the flights of tail number N00000 between Northmarch and Eastvale in March 2024.",
+        "Verify that 'Harbor Holdings FZE' is a real Dubai free-zone company and find where its registration record lives."
+      ],
+      "near": [
+        "What year was the Foreign Agents Registration Act passed?",
+        "Count the nodes in nodes_v2.csv that carry a LEI code.",
+        "Kick off a new GLEIF hydration batch for the Quillmere subsidiaries."
+      ]
+    }
+  }
+}

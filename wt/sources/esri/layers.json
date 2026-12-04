@@ -1,0 +1,17 @@
+{
+ "note": "Pinned ArcGIS layers (catalogue ASSET-12). An entry is added by a person after --inspect, with a probe built from a record the desk holds; the driver reaches only the hosts of entries here. Schema: docs/sources/ESRI_README.md.",
+ "layers": {
+  "pbc-propinfo": {
+   "custodian": "Palm Beach County Property Appraiser's property information table (PAO.PROPINFO), published on Palm Beach County's open-data map server",
+   "url": "https://pbcmaps.pbcgov.org/arcgis/rest/services/OpenData/Tables/MapServer/1",
+   "catalogue": "ASSET-12",
+   "object_id_field": "OBJECTID",
+   "owner_fields": ["OWNER_NAME1", "OWNER_NAME2"],
+   "parcel_field": "PARCEL_NUMBER",
+   "situs_fields": ["SITE_ADDR_STR", "MUNICIPALITY"],
+   "probe": {"where": "SITE_ADDR_STR LIKE '301 N OLIVE%'", "field": "OWNER_NAME1", "contains": "COUNTY"},
+   "read": "2026-10-29",
+   "read_note": "Read live on 2026-10-29: --inspect matched every pinned field; its draft proposes SITE_ADDR_STR alone, and MUNICIPALITY, a string field on the layer, was added by hand. 45 fields, a record limit of 1000, no last-edit date published, and no terms text (serviceDescription, description and copyrightText empty). The probe's known answer: 301 N Olive Ave, West Palm Beach is the county's Governmental Center, so its owner of record names the county; it hit on live bytes the same day. The table carries CONFID_FLG for owners whose details Florida law withholds."
+  }
+ }
+}

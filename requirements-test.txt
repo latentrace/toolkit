@@ -1,0 +1,64 @@
+# Latent Trace test-suite dependencies.
+#
+# PINNED to the exact set that CI run #1 resolved and proved green
+# (run 31337437432, commit 4021329, CPython 3.10.20, ubuntu-latest:
+# 1271 passed, 5 deselected in 11.67s), which matches the last recorded
+# keyboard count of 1,271 on 2026-08-05.
+#
+# WHY EXACT PINS. The first draft of this file was unpinned. Socket's PR scan then
+# resolved pandas@3.0.5 and numpy@2.5.2 while CI had actually installed pandas 2.3.3
+# and numpy 2.2.6, i.e. an unpinned run was already free to cross a pandas major
+# version. That would red the suite for reasons unrelated to any change, on a check
+# whose whole job is to tell you when a change broke something. A test manifest that
+# can drift is a test manifest that lies.
+#
+# REFRESHING A PIN is a deliberate act, not a side effect: bump the version here,
+# let CI prove it green, and record the run. If the maintainer's keyboard resolves differently,
+# his `py -3.13 -m pip freeze` is authoritative for the Windows baseline and this
+# file should be reconciled to it; the counts already agree, so the two environments
+# are behaviourally equivalent for the suite today.
+#
+# Interpreter is pinned at 3.13.
+
+pytest==9.1.1
+pandas==2.3.3
+requests==2.34.2
+numpy==2.2.6
+
+# Security floors, pinned by an earlier job on 2026-10-26. Both arrive as requests'
+# dependencies and were left to pip, so the keyboard kept urllib3 1.26.14 and certifi
+# 2026.6.17 and no scanner looked at either. urllib3 2.8.0 fixes the three advisories
+# behind Dependabot alerts #1 to #10 (GHSA-vxq7-64xx-v4gw, GHSA-8988-9cw3-xx77,
+# GHSA-gh4c-6fx4-qh6g); certifi 2026.10.19 and later drop the compromised emSign roots
+# behind alerts #16 to #18 (GHSA-6q48-6c7w-9gw2). Pinned here so CI and the keyboard
+# install the fixed versions and Dependabot watches them. orient.SUITE_DEPS lists both
+# (tests/test_orient_suite_deps.py holds the two in lockstep).
+urllib3==2.8.0
+certifi==2026.10.23
+
+# Other transitives are left to pip, constrained by the six above (e.g. pytest declares
+# pluggy<2,>=1.5). The full set CI run #1 resolved, kept as history so a future breakage
+# can be diffed against a known-green environment: certifi 2026.7.22,
+# charset-normalizer 3.4.9, exceptiongroup 1.3.1, idna 3.18, iniconfig 2.3.0,
+# packaging 26.3, pluggy 1.6.0, pygments 2.20.0, python-dateutil 2.9.0.post0,
+# pytz 2026.3.post1, six 1.17.0, tomli 2.4.1, typing-extensions 4.16.0,
+# tzdata 2026.3, urllib3 2.7.0.
+
+# Deliberately EXCLUDED, each for a recorded reason. Adding any of these changes what
+# the suite asserts, so none is a free addition.
+#
+# followthemoney  The ftm_export projector is pure and takes a documented fallback
+#                 branch when FtM is absent, which is the state every green keyboard run
+#                 has been measured in. Installing it turns 2 tests RED on a known-open
+#                 issue (Event:category drift, Open_Loops -> an earlier job). Add it
+#                 only as part of that job, not to make CI look more complete.
+# neo4j           Derived read layer only; those paths are live_graph-marked and the
+#                 suite runs with -m "not live_graph".
+# nomenklatura,   Single-call-site tools outside the suite (xref, diagram builds,
+# icu, cairosvg,  document builds). Not needed to collect or run tests.
+# pyreadline
+# pypdf,          The render set, kept in its own pinned file, requirements-render.txt.
+# reportlab       About 57 render tests skip without it; since 2026-10-03 CI and
+#                 tools/remote_setup/setup_env.sh install it beside this manifest, and
+#                 CI sets WT_REQUIRE_RENDER so a missing render set fails instead of
+#                 skipping (tests/test_render_prereqs.py).

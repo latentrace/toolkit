@@ -1,0 +1,11 @@
+id,pattern,flags,input,expected
+word_boundary_between_cjk_and_digit,\b9,,<U+7801>9,none
+ascii_lookbehind_between_cjk_and_digit,(?<![0-9A-Za-z])9,,<U+7801>9,match
+ignorecase_i_against_dotted_capital_i,i,I,<U+0130>,match
+ignorecase_capital_i_against_dotless_i,I,I,<U+0131>,match
+ignorecase_latin_o_against_cyrillic_o,O,I,<U+041E>,none
+unicode_d_against_fullwidth_digits,\d+,,<U+FF11><U+FF12>,match
+ascii_class_against_fullwidth_digits,[0-9]+,,<U+FF11><U+FF12>,none
+ascii_flag_d_against_fullwidth_digits,\d+,A,<U+FF11><U+FF12>,none
+unicode_d_against_arabic_indic_digits,\d+,,<U+0663><U+0664>,match
+unicode_d_against_superscript_two,\d,,<U+00B2>,none

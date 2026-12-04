@@ -1,0 +1,24 @@
+row_id,family,direction,strength,flags,models,source
+F1,Person,same,lead,,two numbers beside one name: one company's printing is the minority printing of another signer's number and the cooperative printing is one printing,a gazette notice set with two numbers beside one name
+F2,Person,same,decisive,,one number beside one name on eight printings in five notices against one printing beside another name,a gazette notice set with two numbers beside one name
+F3,Person,same,decisive,,one number beside one name on seven notices with the nationality differing on one,a gazette notice set with one signer on seven notices
+F4,Person,same,lead,ocr_variant,a ninth printing one digit off that fails the checksum,a gazette notice set with one signer on seven notices
+F5,Person,same,corroboration,,notices printing no number tied by a residence and a nationality,a gazette notice set with one signer on seven notices
+F6,Person,none,none,,two people at one residence with different given names,a gazette notice set with one signer on seven notices
+F7,Person,same,lead,,a namesake candidate with a longer name and another address,a gazette notice set with one signer on seven notices
+F9,LegalEntity,none,none,,two vehicles at a controller's office with no shared identifier,the taxonomy job's probe 6
+F11a,LegalEntity,none,none,qualified_cik,a qualified CIK is a related entity's and never this node's,wt/ftm_export/idfields.py; two nodes holding a qualified CIK
+F11b,LegalEntity,same,lead,branch_lei,a GLEIF name hit whose record is a BRANCH,a lessons row on a register's branch record
+F11c,LegalEntity,same,decisive,,one UEI whose parent field names a prior owner,the entity-resolution guard of 2026-06-17
+F11d,LegalEntity,distinct,decisive,,two nonprofits with near-identical names and two EINs,tests/fixtures/eval_golden_pairs.csv GP-029
+F11e,LegalEntity,distinct,decisive,,one aggregator cluster holding two companies,a kickoff's hazard list: one aggregator cluster and two companies
+F11f1,LegalEntity,same,corroboration,,a register number found by name and corroborated by the registered office,a session handoff of 2026-06-21: a register number found by name
+F11f2,LegalEntity,distinct,corroboration,,two registered offices at one date,a session handoff of 2026-06-21: two registered offices
+F11g,LegalEntity,same,lead,,an id assigned by exact-name match against the issuer's own record under another name,tests/fixtures/eval_golden_pairs.csv GP-006 reason; skills/lt-entity-resolution/SKILL.md
+F12,LegalEntity,conflict,decisive,,one CIK on two nodes with two LEIs,the taxonomy job's probe output: one CIK on two nodes
+F13,LegalEntity,same,lead,,names and country only,a lessons row of 2026-09-08 on a sweep
+F14,Security,same,decisive,,one EVM address in its checksummed and lower-case encodings,docs/Crypto_Forensics_Recon_2026-10-03.md 4.2; the EIP-55 test vectors
+F15,Security,distinct,decisive,,two lower-case EVM addresses one character apart (the class the thesis text against the frozen CSV showed),docs/Crypto_Forensics_Recon_2026-10-03.md 3.2
+F16,Security,same,lead,ocr_variant,a checksummed EVM address with one character altered fails EIP-55 and is the OCR variant of the valid one,docs/Crypto_Forensics_Recon_2026-10-03.md 3.2
+F17,Security,same,lead,,two wallet records sharing only an exchange label and a name,docs/Crypto_Forensics_Recon_2026-10-03.md section 2 (the label lead)
+F18,Security,same,decisive,,one Solana address (a synthetic 32-byte key) on two records,a published reproduction package's README

@@ -1,0 +1,3 @@
+edge_id,source,target,relationship_canonical,tier,source_ids,notes
+E1,O1,O2,INVESTED_IN,corroborated,S90100;S99001,
+E2,O1,O2,ADVISED,lead,S90100,[REWIRE 2026-07-01: was src=S99001]

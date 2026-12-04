@@ -1,0 +1,49 @@
+# BB-5.8 FtM XREF image -- the matching layer (nomenklatura).
+#
+# SEPARATE from the primary Dockerfile because nomenklatura (PyPI <=2.2.3) pins
+# followthemoney<3.0.0 and cannot coexist with the 4.9.2 model env (FINDINGS F11).
+# This image runs on the ftm 2.9.x era purely to demonstrate xref/matching over
+# the (version-stable) FtM entity JSON the projector emits.
+#
+# HELD on python:3.10 (2026-11-16). Python 3.10
+# reached its end of life on 2026-10-01 (PEP 619), so this base gets no more
+# security fixes. It cannot move yet: nomenklatura 2.2.3 pulls scikit-learn
+# 1.0.2, pinned with numpy 1.26.4, and neither has a build for 3.13. Moving it
+# means a newer nomenklatura line, which is a dependency change (surface-and-ask).
+# The primary Dockerfile moved to 3.13, so the two images no longer share the
+# apt layer's cache.
+FROM python:3.10-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        build-essential \
+        pkg-config \
+        libicu-dev \
+        git \
+    && rm -rf /var/lib/apt/lists/*
+
+ENV PYTHONUTF8=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1
+
+WORKDIR /app
+
+COPY wt/ftm_export/docker/requirements.xref.txt /app/requirements.xref.txt
+RUN pip install --upgrade pip && pip install -r /app/requirements.xref.txt
+
+# BUILD-TIME SMOKE: nomenklatura + ftm (2.x) + the REAL PyICU import.
+RUN python - <<'PY'
+import importlib.metadata as md
+import followthemoney, nomenklatura, icu
+print("followthemoney ==", md.version("followthemoney"))
+print("nomenklatura  ==", md.version("nomenklatura"))
+_t = icu.Transliterator.createInstance("Any-Latin")
+assert _t.transliterate("Москва") != "Москва", "icu is a stub"
+print("XREF ENV OK (nomenklatura + ftm 2.x + real PyICU)")
+PY
+
+COPY . /app
+
+# default: run the xref demonstration over the exported entities.
+CMD ["python", "-m", "wt.ftm_export.xref", \
+     "--in", "work/ftm_export/entities.ftm.json", \
+     "--out", "work/ftm_export"]

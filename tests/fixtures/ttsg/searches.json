@@ -1,0 +1,27 @@
+[
+  {
+    "label": "number 900001",
+    "office": "232",
+    "office_name": "İSTANBUL",
+    "number": "900001",
+    "title": "",
+    "count": 4,
+    "at": "2026-10-09T03:40:00Z",
+    "rows": [
+      {"office": "İSTANBUL", "regno": "900001-0", "title": "ÖRNEK PETROL ENERJİ LİMİTED ŞİRKETİ", "date": "09.02.2024", "issue": "11101", "page": "512", "type": "LİMİTED ŞİRKET (ADRES DEĞİŞİKLİĞİ)", "guid": "aaaaaaaa-0000-11f1-0000-000000000001"},
+      {"office": "İSTANBUL", "regno": "900001-0", "title": "ÖRNEK PETROL ENERJİ LİMİTED ŞİRKETİ", "date": "14.11.2022", "issue": "10701", "page": "722", "type": "LİMİTED ŞİRKET (ADRES DEĞİŞİKLİĞİ) Değişiklik - Unvan", "guid": "aaaaaaaa-0000-11f1-0000-000000000002"},
+      {"office": "İSTANBUL", "regno": "900001", "title": "TASFİYE HALİNDE DENEME ENERJİ SANAYİ LİMİTED ŞİRKETİ", "date": "17.03.2014", "issue": "8501", "page": "417", "type": "LİMİTED ŞİRKET (KURULUŞ)", "guid": "aaaaaaaa-0000-11f1-0000-000000000003"},
+      {"office": "İSTANBUL", "regno": "900001-136087", "title": "BAŞKA METAL ANONİM ŞİRKETİ", "date": "21.01.2003", "issue": "5701", "page": "148", "type": "ANONİM ŞİRKET (KAPANIŞ)", "guid": "aaaaaaaa-0000-11f1-0000-000000000004"}
+    ]
+  },
+  {
+    "label": "title ORNEK TRADING (dotless)",
+    "office": "232",
+    "office_name": "İSTANBUL",
+    "number": "",
+    "title": "ORNEK TRADING",
+    "count": 0,
+    "at": "2026-10-09T03:41:00Z",
+    "rows": []
+  }
+]

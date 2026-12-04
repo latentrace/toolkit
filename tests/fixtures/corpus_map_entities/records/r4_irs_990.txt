@@ -1,0 +1,4 @@
+Form 990, Return of Organization Exempt From Income Tax (fictional fixture)
+Name of organization: Example Coastal Fund
+D Employer identification number 12-3456789
+Schedule B contributor: Example Trust, EIN 12-34XXXXX (masked as printed)
