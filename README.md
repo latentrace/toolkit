@@ -1,6 +1,6 @@
 # Latent Trace toolkit
 
-**Find what you didn't know. Connect the record. Show how you know.**
+**Connect the record.**
 
 The Latent Trace toolkit brings open-source intelligence and AI to public accountability work. It helps journalists, nonprofits, and independent researchers find public records, follow leads, and trace findings back to evidence.
 
