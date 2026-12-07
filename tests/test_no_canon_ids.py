@@ -6,6 +6,8 @@ entities, and so do the example rows of the other paths in ID_SPACE, whose ids s
 import re
 from pathlib import Path
 
+from tests.tree_text import text_files
+
 ROOT = Path(__file__).resolve().parents[1]
 PATTERN = re.compile(r"\b[POESD]\d{3,}\b")
 ID_SPACE = (
@@ -21,16 +23,6 @@ ID_SPACE = (
     "wt/ftm_export/docker/",
     "wt/graph/anchor_taxonomy.py",
 )
-
-
-def text_files(root):
-    for p in sorted(root.rglob("*")):
-        if ".git" in p.parts or not p.is_file():
-            continue
-        data = p.read_bytes()
-        if b"\x00" in data[:8000]:
-            continue
-        yield p.relative_to(root).as_posix(), data.decode("utf-8", errors="replace")
 
 
 def test_no_private_graph_identifier_outside_the_demo_graph():

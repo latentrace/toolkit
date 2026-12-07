@@ -4,19 +4,11 @@ package or module whose name merely starts with the same letters passes."""
 import re
 from pathlib import Path
 
+from tests.tree_text import text_files
+
 ROOT = Path(__file__).resolve().parents[1]
 WORD = "watch" + "tower"
 PATTERN = re.compile(r"(?<![A-Za-z])" + WORD + r"s?(?![A-Za-z])", re.IGNORECASE)
-
-
-def text_files(root):
-    for p in sorted(root.rglob("*")):
-        if ".git" in p.parts or not p.is_file():
-            continue
-        data = p.read_bytes()
-        if b"\x00" in data[:8000]:
-            continue
-        yield p.relative_to(root).as_posix(), data.decode("utf-8", errors="replace")
 
 
 def test_the_codename_appears_nowhere():
