@@ -393,8 +393,13 @@ def test_a_footer_that_overprints_the_page_number_is_caught():
 
 
 def test_the_render_verdict_reads_the_footer_band(tmp_path):
-    """Wired into `ok`: a render whose footer clears the page number reports no collision."""
+    """Wired into `ok`: a render whose footer clears the page number reports no collision. The footer check reads
+    the render with PyMuPDF and reports NOT RUN without it, so the test skips where PyMuPDF is absent, as it is
+    on any machine that holds only the toolkit's own requirements."""
     qa = _qa()
+    if qa.pymupdf_absent():
+        pytest.skip("PyMuPDF absent: the footer check needs it, and the toolkit leaves it out because PyMuPDF is "
+                    "AGPL-3.0 and the toolkit is Apache-2.0 (requirements-render.txt, tests/test_no_agpl.py)")
     src, out = _render(tmp_path, "footer", "A paragraph of body text long enough to wrap once on the page.\n")
     res = qa.qa(src, out)
     assert res["footer_check"] is True
