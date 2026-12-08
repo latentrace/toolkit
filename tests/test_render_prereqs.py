@@ -1,7 +1,15 @@
-"""Where WT_REQUIRE_RENDER is set (CI, since 2026-10-03), the render prerequisites must be present.
+"""Where WT_REQUIRE_RENDER is set, the render prerequisites must be present.
 
-The render tests skip without reportlab, pypdf, pymupdf and the print fonts, and an
+The render tests skip without reportlab, pypdf and the print fonts, and an
 unattended run without them would not see a template regression. A skip is the quiet failure; under the flag it is a red.
+
+The toolkit's CI sets the flag on its Linux job only. That job installs the system faces with apt
+(fonts-dejavu-core fonts-liberation) and the render set from the hashed lock .github/requirements/render.txt,
+which uv compiles from requirements-render.txt. The Windows and macOS jobs install neither and leave the flag
+unset, so their render tests skip.
+
+The prerequisites leave out PyMuPDF. It is AGPL-3.0 and the toolkit is Apache-2.0, so no requirements file names
+it (requirements-render.txt, tests/test_no_agpl.py), and the tests that need it skip without it, under the flag too.
 
 The fonts are the print set the render tests and the renderer look for, through the one lookup
 they share (wt/print_fonts.py: the Linux path, then the Windows fonts folder)."""
@@ -12,7 +20,7 @@ import pytest
 
 from wt import print_fonts as pf
 
-MODULES = ("reportlab", "pypdf", "fitz")
+MODULES = ("reportlab", "pypdf")
 
 
 def missing_prerequisites():
@@ -20,7 +28,7 @@ def missing_prerequisites():
 
 
 @pytest.mark.skipif(not os.environ.get("WT_REQUIRE_RENDER"),
-                    reason="render prerequisites are required only where WT_REQUIRE_RENDER is set (CI)")
+                    reason="render prerequisites are required only where WT_REQUIRE_RENDER is set (CI on Linux)")
 def test_render_prerequisites_are_present_where_required():
     missing = missing_prerequisites()
     assert not missing, ("WT_REQUIRE_RENDER is set and the render tests would skip; missing: %s "

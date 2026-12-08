@@ -211,10 +211,12 @@ def test_every_workflow_sets_its_token_permissions(path):
     assert re.search(r"(?m)^permissions:", path.read_text(encoding="utf-8")), path.name
 
 
-def test_the_suite_lock_agrees_with_the_root_pins():
-    entries, missing = lock_entries((LOCKS / "suite.txt").read_text(encoding="utf-8"))
+@pytest.mark.parametrize("lock, root", [("suite.txt", "requirements-test.txt"),
+                                        ("render.txt", "requirements-render.txt")])
+def test_each_install_lock_agrees_with_its_root_pins(lock, root):
+    entries, missing = lock_entries((LOCKS / lock).read_text(encoding="utf-8"))
     assert missing == []
-    pins = root_pins((ROOT / "requirements-test.txt").read_text(encoding="utf-8"))
+    pins = root_pins((ROOT / root).read_text(encoding="utf-8"))
     assert pins and {n: entries.get(n) for n in pins} == pins
 
 
@@ -227,7 +229,7 @@ def test_the_build_lock_pins_the_backend_the_pyproject_names():
                                                                           (r.partition("==") for r in requires)}
 
 
-@pytest.mark.parametrize("name", ["suite.txt", "build.txt"])
+@pytest.mark.parametrize("name", ["suite.txt", "render.txt", "build.txt"])
 def test_each_lock_names_the_command_that_wrote_it(name):
     head = (LOCKS / name).read_text(encoding="utf-8").splitlines()[:2]
     assert "uv pip compile" in head[1] and "--generate-hashes" in head[1] and ("-o .github/requirements/" + name) in head[1]

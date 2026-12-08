@@ -58,7 +58,9 @@ certifi==2026.10.23
 # icu, cairosvg,  document builds). Not needed to collect or run tests.
 # pyreadline
 # pypdf,          The render set, kept in its own pinned file, requirements-render.txt.
-# reportlab       About 57 render tests skip without it; since 2026-10-03 CI and
-#                 tools/remote_setup/setup_env.sh install it beside this manifest, and
-#                 CI sets WT_REQUIRE_RENDER so a missing render set fails instead of
-#                 skipping (tests/test_render_prereqs.py).
+# reportlab       About 57 render tests skip without it. tools/remote_setup/setup_env.sh
+#                 installs it beside this manifest. In CI only the Linux job installs it,
+#                 from the hashed lock .github/requirements/render.txt, with the print
+#                 fonts, and sets WT_REQUIRE_RENDER there so a missing render set fails
+#                 instead of skipping (tests/test_render_prereqs.py). The Windows and
+#                 macOS jobs install neither and skip the render tests.

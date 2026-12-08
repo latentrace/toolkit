@@ -7,6 +7,9 @@ pypdf==6.21.4
 # Pillow came in unpinned as reportlab's dependency, and tools/media_meta.py imports it to read
 # untrusted images, so it is pinned here where Dependabot watches it. 13.0.0 is the release the keyboard suite runs on.
 pillow==13.0.0
+# charset-normalizer comes in as reportlab's dependency. The lock pins it, as the suite lock pins the transitive
+# packages requirements-test.txt leaves to pip: .github/requirements/render.txt holds 3.5.2, the version and
+# digests the suite lock already installs for requests.
 # PyMuPDF is deliberately absent: it is AGPL-3.0 and this toolkit is Apache-2.0 (tests/test_no_agpl.py).
 # tools/deliverable_qa.py and tools/registry_kit/core.py use it where it is present, and say what to install
 # and why where it is not.

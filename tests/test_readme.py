@@ -67,11 +67,12 @@ def test_the_sections_come_in_the_fixed_order():
     assert [h for h in re.findall(r"^## .+$", README, re.M)] == ORDER
 
 
-def test_the_first_paragraph_says_what_and_for_whom():
-    tagline = paragraphs()[0]
-    assert tagline.startswith("**Find what you didn't know.") and tagline.endswith("Show how you know.**"), tagline
-    for word in ("journalists", "nonprofits", "public records", "plain English", "no coding experience"):
-        assert word in intro(), word
+def test_the_page_opens_with_a_tagline_and_an_intro():
+    """A bold tagline on one line, then the intro. The words are the maintainer's to change, so this holds the shape of
+    the opening and not its wording."""
+    tagline, *rest = paragraphs()
+    assert re.fullmatch(r"\*\*[^\n]+\*\*", tagline), tagline
+    assert rest, "no intro under the tagline"
 
 
 def test_the_plain_english_guide_is_offered_before_the_first_section():
