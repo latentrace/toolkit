@@ -10,7 +10,7 @@ Use the AI assistant you already work with: OpenAI's ChatGPT or Codex, Anthropic
 
 New to GitHub? View the [plain-English guide](https://latentrace.org/toolkit/doc). Reading this page installs nothing, and you don't need an account to browse the toolkit.
 
-[Get started](#get-started) · [Source catalogue](docs/sources/Data_Catalogue.md) · [Technical setup](#for-technical-readers)
+[Get started](#get-started) · [16 research skills](docs/skills.md) · [200+ public-records sources](docs/sources/Data_Catalogue.md) · [Technical setup](#for-technical-readers)
 
 Latent Trace is an independent nonprofit research and civic-education organization. [Learn more](https://latentrace.org/toolkit/).
 
@@ -22,11 +22,25 @@ Latent Trace builds on [FollowTheMoney](https://followthemoney.tech/), the open 
 
 | You ask | The toolkit helps you |
 |---|---|
-| Which company registers can I search for free, with no sign-up? | Find the relevant registries, what they cover and how to access them. |
-| Did a contractor give to an official's campaign before a contract was awarded? | Identify the records to pull, plan the investigation and test alternative explanations. |
-| Check this draft for legal risk before I send it. | Flag potentially problematic language and identify what needs to be addressed. This is not legal advice. |
+| Which company registers can I search for free, with no sign-up? | Search 200+ reviewed public-records sources to find the right registries, what they cover, and how to access them (`lt-catalogue`). |
+| Did a contractor give to an official's campaign before a contract was awarded? | Turn the question into a testable investigation brief, name the records to pull, and plan disconfirming checks (`lt-investigation-scoping`). |
+| Are these two similarly named companies the same entity or parent and subsidiary? | Check shared registry IDs and primary filings under a gated deduplication rule so a name match alone never merges two entities (`lt-entity-resolution`). |
+| Find federal court dockets, parties, and counsel involving this company. | Search CourtListener and Descrybe for dockets, opinions, and citations, and extract structured litigation records (`lt-legal-research`, `lt-courtlistener-litigation`). |
+| Check this draft for legal risk before I send it. | Flag sentences, records, or acquisition routes that carry legal exposure and note what closes each issue. This is not legal advice (`lt-prepublication-review`). |
+| Cut AI phrasing and check whether this draft overstates its evidence. | Run an adversarial editorial pass on source strength and numbers, and rewrite prose in plain declarative sentences (`lt-editorial-judge`, `lt-invisible-writing`). |
 
 The toolkit points to records and helps you work with them. The data catalogue is not a collection of the records themselves. The system leverages guardrails, instructions, and source-linked claims as foundational units, and while that is the core philosophy, AI can still make mistakes. Latent Trace shares [methods](https://latentrace.org/operating-model) openly and makes no claim about the accuracy of any component's output outside of the open audits published [here](https://latentrace.org/ledger) and [here](https://latentrace.org/ledger-pass-01). Check the underlying sources before relying on any finding.
+
+### What the 16 skills cover
+
+| Workflow | Skills |
+|---|---|
+| **Find sources and records** | `lt-catalogue`, `lt-research-triage`, `lt-legal-research`, `lt-courtlistener-litigation`, `lt-registry-kit` |
+| **Scope, ingest, and model** | `lt-investigation-scoping`, `lt-hydration-kickoff`, `lt-ftm-schema`, `lt-entity-resolution`, `lt-graph-mutation` |
+| **Legal, editorial, and technical review** | `lt-editorial-judge`, `lt-prepublication-review`, `lt-legal-desk`, `lt-reverse-engineering` |
+| **Writing and task hygiene** | `lt-invisible-writing`, `lt-task-cards` |
+
+See [the skills and hooks guide](docs/skills.md) for descriptions, availability by assistant, example prompts, and the 4 repository skills invoked by name.
 
 <a id="walk-me-through-it"></a>
 
@@ -195,6 +209,7 @@ docs/              the rules and the guides
   plugin.md
   precautions.md
   project.md
+  skills.md
   worked_hypothesis_brief.md
 demo/              the invented case and its five CSVs
 schema/            the five storage schemas
@@ -214,6 +229,16 @@ orient.py          prints the state of the graph
 One person working alone, with no approval key, is a supported way to run this. `--profile solo` skips the vault and write-approval checks, says why, and exits 0 when nothing else fails. With no key file, a Claude Code session under this repository's settings holds every canonical write for a person's typed go.
 
 Other AI coding assistants do not run these hooks. Where the assistant reads [AGENTS.md](https://github.com/latentrace/toolkit/blob/main/AGENTS.md), its compliance depends on the model and the operator; Antigravity’s plugin does not load that file automatically. Use your assistant’s own approval and sandbox settings and retain human control over writes.
+
+### Guardrail hooks (Claude Code)
+
+| Hook | Event | What it checks |
+|---|---|---|
+| `session_notice` | `SessionStart` | Prints the plugin path and warns if Python is missing or hooks are off. |
+| `injection_gate` | `PreToolUse` (`Bash`, `PowerShell`) | Refuses shell installs, piped fetches, privilege commands, and full-environment uploads. |
+| `commit_claim` | `Stop` | Sends a reply back once if it claims commit state without `git status`, `log`, or `diff`. |
+
+See [the plugin guide](docs/plugin.md) for exact rules and `LT_HOOKS_OFF`.
 
 ## Security
 

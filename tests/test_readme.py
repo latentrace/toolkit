@@ -1,6 +1,7 @@
 """The README is the first page a stranger reads, and it is written for one who has never seen GitHub: a person who writes
 code skips to the technical part, and the reverse does not happen. Its order, its length, its links and its install
 lines are held here, because each of them drifts when nobody is looking."""
+import json
 import re
 import tomllib
 from pathlib import Path
@@ -205,13 +206,14 @@ def test_the_case_and_its_names_are_said_to_be_invented_here_and_on_the_case_pag
 
 
 def test_the_word_targets_hold():
-    """1,300 words for what a first-time reader reads, and 1,100 for the rest but the Security section, which the
+    """1,550 words for what a first-time reader reads, and 1,100 for the rest but the Security section, which the
     security review added and holds to its own length in tests/test_security_docs.py, and the Acknowledgements, which
     hold to 350 of their own so a credit never costs another section its words. The first two caps
     were 950 and 1,000 until the maintainer's rewrite of 2026-12-03, which ran to 1,220 and 1,085; they were raised to
-    1,250 and 1,100 from 2026-12-04. The first cap was raised to 1,300 on 2026-12-09 after adding the FollowTheMoney
-    listing (#12) and the standalone source-catalogue skill row, which brought that section to 1,276 words."""
-    assert len(README.split("\n## What leaves your computer\n")[0].split()) <= 1300
+    1,250 and 1,100 from 2026-12-04. The first cap was raised to 1,300 on 2026-12-09 (#13) and to 1,550 after
+    expanding What you can ask to six rows and adding the 16-skill summary table, which brought that section to
+    1,478 words."""
+    assert len(README.split("\n## What leaves your computer\n")[0].split()) <= 1550
     assert sum(len(section(h).split()) for h in ORDER[2:] if h not in ("## Security", "## Acknowledgements")) <= 1100
     assert len(section("## Acknowledgements").split()) <= 350
 
@@ -279,3 +281,41 @@ def test_the_clone_route_installs_before_it_reads_the_graph():
 
 def test_the_scale_down_note_is_there():
     assert "One person working alone, with no approval key" in plain()
+
+
+def test_the_skills_guide_lists_every_shipped_skill_and_every_link_resolves():
+    """docs/skills.md indexes every skill in skills/ (the 16 plugin skills plus the 4 invoked by name),
+    and README.md names all 16 plugin skills so visitors do not have to browse folders to see what ships."""
+    guide_path = ROOT / "docs" / "skills.md"
+    guide = guide_path.read_text(encoding="utf-8")
+    assert "](docs/skills.md)" in README
+    plugin = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    plugin_skills = [Path(p).name for p in plugin["skills"]]
+    all_skills = sorted(p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md"))
+    for name in plugin_skills:
+        assert "`%s`" % name in README, name
+    for name in all_skills:
+        link = "%sskills/%s/SKILL.md" % (BLOB, name)
+        assert link in guide, name
+    rel_links = [t for t in re.findall(r"\]\(([^)#\s]+)", guide) if not t.startswith(("http://", "https://", "mailto:"))]
+    assert rel_links
+    assert [t for t in rel_links if not (guide_path.parent / t).exists()] == []
+    blob_targets = re.findall(r"\]\(%s([^)#\s]+)" % re.escape(BLOB), guide)
+    assert blob_targets
+    assert [t for t in blob_targets if not (ROOT / t).exists()] == []
+
+
+def test_the_readme_guardrail_hooks_match_hooks_json():
+    """Both README.md and docs/skills.md list the exact hook scripts wired in hooks/hooks.json."""
+    hooks_cfg = json.loads((ROOT / "hooks" / "hooks.json").read_text(encoding="utf-8"))["hooks"]
+    names = []
+    for entries in hooks_cfg.values():
+        for entry in entries:
+            for hook in entry["hooks"]:
+                names.append(hook["command"].split()[-1])
+    assert names == ["session_notice", "injection_gate", "commit_claim"]
+    guide = (ROOT / "docs" / "skills.md").read_text(encoding="utf-8")
+    for name in names:
+        assert "`%s`" % name in README, name
+        assert "`%s`" % name in guide, name
+
