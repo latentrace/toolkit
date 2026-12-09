@@ -37,8 +37,8 @@ def plain():
 
 
 def paragraphs():
-    """The paragraphs above the first section, the title left out."""
-    return [p for p in README.split("\n## ", 1)[0].split("\n\n") if p and not p.startswith(("#", "<!--"))]
+    """The paragraphs above the first section, the title and the badge line under it left out."""
+    return [p for p in README.split("\n## ", 1)[0].split("\n\n") if p and not p.startswith(("#", "<!--", "[!["))]
 
 
 def intro():
@@ -68,8 +68,9 @@ def test_the_sections_come_in_the_fixed_order():
 
 
 def test_the_first_paragraph_says_what_and_for_whom():
+    # The maintainer cut the tagline to its middle sentence (2026-12-07, "Update README.md", #9).
     tagline = paragraphs()[0]
-    assert tagline.startswith("**Find what you didn't know.") and tagline.endswith("Show how you know.**"), tagline
+    assert tagline == "**Connect the record.**", tagline
     for word in ("journalists", "nonprofits", "public records", "plain English", "no coding experience"):
         assert word in intro(), word
 
