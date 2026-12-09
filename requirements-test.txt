@@ -20,10 +20,10 @@
 #
 # Interpreter is pinned at 3.13.
 
-pytest==9.1.1
-pandas==2.3.3
+pytest==9.2.0
+pandas==3.1.1
 requests==2.34.2
-numpy==2.2.6
+numpy==2.5.5
 
 # Security floors, pinned by an earlier job on 2026-10-26. Both arrive as requests'
 # dependencies and were left to pip, so the keyboard kept urllib3 1.26.14 and certifi
@@ -34,7 +34,7 @@ numpy==2.2.6
 # install the fixed versions and Dependabot watches them. orient.SUITE_DEPS lists both
 # (tests/test_orient_suite_deps.py holds the two in lockstep).
 urllib3==2.8.0
-certifi==2026.10.23
+certifi==2026.11.20
 
 # Other transitives are left to pip, constrained by the six above (e.g. pytest declares
 # pluggy<2,>=1.5). The full set CI run #1 resolved, kept as history so a future breakage
