@@ -1,5 +1,7 @@
 # Latent Trace toolkit
 
+[![FollowTheMoney Project](https://img.shields.io/badge/FollowTheMoney-Project-52675F)](https://followthemoney.tech/community/projects/)
+
 **Connect the record.**
 
 The Latent Trace toolkit brings open-source intelligence and AI to public accountability work. It helps journalists, nonprofits, and independent researchers find public records, follow leads, and trace findings back to evidence.
@@ -11,6 +13,10 @@ New to GitHub? View the [plain-English guide](https://latentrace.org/toolkit/doc
 [Get started](#get-started) · [Source catalogue](docs/sources/Data_Catalogue.md) · [Technical setup](#for-technical-readers)
 
 Latent Trace is an independent nonprofit research and civic-education organization. [Learn more](https://latentrace.org/toolkit/).
+
+Latent Trace builds on [FollowTheMoney](https://followthemoney.tech/), the open data standard developed by OCCRP and OpenSanctions. We combine this standard with AI to help investigators uncover relationships, test hypotheses and trace findings back to original records.
+
+[FollowTheMoney project](https://followthemoney.tech/community/projects/)
 
 ## What you can ask
 
@@ -231,7 +237,7 @@ Copyright 2026 Latent Trace. The toolkit is free, open source and built on open 
 
 The toolkit learned from the people and projects below.
 
-- [FollowTheMoney](https://followthemoney.tech/), the data standard from OCCRP and OpenSanctions, is the toolkit's ontology, and the graph exports in its format.
+- [FollowTheMoney](https://followthemoney.tech/), developed by OCCRP and OpenSanctions, is the basis of our investigative ontology and graph exports. Latent Trace is listed among the [projects using FollowTheMoney](https://followthemoney.tech/community/projects/).
 - OpenSanctions' [zavod](https://zavod.opensanctions.org/) turns public sources into FollowTheMoney data. It informed how the toolkit decides which data from public research goes into the graph.
 - [News Atom](https://newsatom.xyz/), a research prototype by Sannuta Raghu at the Reuters Institute for the Study of Journalism. The claim ledger uses its News Atom Lite format, plus a field tying each claim to the passage of the record behind it.
 - [muck](https://github.com/upascal/muck), by Ulysses Pascal of the Large Language Lab at UCLA. Its [hypothesis playbooks](https://docs.google.com/presentation/d/10Zv7EfsNfFC89LDAxtigwZ20YchEDYQV/edit?slide=id.p8#slide=id.p8) seeded the pattern library, the toolkit's bank of hypotheses to test.
