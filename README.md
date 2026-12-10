@@ -263,20 +263,20 @@ Copyright 2026 Latent Trace. The toolkit is free, open source and built on open 
 
 ## Acknowledgements
 
-The toolkit learned from the people and projects below.
+The toolkit learned from the people and projects below, ordered along our [Method](https://latentrace.org/operating-model) from intake to handoff.
 
 - [FollowTheMoney](https://followthemoney.tech/), developed by OCCRP and OpenSanctions, is the basis of our investigative ontology and graph exports. Latent Trace is listed among the [projects using FollowTheMoney](https://followthemoney.tech/community/projects/).
+- NVIDIA's [auto-ontology](https://github.com/NVIDIA/auto-ontology) shaped how a scoping brief names each kind of link before research starts, and four checks the toolkit runs on its own answers.
+- [muck](https://github.com/upascal/muck), by Ulysses Pascal of the Large Language Lab at UCLA. Its [hypothesis playbooks](https://docs.google.com/presentation/d/10Zv7EfsNfFC89LDAxtigwZ20YchEDYQV/edit?slide=id.p8#slide=id.p8) seeded the pattern library, the toolkit's bank of hypotheses to test.
 - OpenSanctions' [zavod](https://zavod.opensanctions.org/) turns public sources into FollowTheMoney data. It informed how the toolkit decides which data from public research goes into the graph.
 - [News Atom](https://newsatom.xyz/), a research prototype by Sannuta Raghu at the Reuters Institute for the Study of Journalism. The claim ledger uses its News Atom Lite format, plus a field tying each claim to the passage of the record behind it.
-- [muck](https://github.com/upascal/muck), by Ulysses Pascal of the Large Language Lab at UCLA. Its [hypothesis playbooks](https://docs.google.com/presentation/d/10Zv7EfsNfFC89LDAxtigwZ20YchEDYQV/edit?slide=id.p8#slide=id.p8) seeded the pattern library, the toolkit's bank of hypotheses to test.
+- morluto's [Reverse Engineer Anything](https://github.com/morluto/rea) (REA) shaped the toolkit's reverse-engineering skill for data reconnaissance across apps, portal APIs, captures, databases and binaries.
 - Kleio Kalamaridi, Catherine Sotirakou and Constantinos Mourlas published [Following the Money in Crypto Markets](https://github.com/0xkleio/following-the-money), a reproducible blockchain-forensics workflow for journalists that builds on ICIJ's [Coin Laundry](https://www.icij.org/investigations/coin-laundry/). The toolkit's crypto wallet checks were informed by their methodology.
-- NVIDIA's [auto-ontology](https://github.com/NVIDIA/auto-ontology) shaped how a scoping brief names each kind of link before research starts, and four checks the toolkit runs on its own answers.
+- Computational journalist [Matt Stiles](https://github.com/stiles) has published several helpful geospatial and auto-update-gate tools, among them [flight-tracer](https://github.com/stiles/flight-tracer), [ezesri](https://github.com/stiles/ezesri) and the gate that keeps [laspeedcameras.com](https://laspeedcameras.com/) current. The toolkit's flight-track checks, Esri driver and publish gate were built after them.
 - Matt Shumer's [Gauntlet Loop](https://somethingbig.ai/gauntlet-loop) never lets the builder grade its own work, and the toolkit's review loops were checked against it.
 - [Data2Story](https://arxiv.org/abs/2606.11176), by Lin, El, Shi, Lu, Torr and Zou. The toolkit's figure and identifier checks were built after it.
 - [Why is AI-generated language so hard to understand?](https://arxiv.org/abs/2610.29162), by Clark, Martin and Mahowald, shaped the writing skill's dense-sentence rules.
-- Computational journalist [Matt Stiles](https://github.com/stiles) has published several helpful geospatial and auto-update-gate tools, among them [flight-tracer](https://github.com/stiles/flight-tracer), [ezesri](https://github.com/stiles/ezesri) and the gate that keeps [laspeedcameras.com](https://laspeedcameras.com/) current. The toolkit's flight-track checks, Esri driver and publish gate were built after them.
 - Bilawal Sidhu's [God's Eye View](https://github.com/bilawalsidhu/gods-eye-view), first released as ["open source Palantir"](https://www.youtube.com/watch?v=GRJaKcXZS94), puts live public data, such as aircraft transponders and ship beacons, on one globe. It is a reference for combining data pipelines and visual storytelling layers.
-- morluto's [Reverse Engineer Anything](https://github.com/morluto/rea) (REA) shaped the toolkit's reverse-engineering skill for data reconnaissance across apps, portal APIs, captures, databases and binaries.
 
 ## Contributing
 

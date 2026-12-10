@@ -17,20 +17,20 @@ ORDER = ["## What you can ask", "## Get started", "## What leaves your computer"
 GUIDE = "https://latentrace.org/toolkit/doc"
 # the work the toolkit learned from, each credited by name, with a link where one is public
 CREDITS = [("FollowTheMoney", "https://followthemoney.tech/", ("OCCRP", "OpenSanctions")),
+           ("auto-ontology", "https://github.com/NVIDIA/auto-ontology", ("NVIDIA",)),
+           ("muck", "https://github.com/upascal/muck", ("Ulysses Pascal", "hypothesis playbooks", "pattern library")),
            ("zavod", "https://zavod.opensanctions.org/", ("OpenSanctions",)),
            ("News Atom", "https://newsatom.xyz/", ("Sannuta Raghu", "Reuters Institute for the Study of Journalism")),
-           ("muck", "https://github.com/upascal/muck", ("Ulysses Pascal", "hypothesis playbooks", "pattern library")),
+           ("Reverse Engineer Anything", "https://github.com/morluto/rea",
+            ("morluto", "REA", "reverse-engineering skill")),
            ("Following the Money in Crypto Markets", "https://github.com/0xkleio/following-the-money",
             ("Kleio Kalamaridi", "Catherine Sotirakou", "Constantinos Mourlas", "Coin Laundry")),
-           ("auto-ontology", "https://github.com/NVIDIA/auto-ontology", ("NVIDIA",)),
+           ("Matt Stiles", "https://github.com/stiles", ("flight-tracer", "ezesri", "laspeedcameras.com")),
            ("Gauntlet Loop", "https://somethingbig.ai/gauntlet-loop", ("Matt Shumer",)),
            ("Data2Story", "https://arxiv.org/abs/2606.11176", ("Lin, El, Shi, Lu, Torr and Zou", "identifier checks")),
            ("Why is AI-generated language so hard to understand?", "https://arxiv.org/abs/2610.29162",
             ("Clark, Martin and Mahowald", "dense-sentence rules")),
-           ("Matt Stiles", "https://github.com/stiles", ("flight-tracer", "ezesri", "laspeedcameras.com")),
-           ("God's Eye View", "https://github.com/bilawalsidhu/gods-eye-view", ("Bilawal Sidhu",)),
-           ("Reverse Engineer Anything", "https://github.com/morluto/rea",
-            ("morluto", "REA", "reverse-engineering skill"))]
+           ("God's Eye View", "https://github.com/bilawalsidhu/gods-eye-view", ("Bilawal Sidhu",))]
 # Claude Code for Everyone left the Acknowledgements on 2026-12-04 (the maintainer's edit); the desktop route still
 # names the course and its author, and test_the_course_comes_before_the_toolkit_and_is_said_to_be_someone_elses holds it.
 
@@ -210,14 +210,15 @@ def test_the_case_and_its_names_are_said_to_be_invented_here_and_on_the_case_pag
 def test_the_word_targets_hold():
     """1,550 words for what a first-time reader reads, and 1,100 for the rest but the Security section, which the
     security review added and holds to its own length in tests/test_security_docs.py, and the Acknowledgements, which
-    hold to 350 of their own so a credit never costs another section its words. The first two caps
+    hold to 375 of their own so a credit never costs another section its words. The first two caps
     were 950 and 1,000 until the maintainer's rewrite of 2026-12-03, which ran to 1,220 and 1,085; they were raised to
     1,250 and 1,100 from 2026-12-04. The first cap was raised to 1,300 on 2026-12-09 (#13) and to 1,550 after
     expanding What you can ask to six rows and adding the 16-skill summary table, which brought that section to
-    1,478 words."""
+    1,478 words. The Acknowledgements cap was raised from 350 to 375 on 2026-12-09 after adding Reverse Engineer
+    Anything (#17) and linking the intro to the Method page, which brought that section to 356 words."""
     assert len(README.split("\n## What leaves your computer\n")[0].split()) <= 1550
     assert sum(len(section(h).split()) for h in ORDER[2:] if h not in ("## Security", "## Acknowledgements")) <= 1100
-    assert len(section("## Acknowledgements").split()) <= 350
+    assert len(section("## Acknowledgements").split()) <= 375
 
 
 def test_the_technical_part_names_each_route():
