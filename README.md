@@ -276,7 +276,7 @@ The toolkit learned from the people and projects below, ordered along our [Metho
 - Matt Shumer's [Gauntlet Loop](https://somethingbig.ai/gauntlet-loop) never lets the builder grade its own work, and the toolkit's review loops were checked against it.
 - [Data2Story](https://arxiv.org/abs/2606.11176), by Lin, El, Shi, Lu, Torr and Zou. The toolkit's figure and identifier checks were built after it.
 - [Why is AI-generated language so hard to understand?](https://arxiv.org/abs/2610.29162), by Clark, Martin and Mahowald, shaped the writing skill's dense-sentence rules.
-- Bilawal Sidhu's [God's Eye View](https://github.com/bilawalsidhu/gods-eye-view), first released as ["open source Palantir"](https://www.youtube.com/watch?v=GRJaKcXZS94), puts live public data, such as aircraft transponders and ship beacons, on one globe. It is a reference for combining data pipelines and visual storytelling layers.
+- Bilawal Sidhu's [God's Eye View](https://github.com/bilawalsidhu/gods-eye-view), first released as ["open source Palantir"](https://www.youtube.com/watch?v=GRJaKcXZS94), puts live public data, such as aircraft transponders and ship beacons, on one globe. Reference for combining data pipelines and visual storytelling layers.
 
 ## Contributing
 
