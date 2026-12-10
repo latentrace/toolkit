@@ -2,9 +2,9 @@
 
 [![FollowTheMoney Project](https://img.shields.io/badge/FollowTheMoney-Project-52675F)](https://followthemoney.tech/community/projects/)
 
-**Connect the record.**
-
 [![Latent Trace open-source investigative toolkit. Three questions: Who owns it? Who paid whom? Who decided? A three-layer diagram: on top, a company tower, a government building, a factory and a yacht; in the middle, a brass path linking four numbered points; at the base, the records the path rests on: a company register extract, a campaign finance schedule, a contract and a court filing, each with one brass line.](https://latentrace.org/img/share/toolkit-readme-v1.png)](https://latentrace.org/toolkit/)
+
+**Connect the record.**
 
 The Latent Trace toolkit brings open-source intelligence and AI to public accountability work. It helps journalists, nonprofits, and independent researchers find public records, follow leads, and trace findings back to evidence.
 
