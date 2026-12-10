@@ -28,7 +28,9 @@ CREDITS = [("FollowTheMoney", "https://followthemoney.tech/", ("OCCRP", "OpenSan
            ("Why is AI-generated language so hard to understand?", "https://arxiv.org/abs/2610.29162",
             ("Clark, Martin and Mahowald", "dense-sentence rules")),
            ("Matt Stiles", "https://github.com/stiles", ("flight-tracer", "ezesri", "laspeedcameras.com")),
-           ("God's Eye View", "https://github.com/bilawalsidhu/gods-eye-view", ("Bilawal Sidhu",))]
+           ("God's Eye View", "https://github.com/bilawalsidhu/gods-eye-view", ("Bilawal Sidhu",)),
+           ("Reverse Engineer Anything", "https://github.com/morluto/rea",
+            ("morluto", "REA", "reverse-engineering skill"))]
 # Claude Code for Everyone left the Acknowledgements on 2026-12-04 (the maintainer's edit); the desktop route still
 # names the course and its author, and test_the_course_comes_before_the_toolkit_and_is_said_to_be_someone_elses holds it.
 

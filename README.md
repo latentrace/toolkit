@@ -276,6 +276,7 @@ The toolkit learned from the people and projects below.
 - [Why is AI-generated language so hard to understand?](https://arxiv.org/abs/2610.29162), by Clark, Martin and Mahowald, shaped the writing skill's dense-sentence rules.
 - Computational journalist [Matt Stiles](https://github.com/stiles) has published several helpful geospatial and auto-update-gate tools, among them [flight-tracer](https://github.com/stiles/flight-tracer), [ezesri](https://github.com/stiles/ezesri) and the gate that keeps [laspeedcameras.com](https://laspeedcameras.com/) current. The toolkit's flight-track checks, Esri driver and publish gate were built after them.
 - Bilawal Sidhu's [God's Eye View](https://github.com/bilawalsidhu/gods-eye-view), first released as ["open source Palantir"](https://www.youtube.com/watch?v=GRJaKcXZS94), puts live public data, such as aircraft transponders and ship beacons, on one globe. It is a reference for combining data pipelines and visual storytelling layers.
+- morluto's [Reverse Engineer Anything](https://github.com/morluto/rea) (REA) shaped the toolkit's reverse-engineering skill for data reconnaissance across apps, portal APIs, captures, databases and binaries.
 
 ## Contributing
 
